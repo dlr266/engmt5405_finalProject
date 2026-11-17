@@ -1,0 +1,23 @@
+[project]
+name = "airbnb360"
+version = "0.1.0"
+description = "Multi-agent decision support for Chicago short-term rental hosts (ENMGT 5405 final project)"
+requires-python = ">=3.11"
+dependencies = [
+    "anthropic",        # Claude API
+    "langgraph",        # the workflow graph
+    "pandas",           # data tables
+    "python-dotenv",    # reads the API key from a local .env file
+    "scikit-learn",     # pricing models
+    "streamlit",        # the dashboard
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false          # this is an application, not a library to install
+
+[tool.pytest.ini_options]
+pythonpath = ["."]       # lets tests import from src/
+testpaths = ["tests"]

@@ -1,0 +1,51 @@
+# Team settings. One section per owner.
+# Change a value in your own section when you have a reason, and note the reason in docs/eval_changelog.md.
+# Code reads these values with load_settings(). Do not hard-code them in your module.
+
+[data]                       # owner: David Reeves
+snapshot_id = "2026-09-19"
+price_definition = "quote_per_night_2026"   # never compare with 2025 prices
+short_stay_max_nights = 7
+long_stay_min_nights = 28
+
+[llm]                        # owner: David Reeves
+model = "claude-haiku-5-5"
+max_tokens = 800
+
+[market]                     # owner: Jiwon Park
+same_room_type = true
+max_distance_km = 1.0
+max_capacity_difference = 2
+max_comparables = 20
+min_comparables = 5
+
+[pricing]                    # owner: Narain
+outlier_low_percentile = 1
+outlier_high_percentile = 99
+weekend_nights = ["Friday", "Saturday"]
+
+[reviews]                    # owner: Xinrui Xu
+max_reviews_per_listing = 50
+categories = [
+    "cleanliness",
+    "noise",
+    "check-in",
+    "accuracy",
+    "amenities and maintenance",
+    "host communication",
+    "location and safety",
+    "value",
+]
+sentiments = ["positive", "neutral", "negative"]
+
+[investment]                 # owner: Kezia Mally Puteri
+# Placeholder values until each one has a source.
+occupancy_conservative = 0.45
+occupancy_base = 0.58
+occupancy_optimistic = 0.70
+monthly_expense_rate = 0.35   # share of revenue, placeholder
+
+[checker]                    # owner: Ziling Yan
+number_tolerance = 0.01       # a number must match within 1%
+missing_source_status = "FAIL"
+low_confidence_status = "FLAG"

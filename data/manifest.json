@@ -1,0 +1,27 @@
+{
+  "source": "Inside Airbnb, Chicago, Illinois, United States",
+  "source_page": "https://insideairbnb.com/get-the-data/",
+  "license": "Creative Commons Attribution 4.0 International (CC BY 4.0). Credit Inside Airbnb.",
+  "snapshots": [
+    {
+      "snapshot_id": "2026-09-19",
+      "price_definition": "quote_per_night_2026",
+      "files": [
+        {
+          "name": "listings.csv.gz",
+          "url": "https://data.insideairbnb.com/united-states/il/chicago/2026-09-19/data/listings.csv.gz",
+          "sha256": "65e6e2b9913c9ee3f57bac9d0be9b1ebf07bd8c2c776edede348e77213e503c2",
+          "bytes": 5537162,
+          "downloaded_utc": "2026-11-16"
+        },
+        {
+          "name": "reviews.csv.gz",
+          "url": "https://data.insideairbnb.com/united-states/il/chicago/2026-09-19/data/reviews.csv.gz",
+          "sha256": "896594fbcde1585515904f8bfe7b868f9460e9a91066bd7a60dbfc87cf60d97d",
+          "bytes": 61528094,
+          "downloaded_utc": "2026-11-17"
+        }
+      ]
+    }
+  ]
+}
