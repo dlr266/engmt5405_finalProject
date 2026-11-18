@@ -1,1 +1,96 @@
-# engmt5405_finalProject
+# Airbnb360
+
+A team of AI agents that helps short-term rental hosts in Chicago decide what to charge, how they compare
+with nearby listings, what to fix based on guest reviews, and whether a property is worth investing in.
+ENMGT 5405 Applied AI, final project.
+
+The system gives advice only. It does not change any listing or make any purchase.
+
+## Set up (about five minutes)
+
+1. Install [git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+2. Clone the repository and install everything:
+   ```
+   git clone https://github.com/dlr266/engmt5405_finalProject.git
+   cd engmt5405_finalProject
+   uv sync
+   ```
+3. Run the tests. They need no API key and cost nothing:
+   ```
+   uv run pytest
+   ```
+4. Make your own branch, named after your module:
+   ```
+   git checkout -b market-agent
+   ```
+
+Keep your clone outside iCloud, OneDrive, or Dropbox folders. Synced folders can damage git files.
+
+## The API key
+
+Only needed when you want real model answers. Tests never need it.
+
+1. Copy `.env.example` to `.env`.
+2. Paste the shared key after `ANTHROPIC_API_KEY=`.
+3. Check it works: `uv run python -m src.common.llm`
+
+Never commit `.env`. Git already ignores it.
+
+## Where things are
+
+| Path | Owner | What it holds |
+|---|---|---|
+| `docs/contracts.md` | David Reeves | **Read this first.** What every agent takes in and returns. |
+| `config/decisions.toml` | one section per owner | Tunable settings. Do not hard-code these values. |
+| `src/common/` | David Reeves | Shared helpers: contract, state, settings, data loader, Claude API helper |
+| `src/data_pipeline/` | David Reeves | Download and cleaning scripts |
+| `src/graph/` | David Reeves | The LangGraph workflow and the strategy agent |
+| `src/agents/market.py` | Jiwon Park | Market Intelligence agent |
+| `src/agents/pricing.py`, `models/` | Narain | Dynamic Pricing agent |
+| `src/agents/reviews.py` | Xinrui Xu | Guest Review Intelligence agent |
+| `src/agents/investment.py` | Kezia Mally Puteri | Investment & Compliance agent |
+| `src/agents/checker.py` | Ziling Yan | Checker agent |
+| `app/`, `workflows/` | Kezia Mally Puteri | Streamlit dashboard, n8n weekly report |
+| `tests/`, `evals/` | each owner, Ziling Yan | One test file per module, evaluation results |
+| `data/sample/` | David Reeves | Small sample dataset for building and testing |
+
+Every agent file holds a placeholder today. Replace the body of `run(state)` in your own file.
+
+## How to write your agent
+
+```python
+from src.common.contracts import make_evidence, make_result, make_source
+from src.common.config import load_settings
+from src.common.data import load_tables
+from src.common.llm import ask_llm
+
+
+def run(state):
+    tables = load_tables()                      # sample data
+    settings = load_settings()["market"]        # your section of the settings file
+    ...
+    return make_result(agent="market", recommendation=..., evidence=[...],
+                       assumptions=[...], uncertainty="low", flags=[])
+```
+
+Rules for all code:
+
+1. Python computes every number. Use the LLM only to explain or classify.
+2. Every number in your output is an evidence item with a source.
+3. Call the LLM only through `ask_llm()`. Pass a realistic `fake_reply` so your tests run offline.
+4. Missing or odd data returns a flag. Never guess a value.
+5. Edit only your own files. To change a shared file, ask David.
+6. Never compare 2025 prices with 2026 prices. The price field changed meaning.
+
+## How to hand in work
+
+1. Find your task in [Issues](https://github.com/dlr266/engmt5405_finalProject/issues) or on the
+   [task board](https://github.com/users/dlr266/projects/1).
+2. Push your branch and open a pull request. Write `Closes #` and the issue number in the description.
+3. Tests must pass. One teammate approves. The issue closes when the pull request merges.
+4. Add the AI tools you used to `AI_USE.md`.
+
+## Data
+
+Inside Airbnb, Chicago snapshot of September 19, 2026 (insideairbnb.com), licensed CC BY 4.0.
+Sources and checksums are in `data/manifest.json`. Notes on the sample are in `data/sample/README.md`.

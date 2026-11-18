@@ -1,0 +1,15 @@
+# Secrets. Never commit the API key.
+.env
+
+# Full data files. Only data/sample/ and data/manifest.json are committed.
+data/raw/
+data/curated/
+
+# Local caches and tool files
+.cache/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.ipynb_checkpoints/

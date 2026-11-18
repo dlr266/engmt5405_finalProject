@@ -1,0 +1,21 @@
+listing_id,neighbourhood,room_type,demo_case
+31630602,Near West Side,Private room,normal
+1073362730570677543,West Town,Entire home/apt,normal
+626192524373148468,Lake View,Entire home/apt,normal
+1468486073816918019,Jefferson Park,Entire home/apt,normal
+38924654,Loop,Entire home/apt,normal
+929716689223008024,Garfield Ridge,Entire home/apt,normal
+14556304,Edgewater,Private room,normal
+1089294912502449129,Brighton Park,Entire home/apt,normal
+893347817779329722,Dunning,Entire home/apt,normal
+1579749924131737561,Near North Side,Private room,normal
+940563795661048271,Belmont Cragin,Entire home/apt,normal
+1086376413099496945,Near South Side,Entire home/apt,normal
+1404451433779541458,Portage Park,Entire home/apt,normal
+33636138,Lower West Side,Entire home/apt,normal
+1111594719067783542,Near North Side,Private room,no_license
+1653649886808318571,Near North Side,Private room,no_license
+1252943953599434616,Bridgeport,Entire home/apt,no_price
+1579424703435711851,Woodlawn,Entire home/apt,no_reviews
+40674594,Irving Park,Entire home/apt,long_stay_quote
+719144162937963429,Austin,Entire home/apt,few_comparables
