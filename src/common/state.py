@@ -3,6 +3,27 @@
 Each step reads what it needs and fills in its own key. Nobody edits another module's key.
 The table in docs/contracts.md lists every key and who writes it.
 """
+from typing import TypedDict
+
+
+class State(TypedDict, total=False):
+    """The keys of the shared state. LangGraph needs this list to know what the workflow may write.
+
+    It is still a plain dictionary when the code runs. The words after each colon only say what kind
+    of value the key holds. Keep this list the same as the table in docs/contracts.md.
+    """
+    snapshot_id: str
+    listing_id: int
+    investment_inputs: dict
+    listing: dict
+    market: dict
+    pricing: dict
+    reviews: dict
+    investment: dict
+    checker: dict
+    strategy: dict
+    human_approved: bool
+    errors: list
 
 
 def new_state(listing_id, snapshot_id="2026-09-19", investment_inputs=None):
