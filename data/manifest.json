@@ -5,6 +5,7 @@
   "snapshots": [
     {
       "snapshot_id": "2026-09-19",
+      "role": "main",
       "price_definition": "quote_per_night_2026",
       "files": [
         {
@@ -20,6 +21,41 @@
           "sha256": "896594fbcde1585515904f8bfe7b868f9460e9a91066bd7a60dbfc87cf60d97d",
           "bytes": 61528094,
           "downloaded_utc": "2026-11-17"
+        },
+        {
+          "name": "calendar.csv.gz",
+          "url": "https://data.insideairbnb.com/united-states/il/chicago/2026-09-19/data/calendar.csv.gz",
+          "sha256": "241673b50fea2683cab2cff61c65ff11109990d8c262fa57d69ff6b744e10e6d",
+          "bytes": 7614880,
+          "downloaded_utc": "2026-11-18"
+        },
+        {
+          "name": "neighbourhoods.csv",
+          "url": "https://data.insideairbnb.com/united-states/il/chicago/2026-09-19/visualisations/neighbourhoods.csv",
+          "sha256": "f670d17812e414f5c5db7420845d675fddf4dd8de6c893f3328ea078bedd9a84",
+          "bytes": 1042,
+          "downloaded_utc": "2026-11-18"
+        },
+        {
+          "name": "neighbourhoods.geojson",
+          "url": "https://data.insideairbnb.com/united-states/il/chicago/2026-09-19/visualisations/neighbourhoods.geojson",
+          "sha256": "a115a860aa45a96e07e3741fd426c66211193307fc920e21c6f9def15f747c8f",
+          "bytes": 1210505,
+          "downloaded_utc": "2026-11-18"
+        }
+      ]
+    },
+    {
+      "snapshot_id": "2026-06-24",
+      "role": "backtest",
+      "price_definition": "quote_per_night_2026",
+      "files": [
+        {
+          "name": "listings.csv.gz",
+          "url": "https://data.insideairbnb.com/united-states/il/chicago/2026-06-24/data/listings.csv.gz",
+          "sha256": "8f0e61e8eef19a0af6a9337cf72442375e390b32784fa4f32b4f9c14c9cc9f69",
+          "bytes": 5059667,
+          "downloaded_utc": "2026-11-18"
         }
       ]
     }
