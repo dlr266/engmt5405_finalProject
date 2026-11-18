@@ -11,11 +11,15 @@ The sample is enough to build and test. For the full tables, run the data pipeli
     uv run python -m src.data_pipeline.build
 
 Then use load_tables("curated"). The same three tables come back, with every Chicago listing.
+To make every module read the full tables in one run, set the environment variable AIRBNB360_DATA=curated
+(the run command does this for you:  uv run python -m src.graph.run <listing id> --data curated).
 The pipeline also writes larger extra tables. Load one of those by name when you need it:
 
     calendar = load_table("calendar")              # one row per listing per date
     june = load_table("listings_2026-06-24")       # an earlier snapshot, for backtests
 """
+import os
+
 import pandas as pd
 
 from src.common.config import REPO_ROOT
@@ -23,8 +27,19 @@ from src.common.config import REPO_ROOT
 TABLE_NAMES = ["listings", "reviews", "demo_listings"]
 
 
-def load_tables(source="sample"):
-    """Return a dictionary of pandas tables. source is "sample" or "curated"."""
+def default_source():
+    """Return "sample" unless the environment variable AIRBNB360_DATA says "curated".
+
+    This is the one switch for the whole project. Every module that calls load_tables() with no
+    argument follows it, so a run never mixes sample data in one agent with full data in another.
+    """
+    return os.environ.get("AIRBNB360_DATA", "sample")
+
+
+def load_tables(source=None):
+    """Return a dictionary of pandas tables. source is "sample" or "curated". Left empty, it follows default_source()."""
+    if source is None:
+        source = default_source()
     folder = REPO_ROOT / "data" / source
     if not folder.exists():
         raise FileNotFoundError("No data folder at %s. For full data, run the data pipeline first." % folder)

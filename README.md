@@ -56,6 +56,41 @@ Never commit `.env`. Git already ignores it.
 
 Every agent file holds a placeholder today. Replace the body of `run(state)` in your own file.
 
+## Run the whole workflow
+
+One command runs one listing through every agent and prints one combined result:
+
+```
+uv run python -m src.graph.run 31630602
+```
+
+- The number is a listing ID. The 20 demo listing IDs are in `data/sample/demo_listings.csv`.
+- Add `--json` to print the whole final state as JSON, for example to save it for the dashboard:
+  `uv run python -m src.graph.run 31630602 --json > result.json`
+- Add `--data curated` to read the full tables instead of the sample (see "Full data" below).
+
+The steps, as built in `src/graph/build_graph.py`:
+
+```mermaid
+graph TD;
+    start([start]) --> load_listing;
+    load_listing -. listing not found .-> stop([end]);
+    load_listing --> market_agent;
+    market_agent --> pricing_agent;
+    pricing_agent --> reviews_agent;
+    reviews_agent --> investment_agent;
+    investment_agent --> checker_agent;
+    checker_agent -. FAIL .-> stop;
+    checker_agent -- PASS or FLAG --> strategy_agent;
+    strategy_agent --> stop;
+```
+
+- Each step reads the shared state and fills in its own key (see `docs/contracts.md`).
+- `state["listing"]` is the same dictionary that `get_listing()` returns. A missing value is NaN. Test it with `pd.isna(value)`.
+- If an agent crashes, the run continues. The error goes into `state["errors"]` and the checker reports the missing result.
+- If the checker says FAIL, the run stops before the strategy agent.
+- When your agent replaces its placeholder, the workflow picks it up. Nothing in `src/graph/` needs to change.
+
 ## How to write your agent
 
 ```python
