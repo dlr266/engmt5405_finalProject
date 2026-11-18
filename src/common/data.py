@@ -6,7 +6,15 @@
     reviews = tables["reviews"]       # recent reviews for the 20 demo listings
     demo = tables["demo_listings"]    # the 20 demo listing IDs and why each one was chosen
 
-The full tables arrive with the data pipeline (task 2.1). Then use load_tables("curated").
+The sample is enough to build and test. For the full tables, run the data pipeline once:
+
+    uv run python -m src.data_pipeline.build
+
+Then use load_tables("curated"). The same three tables come back, with every Chicago listing.
+The pipeline also writes larger extra tables. Load one of those by name when you need it:
+
+    calendar = load_table("calendar")              # one row per listing per date
+    june = load_table("listings_2026-06-24")       # an earlier snapshot, for backtests
 """
 import pandas as pd
 
@@ -36,3 +44,24 @@ def get_listing(tables, listing_id):
     if len(rows) == 0:
         return None
     return rows.iloc[0].to_dict()
+
+
+def load_table(name, source="curated"):
+    """Return one table by name, for example load_table("calendar") or load_table("listings_2026-06-24")."""
+    file = REPO_ROOT / "data" / source / (name + ".csv")
+    if not file.exists():
+        raise FileNotFoundError("No table at %s. For full data, run the data pipeline first." % file)
+    return pd.read_csv(file)
+
+
+def require_same_price_definition(*listing_tables):
+    """Stop with an error if the listing tables do not all use the same kind of price.
+
+    Call this before comparing or pooling prices from two tables, for example two snapshots.
+    A 2025 price (base nightly price) and a 2026 price (quote for a sampled stay) must never be mixed.
+    """
+    definitions = set()
+    for table in listing_tables:
+        definitions.update(table["price_definition"].unique())
+    if len(definitions) > 1:
+        raise ValueError("These tables use different price definitions and must not be compared: %s" % sorted(definitions))

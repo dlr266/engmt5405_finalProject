@@ -45,3 +45,19 @@ def clean_reviews(raw):
     table = table.rename(columns={"id": "review_id"})
     table = table.dropna(subset=["comments"])
     return table
+
+
+def clean_calendar(raw):
+    """Return a tidy calendar table: one row per listing per date.
+
+    The 2026 calendar file has no price column. It only says whether each night is open for booking.
+    A closed night can be a booking or a night the host blocked. The data cannot tell them apart.
+    """
+    table = raw[["listing_id", "date", "available", "minimum_nights", "maximum_nights"]].copy()
+    table["available"] = table["available"] == "t"  # the raw file writes "t" for true and "f" for false
+    return table
+
+
+def clean_neighbourhoods(raw):
+    """Return the list of official neighbourhood names. The group column is empty for Chicago, so it is dropped."""
+    return raw[["neighbourhood"]].sort_values("neighbourhood").reset_index(drop=True)

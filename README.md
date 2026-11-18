@@ -94,3 +94,28 @@ Rules for all code:
 
 Inside Airbnb, Chicago snapshot of September 19, 2026 (insideairbnb.com), licensed CC BY 4.0.
 Sources and checksums are in `data/manifest.json`. Notes on the sample are in `data/sample/README.md`.
+
+### Full data (optional)
+
+The sample in `data/sample/` is enough to build and test your module. To get every Chicago listing, run one command:
+
+```
+uv run python -m src.data_pipeline.build
+```
+
+It downloads about 80 MB from Inside Airbnb, checks each file against the checksum in `data/manifest.json`,
+and writes the cleaned tables to `data/curated/` (about 290 MB, never committed). Then:
+
+```python
+from src.common.data import load_table, load_tables
+
+tables = load_tables("curated")              # same three tables as the sample, with all 8,695 listings
+calendar = load_table("calendar")            # one row per listing per date: is the night open?
+june = load_table("listings_2026-06-24")     # the June 2026 snapshot, for the pricing backtest
+```
+
+The same command rewrites `docs/data_quality_report.md`: the schema, data-quality, and coverage report.
+Read it before you trust a column. For example, `bathrooms` is empty in the source file.
+
+To add a snapshot, add it to `data/manifest.json` with its file addresses and run the command again.
+The checksum of each new file is recorded on its first download.
