@@ -1,0 +1,41 @@
+# Runs the whole test suite on GitHub every time someone pushes or opens a pull request.
+# A red X on a pull request means a test failed. Click "Details" to see which one.
+# Owner: Ziling Yan.
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+
+      - name: Install Python and the project's packages
+        run: uv sync --locked
+
+      - name: Run the tests (no API key needed)
+        run: uv run pytest -v
+
+  docker:
+    # Builds the Docker image and runs the tests inside it, to prove the project runs the same anywhere.
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Build the image
+        run: docker build -t airbnb360 .
+
+      - name: Run the tests inside the image
+        run: docker run --rm airbnb360
+
+      - name: Run one demo listing inside the image
+        run: docker run --rm airbnb360 uv run python -m src.graph.run 31630602
