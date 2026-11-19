@@ -91,6 +91,28 @@ graph TD;
 - If the checker says FAIL, the run stops before the strategy agent.
 - When your agent replaces its placeholder, the workflow picks it up. Nothing in `src/graph/` needs to change.
 
+### How the combined plan is made
+
+The strategy agent (`src/graph/strategy.py`) makes no LLM call and computes no new number. It applies three written rules:
+
+1. **Checker rule.** A result the checker held is not used.
+2. **Price conflict rule.** The market and pricing numbers are each compared with the listing's own price.
+   If one points higher and the other lower, only the agent with the lower uncertainty is followed.
+   On a tie, market is followed, because its number is observed and the pricing number is modeled.
+   The rule that was used is written into `strategy["conflict_rule"]`.
+3. **Order rule.** The advice that is left is listed in the order set in the settings file.
+
+For the price check to run, two agents must use these claim IDs for one evidence item each:
+
+| Agent | Claim ID | Value |
+|---|---|---|
+| Market | `market.median_price` | Median price of the comparable listings, USD per night |
+| Pricing | `pricing.suggested_price` | The suggested nightly price, USD per night |
+
+If either item is missing, or the listing has no short-stay price, nothing is set aside and
+`conflict_rule` says why, starting with `Not checked:`. The order, the claim IDs, the 5% band, and the
+tie winner are in the `[strategy]` section of `config/decisions.toml`.
+
 ## How to write your agent
 
 ```python
