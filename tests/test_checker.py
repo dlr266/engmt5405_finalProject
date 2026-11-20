@@ -186,3 +186,41 @@ def test_table_not_in_this_data_is_flagged_not_failed():
 def test_same_claim_id_twice_is_flagged():
     result = checker.run(state_with(clean_result("market", [median_item(), median_item()])))
     assert result["status"] == "FLAG"
+
+
+# ----- reviews cited in a source -------------------------------------------------------
+
+def review_item(value=None, review_ids=None, quotes=None, listing_id=DEMO_ID):
+    """A complaint count built from two real reviews of the demo listing, the way the reviews agent writes it."""
+    reviews = load_tables()["reviews"]
+    mine = reviews[reviews["listing_id"] == DEMO_ID].head(2)
+    ids = [str(review_id) for review_id in mine["review_id"]]
+    real_quotes = [{"review_id": str(r.review_id), "quote": str(r.comments)[:20]} for r in mine.itertuples()]
+    source = make_source(SNAPSHOT, "reviews", "comments", [listing_id], "Python count of distinct review IDs")
+    source["review_ids"] = ids if review_ids is None else review_ids
+    source["review_quotes"] = real_quotes if quotes is None else quotes
+    return make_evidence("reviews.complaint_noise", "noise complaints",
+                         len(source["review_ids"]) if value is None else value, "reviews", "modeled", source)
+
+
+def test_real_review_citations_pass():
+    result = checker.run(state_with(clean_result("market", [review_item()])))
+    assert result["status"] == "PASS"
+    assert any("cited reviews exist" in line for line in result["trace"])
+
+
+def test_review_id_that_does_not_exist_fails():
+    item = review_item()
+    item["source"]["review_ids"] = item["source"]["review_ids"] + ["123"]
+    item["value"] = len(item["source"]["review_ids"])
+    assert checker.run(state_with(clean_result("market", [item])))["status"] == "FAIL"
+
+
+def test_invented_quote_fails():
+    item = review_item()
+    item["source"]["review_quotes"][0]["quote"] = "The room smelled of smoke"
+    assert checker.run(state_with(clean_result("market", [item])))["status"] == "FAIL"
+
+
+def test_count_that_does_not_match_the_cited_reviews_fails():
+    assert checker.run(state_with(clean_result("market", [review_item(value=5)])))["status"] == "FAIL"

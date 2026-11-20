@@ -8,7 +8,10 @@ It never trusts a number it is given. For every agent result it:
 3. recomputes every "observed" number from the table, column, listing IDs and calculation
    named in its source, and compares it with the reported value,
 4. checks "modeled" and "assumed" numbers are real numbers and their listing IDs exist,
-5. checks every number written in the recommendation text also appears in the evidence.
+5. checks every number written in the recommendation text also appears in the evidence,
+6. when a source lists the reviews behind a number ("review_ids", and optionally "review_quotes"),
+   checks each review exists for that listing, each quote is copied exactly from its review,
+   and a count equals the number of distinct reviews listed.
 
 Status:
 - FAIL: a result is missing or broken, a listing ID does not exist, a source column does not exist,
@@ -147,6 +150,9 @@ class Checker:
             self.hold(claim_id, invalid=True)
             return
 
+        if "review_ids" in source and not self.check_review_citations(claim_id, item, source):
+            return
+
         if item["kind"] == "observed":
             self.check_observed(claim_id, item, source, table, id_column)
         elif item["kind"] == "modeled":
@@ -191,6 +197,41 @@ class Checker:
             self.note("FAIL", "%s: reported %s, but %s of %s is %s" % (claim_id, item["value"], calculation,
                                                                     column, expected))
             self.hold(claim_id, invalid=True)
+
+    # ----- reviews cited in a source -------------------------------------------
+
+    def check_review_citations(self, claim_id, item, source):
+        """Check the reviews a number is built from. Return False (and hold the claim) if any check fails."""
+        reviews = load_tables()["reviews"]
+        mine = reviews[reviews["listing_id"].isin(source["listing_ids"])]
+        text_by_id = dict(zip(mine["review_id"].astype(str), mine["comments"].astype(str)))
+        review_ids = [str(review_id) for review_id in source["review_ids"]]
+
+        unknown = [review_id for review_id in review_ids if review_id not in text_by_id]
+        if unknown:
+            self.note("FAIL", "%s: review IDs not found for this listing: %s" % (claim_id, unknown[:5]))
+            self.hold(claim_id, invalid=True)
+            return False
+
+        for citation in source.get("review_quotes", []):
+            review_id = str(citation.get("review_id"))
+            quote = str(citation.get("quote", ""))
+            if review_id not in review_ids or not quote or quote not in text_by_id.get(review_id, ""):
+                self.note("FAIL", "%s: quote is not copied exactly from review %s: %r" % (claim_id, review_id,
+                                                                                         quote[:60]))
+                self.hold(claim_id, invalid=True)
+                return False
+
+        if "count" in str(source["calculation"]).lower() and is_number(item["value"]):
+            distinct = len(set(review_ids))
+            if item["value"] != distinct:
+                self.note("FAIL", "%s: reported %s, but the source lists %d distinct reviews"
+                          % (claim_id, item["value"], distinct))
+                self.hold(claim_id, invalid=True)
+                return False
+
+        self.note("PASS", "%s: %d cited reviews exist and every quote matches" % (claim_id, len(review_ids)))
+        return True
 
     # ----- numbers written in the recommendation text ---------------------------
 
