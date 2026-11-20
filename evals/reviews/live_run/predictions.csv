@@ -1,0 +1,913 @@
+listing_id,review_id,snapshot_id,prediction_status,sentiment,cleanliness,noise,check-in,accuracy,amenities and maintenance,host communication,location and safety,value,complaint_evidence
+31630602,1760889137390794627,2026-09-19,classified,neutral,0,0,0,0,0,0,0,1,"[{""category"": ""value"", ""review_id"": ""1760889137390794627"", ""quote"": ""有點貴""}]"
+31630602,1748648592015030302,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1745763122228968234,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1743679298485929866,2026-09-19,classified,neutral,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1743679298485929866"", ""quote"": ""si hay gente ruidosa porque se escucha bastante""}]"
+31630602,1737066486880027923,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1729036927960506302,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1702413937306011161,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1688594969353225408,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1686487284282866220,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1677740665855050154,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1674795875398081534,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1667606118361268700,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1576251542275503748,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1531274154598234059,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1514612479531118702,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1489319926247385673,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1485002911434401066,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1439955624893085506,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1434166325154940994,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1429905034946702926,2026-09-19,classified,positive,0,0,0,0,1,0,1,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1429905034946702926"", ""quote"": ""The bed was pretty hard""}, {""category"": ""location and safety"", ""review_id"": ""1429905034946702926"", ""quote"": ""a man got out of his car and followed us up until we got through the front gate""}]"
+31630602,1417561282065366794,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1399469892482230583,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1392128094862582655,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1385649005572760930,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1358913417368971549,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1353034258393864773,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1348044337529570789,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1313207485337729737,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1302293148896433641,2026-09-19,classified,negative,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1302293148896433641"", ""quote"": ""The water heater for hot water was not working""}]"
+31630602,1265300378626175353,2026-09-19,classified,positive,0,0,0,0,1,1,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1265300378626175353"", ""quote"": ""The hot water went out""}, {""category"": ""host communication"", ""review_id"": ""1265300378626175353"", ""quote"": ""I messaged -- no answer""}]"
+31630602,1255938859772633401,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1250137446408494038,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1245819973331433280,2026-09-19,classified,neutral,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1245819973331433280"", ""quote"": ""no ac in the room""}]"
+31630602,1229768910371261735,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1224003318410075049,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1216065897720492511,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1211006066982244923,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1202245536986089007,2026-09-19,classified,positive,0,0,1,0,0,0,0,0,"[{""category"": ""check-in"", ""review_id"": ""1202245536986089007"", ""quote"": ""was a little difficult to find at first""}]"
+31630602,1192904390893038296,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1185613075591270769,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1180518224457591295,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1179087718199734351,2026-09-19,classified,negative,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1179087718199734351"", ""quote"": ""the toilet was out of order for our entire stay""}]"
+31630602,1177688944620172416,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1171124769228231144,2026-09-19,classified,negative,0,0,1,0,1,1,0,0,"[{""category"": ""check-in"", ""review_id"": ""1171124769228231144"", ""quote"": ""there are 3 different codes for 3 different doors""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1171124769228231144"", ""quote"": ""Our room was missing the TV remote""}, {""category"": ""host communication"", ""review_id"": ""1171124769228231144"", ""quote"": ""The host never responded to questions I asked them through the app""}]"
+31630602,1169640908518063272,2026-09-19,classified,positive,0,0,1,0,0,0,1,0,"[{""category"": ""check-in"", ""review_id"": ""1169640908518063272"", ""quote"": ""Had trouble getting in as UK phone couldn’t access WiFi""}, {""category"": ""location and safety"", ""review_id"": ""1169640908518063272"", ""quote"": ""the CCTV in appt as this was strange to us  and made it hard to relax""}]"
+31630602,1163850187452939631,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1163850187452939631"", ""quote"": ""The room is quite small""}]"
+31630602,1160979293750752390,2026-09-19,classified,neutral,0,1,0,1,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1160979293750752390"", ""quote"": ""the walls are paperthin and you hear every noise""}, {""category"": ""accuracy"", ""review_id"": ""1160979293750752390"", ""quote"": ""the room was a bit tinier than we expacted it to be""}]"
+31630602,1155878087311659178,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1153707531731729515,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+31630602,1150126487944993064,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1669738346115394030,2026-09-19,classified,neutral,0,1,0,0,0,0,1,0,"[{""category"": ""noise"", ""review_id"": ""1669738346115394030"", ""quote"": ""The furnace was SO LOUD!""}, {""category"": ""location and safety"", ""review_id"": ""1669738346115394030"", ""quote"": ""Parking can be tricky""}]"
+1073362730570677543,1662518403556692238,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1653151189841525704,2026-09-19,classified,neutral,1,1,0,0,0,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1653151189841525704"", ""quote"": ""the bathroom and floors could’ve been cleaner""}, {""category"": ""noise"", ""review_id"": ""1653151189841525704"", ""quote"": ""it can get kind of loud between neighbors overhead, outdoor traffic, and the furnace kicking on and off""}]"
+1073362730570677543,1644436880128447480,2026-09-19,classified,positive,0,0,1,0,0,0,0,0,"[{""category"": ""check-in"", ""review_id"": ""1644436880128447480"", ""quote"": ""the check-in code to the front door is too complicated""}]"
+1073362730570677543,1630691653632376197,2026-09-19,classified,positive,0,1,0,0,1,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1630691653632376197"", ""quote"": ""Heat is pretty loud when it kicks on""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1630691653632376197"", ""quote"": ""the shower takes a few mins to warm up""}]"
+1073362730570677543,1621197107304558216,2026-09-19,classified,neutral,1,1,0,0,1,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1621197107304558216"", ""quote"": ""there was a lot of dust and dirt behind the doors""}, {""category"": ""noise"", ""review_id"": ""1621197107304558216"", ""quote"": ""Cars can be heard from the street""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1621197107304558216"", ""quote"": ""The shower takes 5-10 minutes to heat up""}]"
+1073362730570677543,1611772668111661779,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1604532913936323589,2026-09-19,classified,negative,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1604532913936323589"", ""quote"": ""Sería bueno una remodelación""}]"
+1073362730570677543,1561059069098112336,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1518977894144106998,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1511729594066905533,2026-09-19,classified,positive,1,0,0,0,1,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1511729594066905533"", ""quote"": ""The bathroom wasn’t very clean when we got there.""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1511729594066905533"", ""quote"": ""Shower water pressure is really weak and drainage was slow""}]"
+1073362730570677543,1510318900055612497,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1479161205326400339,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1436385469571787973,2026-09-19,classified,positive,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1436385469571787973"", ""quote"": ""A little noisy""}]"
+1073362730570677543,1433501156287854639,2026-09-19,classified,negative,1,0,0,0,1,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1433501156287854639"", ""quote"": ""not the cleanest airbnb I’ve stayed at""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1433501156287854639"", ""quote"": ""Beds were uncomfortable""}]"
+1073362730570677543,1397289887330256344,2026-09-19,classified,neutral,0,1,0,0,1,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1397289887330256344"", ""quote"": ""The bedroom in the front would be noisy as it's right above the street""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1397289887330256344"", ""quote"": ""Wifi went down once at 9pm""}]"
+1073362730570677543,1393569911159602194,2026-09-19,classified,positive,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1393569911159602194"", ""quote"": ""the upstairs residents do have very heavy footsteps""}]"
+1073362730570677543,1374098834048053898,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1366878254182849202,2026-09-19,classified,neutral,1,1,0,0,0,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1366878254182849202"", ""quote"": ""el ingreso es muy sucio""}, {""category"": ""noise"", ""review_id"": ""1366878254182849202"", ""quote"": ""se escuchan todos los pasos que dan los del apartamento de arriba""}]"
+1073362730570677543,1359579574504936455,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1332755892092020057,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1325521730591363745,2026-09-19,classified,positive,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1325521730591363745"", ""quote"": ""the neighbor above has hard foot steps""}]"
+1073362730570677543,1312496723027833997,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1311042356406612793,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1305283076260025691,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1297209935383875386,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1293668223654295810,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1287840455861134706,2026-09-19,classified,negative,1,0,0,0,0,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1287840455861134706"", ""quote"": ""dusty rooms, dirty bathroom & towels""}]"
+1073362730570677543,1278443328662543599,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1276917505774956733,2026-09-19,classified,positive,0,1,1,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1276917505774956733"", ""quote"": ""one of the bedrooms/living room gets a quite a bit of street noise""}, {""category"": ""check-in"", ""review_id"": ""1276917505774956733"", ""quote"": ""quite a few stairs to climb""}]"
+1073362730570677543,1275512166185130203,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1258816943056841528,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1258816943056841528"", ""quote"": ""There is not too much furniture""}]"
+1073362730570677543,1257425297923956683,2026-09-19,classified,neutral,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1257425297923956683"", ""quote"": ""Floors are noisy including neighbor upstairs""}]"
+1073362730570677543,1253791941753081916,2026-09-19,classified,negative,1,0,0,0,1,1,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1253791941753081916"", ""quote"": ""A walkup with a filthy entrance""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1253791941753081916"", ""quote"": ""shower head broken spewing water everywhere""}, {""category"": ""host communication"", ""review_id"": ""1253791941753081916"", ""quote"": ""Appears host, although responsive, not connected to unit's living condition/presentation""}]"
+1073362730570677543,1251517476207088485,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1250104815928983474,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1245737599126477978,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1244327082782866267,2026-09-19,classified,negative,1,1,0,0,0,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1244327082782866267"", ""quote"": ""the place needs attention in regards to cleaning""}, {""category"": ""noise"", ""review_id"": ""1244327082782866267"", ""quote"": ""There was very load music all night long during the week""}]"
+1073362730570677543,1241400220298687234,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1239992940233385663,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1237071449826125179,2026-09-19,classified,negative,1,0,0,0,1,0,0,1,"[{""category"": ""cleanliness"", ""review_id"": ""1237071449826125179"", ""quote"": ""could use a deep clean""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1237071449826125179"", ""quote"": ""dryer machine serviced, air filters replaced""}, {""category"": ""value"", ""review_id"": ""1237071449826125179"", ""quote"": ""Pricey for just a few days""}]"
+1073362730570677543,1226967151808028750,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1221121594019845927,2026-09-19,classified,negative,1,0,0,0,1,1,0,1,"[{""category"": ""cleanliness"", ""review_id"": ""1221121594019845927"", ""quote"": ""the hallways were covered in dust/dirt and cobwebs""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1221121594019845927"", ""quote"": ""the front door of the place did not look or close""}, {""category"": ""host communication"", ""review_id"": ""1221121594019845927"", ""quote"": ""he blamed it on the landlord""}, {""category"": ""value"", ""review_id"": ""1221121594019845927"", ""quote"": ""Overall, not worth the price on the listing for around $950 for two nights""}]"
+1073362730570677543,1219666923616769275,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1214637433119750400,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1189282420663743044,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1184869803087398653,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1183441649100636127,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1073362730570677543,1180535328786225125,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1180535328786225125"", ""quote"": ""there was an issue with the washing machine that unfortunately meant we couldn’t use that amenity""}]"
+1073362730570677543,1175479786940682478,2026-09-19,classified,negative,1,0,0,0,1,0,0,1,"[{""category"": ""cleanliness"", ""review_id"": ""1175479786940682478"", ""quote"": ""you started to see some of the grime""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1175479786940682478"", ""quote"": ""the vent for the bathroom just was a gaping hole above the tub""}, {""category"": ""value"", ""review_id"": ""1175479786940682478"", ""quote"": ""just felt a little less of a value for the place itself""}]"
+626192524373148468,1753795014438286481,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1749500093028987744,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1746466197242208413,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1741308060368786180,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1723432420844197678,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1716133448647121947,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1713916749169201871,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1711803404222060420,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1698044709431845534,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1693013378242467944,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1691482174285604723,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1691482174285604723"", ""quote"": ""Steps were bit challenging for older folks""}]"
+626192524373148468,1688627438606957163,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1677735991265531946,2026-09-19,classified,positive,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1677735991265531946"", ""quote"": ""There is a lot of noise from the train during the day""}]"
+626192524373148468,1667591093334921564,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1642191552830707412,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1601639833141537619,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1587839144835459013,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1576269760790996398,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1571278980404221207,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1565404635307365657,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1540706873108431295,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1531307745381340152,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1529864219724309869,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1523324863768859056,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1485628673796642177,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1478415520196738221,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1464696197363151963,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1450179208228601005,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1439336835013393339,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1421177569961653532,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1418933445332850254,2026-09-19,classified,positive,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1418933445332850254"", ""quote"": ""if train bothers you""}]"
+626192524373148468,1413918955678492843,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1377003239627416808,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1363208202548569364,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1325570049986608921,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1318274350102654295,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1279797196587528541,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1276914635045399758,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1267470691730126504,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1261679178632759703,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1256612132415138818,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1231216494495211854,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1229853143658474571,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1218268744893585944,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1190708104121476703,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1185643125512825918,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1155892542581569531,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1152976581780896691,2026-09-19,unresolved,,,,,,,,,,[]
+626192524373148468,1150096273420150855,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+626192524373148468,1134908830833081462,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1776849746588041418,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1770383503415449812,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1762329788018493693,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1753865638126937796,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1743686598164831134,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1738590035087978054,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1734266410185172997,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1729206677663325408,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1723396500986247676,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1713222063173621745,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1708896345454150744,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1703058917797645185,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1698023368378101505,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1692935588735512629,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1682800796517284785,2026-09-19,unresolved,,,,,,,,,,[]
+1468486073816918019,1673386806748358484,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1668361933895426731,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1662557859302680173,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1654557637870506719,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1651615057763825611,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1645798930493533831,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1642175860216341104,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1621910165842827394,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1561842495150160488,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1550971461790757550,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1546532429098240631,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1540716395131290065,2026-09-19,unresolved,,,,,,,,,,[]
+1468486073816918019,1536456204510139247,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1536456204510139247"", ""quote"": ""Only complaint was the stairs because we had a stroller""}]"
+1468486073816918019,1532007041290449152,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1526287433726602100,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1526287433726602100"", ""quote"": ""I had wish there was a family/living room to relax in""}]"
+1468486073816918019,1521153878178621281,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1508922355853924403,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1508922355853924403"", ""quote"": ""The AC was not working the first day""}]"
+1468486073816918019,1500886514269543275,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1493608060543203250,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1481355084806898046,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1479102779010089548,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1468486073816918019,1476970526162202706,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1767473804454537341,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1764566600214778071,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1763108917773536784,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1758725035882935746,2026-09-19,classified,neutral,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1758725035882935746"", ""quote"": ""Things can get a little loud in the mornings with cars""}]"
+38924654,1748582356161671352,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1745709358409929224,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1744289621296270530,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1739208203533136138,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1736282505133928742,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1729036960746659782,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1719813248238767864,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1714746846094036111,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1713282658293403257,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1713282658293403257"", ""quote"": ""Light blocking curtains would have been nice""}]"
+38924654,1703844285963321696,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1699460569495200810,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1697971896566775128,2026-09-19,classified,neutral,0,0,0,0,0,0,0,1,"[{""category"": ""value"", ""review_id"": ""1697971896566775128"", ""quote"": ""a bit overpriced""}]"
+38924654,1693671472190724885,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1688606897263390204,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1682861867666377546,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1651658175117981993,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1650176563830258563,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1647264201946599870,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1644360660978934900,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1637825019332331480,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1627035922596542122,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1622691989796572346,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1616925445853726512,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1595867351903907372,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1590117254310152797,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1587134561890597546,2026-09-19,classified,neutral,0,0,0,1,1,0,1,0,"[{""category"": ""accuracy"", ""review_id"": ""1587134561890597546"", ""quote"": ""The pictures make it seem like there’s a lot of natural light but the place is pretty dark.""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1587134561890597546"", ""quote"": ""there is only 1 shower and that’s important to know.""}, {""category"": ""location and safety"", ""review_id"": ""1587134561890597546"", ""quote"": ""Absolutely not handicap friendly with VERY narrow hallways, and the ramp doors were barricaded.""}]"
+38924654,1583537731694495303,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1581393267185404706,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1577067848964212292,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1555971814347849542,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1550971568355022467,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1546623756960923194,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1536382486004816404,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1521893014254576663,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1520423373992858627,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1517593102104992973,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1515392595186636008,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1513252075299202776,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1502279484838110434,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1495034944202590203,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1480653825997279406,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1472611675677863874,2026-09-19,classified,neutral,0,1,1,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1472611675677863874"", ""quote"": ""sometimes their doors slamming sounded like they were inside my unit""}, {""category"": ""check-in"", ""review_id"": ""1472611675677863874"", ""quote"": ""Getting into the location required a close review of the detailed instructions""}]"
+38924654,1466096268780418923,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+38924654,1455231120459200253,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1455231120459200253"", ""quote"": ""no tiene persianas""}]"
+38924654,1439244210913641945,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1439244210913641945"", ""quote"": ""The rooftop wasn’t fully set up""}]"
+38924654,1436388804663675759,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1436388804663675759"", ""quote"": ""There is only one thing I didn't like""}]"
+929716689223008024,1764001047581360319,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1761636709758306925,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1758884171762080902,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1758884171762080902"", ""quote"": ""the water in the tubs took a raspy long time to drain out""}]"
+929716689223008024,1753822668057438358,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1752285547172795734,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1750186662280912829,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1747109026322709863,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1747109026322709863"", ""quote"": ""They wasn’t working right""}]"
+929716689223008024,1744428455868332512,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1740631630348267269,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1739299351403289947,2026-09-19,classified,positive,1,0,0,0,1,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1739299351403289947"", ""quote"": ""There’s a noticeable & distinct smell in the house""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1739299351403289947"", ""quote"": ""Some of the TVs weren’t working properly with the remotes""}]"
+929716689223008024,1718285559890196930,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1715946477550668429,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1710960799137567332,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1703807902969705173,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1700232033654882133,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1697285132027000716,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1693661736837270605,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1682779989007816415,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1677766502382416486,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1672689466100976198,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1663209696499796863,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1652387656054174966,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1647979483759737902,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1625607268810060296,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1561083906387454003,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1546586082437821295,2026-09-19,classified,neutral,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1546586082437821295"", ""quote"": ""the upstairs bedroom that walks out to the balcony got considerably colder than the rest of the house due to the glass doors""}]"
+929716689223008024,1540750747631418527,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1535682291941089572,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1531309357948252754,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1525474532942457309,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1520439974286157766,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1520439974286157766"", ""quote"": ""Location was farther away from downtown Chicago roughly 30 minutes""}]"
+929716689223008024,1516151317729407028,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1511779662610790047,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1507414455705366128,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1500922716403104353,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1495063528761535816,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1485003020322941846,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1480594003381403345,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1474774258997764224,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1471165576930632791,2026-09-19,classified,positive,0,1,0,0,0,0,1,0,"[{""category"": ""noise"", ""review_id"": ""1471165576930632791"", ""quote"": ""You definitely do hear the airplanes""}, {""category"": ""location and safety"", ""review_id"": ""1471165576930632791"", ""quote"": ""Parking did get crowded in the evening""}]"
+929716689223008024,1469684874098832032,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1466835210651201403,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1460320250574698799,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1449384136501086616,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1444359610290587863,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1440003538652256582,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1434983036550045020,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1429842248037610934,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1423291745078664002,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+929716689223008024,1403798354240488933,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1768940293642647766,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1758945373981638597,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1752930837307661848,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1749380180319607985,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1739325058644872112,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1729713298959643736,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1726086320650816237,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1721946589891146191,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1718341352367091175,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1708879564887369600,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1704603235328323236,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1698693509134919175,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1688651130873703044,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1678409691248166817,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1674120010159606986,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1668252776037392717,2026-09-19,classified,positive,0,0,0,1,0,0,0,0,"[{""category"": ""accuracy"", ""review_id"": ""1668252776037392717"", ""quote"": ""there wasn’t an actual door to close""}]"
+14556304,1663242015637510092,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1658191660312107107,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1652392017486410583,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1648795128225630739,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1643618918965610533,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1637860466311369021,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1621910594175532120,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1590755708064025700,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1582063746337424079,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1569771367982424741,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1559636628897122648,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1554545062479726847,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1548745229957084880,2026-09-19,classified,positive,0,1,1,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1548745229957084880"", ""quote"": ""sound does carry""}, {""category"": ""check-in"", ""review_id"": ""1548745229957084880"", ""quote"": ""No self check-in""}]"
+14556304,1545150229377823142,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1535737364023722771,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1532040351146706011,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1512462789463582409,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1500900692978850657,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1494360595392925604,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1483461728647297410,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1480582469118292851,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1476302782129841838,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1473372302469473761,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1465411673096484241,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1459553658994860204,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1456655981058403064,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1453064692386417184,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1440025013222704034,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1430538800114364722,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1409527326253980840,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1404461514592277720,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1397951662527183911,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1388585408775719849,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+14556304,1380552939772197674,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1766144923429852870,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1766144923429852870"", ""quote"": ""Λίγο αργό ήταν το ίντερνετ""}]"
+1089294912502449129,1763949426876411565,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1744363163525015501,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1732838711134514550,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1729146076295447781,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1729146076295447781"", ""quote"": ""Le seul petit inconvénient concernait le stationnement""}]"
+1089294912502449129,1716113637843787593,2026-09-19,classified,neutral,0,1,0,0,1,0,1,0,"[{""category"": ""noise"", ""review_id"": ""1716113637843787593"", ""quote"": ""hacía mucho ruido""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1716113637843787593"", ""quote"": ""El frigorífico también era muy ruidoso""}, {""category"": ""location and safety"", ""review_id"": ""1716113637843787593"", ""quote"": ""no es el mejor barrio""}]"
+1089294912502449129,1713951181573728108,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1708931296001026492,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1708931296001026492"", ""quote"": ""the water pressure is not great""}]"
+1089294912502449129,1589382861278413274,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1579893827808069424,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1556676037347979539,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1545806407919219402,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1521126788603780293,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1521126788603780293"", ""quote"": ""le confort des lits simples étaient moyen""}]"
+1089294912502449129,1499404534929530675,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1480624122862660869,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1470465687016426741,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1466063319104016229,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1455213920977752506,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1453071813628660766,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1444379533308582240,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1439998763581160356,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1439998763581160356"", ""quote"": ""no onsite parking""}]"
+1089294912502449129,1429137286618074054,2026-09-19,classified,positive,0,0,0,0,1,0,1,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1429137286618074054"", ""quote"": ""The remote may need new batteries and internet connection was slow""}, {""category"": ""location and safety"", ""review_id"": ""1429137286618074054"", ""quote"": ""If you are a person who doesnt do well with stairs, this place might not be for you due to the winding stairs""}]"
+1089294912502449129,1408854199997114217,2026-09-19,classified,negative,0,1,0,0,0,0,1,0,"[{""category"": ""noise"", ""review_id"": ""1408854199997114217"", ""quote"": ""there were thumping sounds and screams coming from downstairs""}, {""category"": ""location and safety"", ""review_id"": ""1408854199997114217"", ""quote"": ""we honestly feared for our safety""}]"
+1089294912502449129,1389262112323663624,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1384160492359517028,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1378350448644666965,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1378350448644666965"", ""quote"": ""Parking was a bit of a struggle in this area""}]"
+1089294912502449129,1363235587658393911,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1307364332996131173,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1300195118906150014,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1298037637588350598,2026-09-19,unresolved,,,,,,,,,,[]
+1089294912502449129,1292131929182722715,2026-09-19,classified,negative,0,1,0,0,1,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1292131929182722715"", ""quote"": ""Lots of noise from the apartment underneath""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1292131929182722715"", ""quote"": ""The bed was not comfortable at all""}]"
+1089294912502449129,1261688279189981293,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1247923068550739638,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1241394371769935247,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1236301700541381904,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1226157054320067698,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1213165995208673236,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1211025048856557654,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1209519243456018995,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1209519243456018995"", ""quote"": ""difficult to find parking on streets""}]"
+1089294912502449129,1206621217894618342,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1205150672567168493,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1165343118288415616,2026-09-19,classified,neutral,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1165343118288415616"", ""quote"": ""there is only street parking and if you arrive late you probably wont find parking""}]"
+1089294912502449129,1159510992826962781,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1128385530906351628,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1115299724166958252,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1089294912502449129,1099371564568367635,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1768961715018926067,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1763793133242327233,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1750791731394320022,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1744391292685473963,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1738444248598179957,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1730680210193131380,2026-09-19,classified,neutral,1,0,0,0,0,0,0,1,"[{""category"": ""cleanliness"", ""review_id"": ""1730680210193131380"", ""quote"": ""the cleaning job looked a bit rushed in some areas""}, {""category"": ""value"", ""review_id"": ""1730680210193131380"", ""quote"": ""Parking had some rules that weren’t disclosed to us.""}]"
+893347817779329722,1713287731272471090,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1691447346728321614,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1532068813985543729,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1501570201267035256,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1493665513636471380,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1487115988888260596,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1487115988888260596"", ""quote"": ""there were a couple of minor cosmetic issues""}]"
+893347817779329722,1480540995500626379,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1459633787582460818,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1449395438326109643,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1184918190287025085,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1181981520061365134,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1176906496224257685,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1171176812181512180,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1166773116967986280,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1116093999341464667,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,1109466930221768963,2026-09-19,classified,positive,0,0,0,0,0,0,0,1,"[{""category"": ""value"", ""review_id"": ""1109466930221768963"", ""quote"": ""Four people would probably be a little crowded""}]"
+893347817779329722,1007329347287256896,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,998656436434761807,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,978298231186971572,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,956601478735803468,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,947193208762630803,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,942055294092643839,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""942055294092643839"", ""quote"": ""lack of a full length mirror""}]"
+893347817779329722,936979504658324558,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,932710375893442279,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,927577100391918865,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,923989385866015668,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,911654367368995047,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,906625342977143591,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+893347817779329722,901511573535226629,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1770412991698735678,2026-09-19,classified,positive,1,0,0,0,0,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1770412991698735678"", ""quote"": ""the cleanliness of the room""}]"
+1579749924131737561,1709512076569070550,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1694385400656477342,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1690813848896738778,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1690828550573433653,2026-09-19,classified,neutral,0,0,0,0,0,1,0,1,"[{""category"": ""host communication"", ""review_id"": ""1690828550573433653"", ""quote"": ""La atención del equipo podría mejorar""}, {""category"": ""value"", ""review_id"": ""1690828550573433653"", ""quote"": ""Lo único que espero me devuelvan es mi depósito en garantía""}]"
+1579749924131737561,1685737693331436656,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1669734435445793271,2026-09-19,classified,negative,1,1,1,0,1,1,1,1,"[{""category"": ""cleanliness"", ""review_id"": ""1669734435445793271"", ""quote"": ""Dirty place""}, {""category"": ""noise"", ""review_id"": ""1669734435445793271"", ""quote"": ""A lot of noise inside and near rooms""}, {""category"": ""check-in"", ""review_id"": ""1669734435445793271"", ""quote"": ""From check in to check out it was a horrible experience""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1669734435445793271"", ""quote"": ""nothing works well in the room- the tv, the toilet, the AC""}, {""category"": ""host communication"", ""review_id"": ""1669734435445793271"", ""quote"": ""Rude ill-mannered staff""}, {""category"": ""location and safety"", ""review_id"": ""1669734435445793271"", ""quote"": ""Location is the only point to consider for the price""}, {""category"": ""value"", ""review_id"": ""1669734435445793271"", ""quote"": ""so not worth it overall""}]"
+1579749924131737561,1661119401404252649,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1654526397817473717,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1650872194308566975,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1650180335408042035,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1648703588155161726,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1642212124690698475,2026-09-19,classified,negative,1,0,0,0,1,1,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1642212124690698475"", ""quote"": ""disgusting flood in the bathroom""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1642212124690698475"", ""quote"": ""serious water leakage that soiled the carpet""}, {""category"": ""host communication"", ""review_id"": ""1642212124690698475"", ""quote"": ""both parties were taking their time to respond""}]"
+1579749924131737561,1633504581244734357,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1630622226148885851,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1629238799262665303,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1627737139116683163,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1627737139116683163"", ""quote"": ""the AC did not work""}]"
+1579749924131737561,1625577968001175203,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1624839869282634618,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1624095387917907124,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1620485337014791614,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1619117708761559129,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1616887912493008707,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1615439899806225800,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1613244297566731624,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1611758952886550765,2026-09-19,classified,negative,1,0,0,1,0,0,1,0,"[{""category"": ""cleanliness"", ""review_id"": ""1611758952886550765"", ""quote"": ""Stains on things throughout the room""}, {""category"": ""accuracy"", ""review_id"": ""1611758952886550765"", ""quote"": ""The room was too small for one person, let alone two.""}, {""category"": ""location and safety"", ""review_id"": ""1611758952886550765"", ""quote"": ""The view was into an alley and there was a bullet hole crack in the glass.""}]"
+1579749924131737561,1611819283710324456,2026-09-19,classified,positive,0,0,0,1,0,0,0,0,"[{""category"": ""accuracy"", ""review_id"": ""1611819283710324456"", ""quote"": ""la habitación está un poco pequeña para cómo se ven las fotos""}]"
+1579749924131737561,1611043427187004627,2026-09-19,classified,negative,0,0,1,1,1,1,1,0,"[{""category"": ""check-in"", ""review_id"": ""1611043427187004627"", ""quote"": ""Due to an incorrect check in, our room was canceled mid trip""}, {""category"": ""accuracy"", ""review_id"": ""1611043427187004627"", ""quote"": ""The room was not like the photos at all.""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1611043427187004627"", ""quote"": ""There was no heat and we were given a space heater that couldn’t even keep up with the small room.""}, {""category"": ""host communication"", ""review_id"": ""1611043427187004627"", ""quote"": ""We requested room service multiple times following the directions left for us and they did not come once during our stay.""}, {""category"": ""location and safety"", ""review_id"": ""1611043427187004627"", ""quote"": ""staff entered our room without knocking while I was showering.""}]"
+1579749924131737561,1611103015260991959,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1608226033369581119,2026-09-19,classified,negative,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1608226033369581119"", ""quote"": ""the rooms had essentially no heat""}]"
+1579749924131737561,1607501130159802229,2026-09-19,classified,negative,0,0,0,1,1,0,0,0,"[{""category"": ""accuracy"", ""review_id"": ""1607501130159802229"", ""quote"": ""I expected at least a basic level of heating from the accommodation. Unfortunately, this expectation was not met.""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1607501130159802229"", ""quote"": ""The air conditioning/heating system in the first room did not work""}]"
+1579749924131737561,1607503234656578180,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1607520804445353408,2026-09-19,classified,negative,0,0,0,0,1,1,0,1,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1607520804445353408"", ""quote"": ""en plena helada no serviría la calefacción""}, {""category"": ""host communication"", ""review_id"": ""1607520804445353408"", ""quote"": ""La atención pésima.""}, {""category"": ""value"", ""review_id"": ""1607520804445353408"", ""quote"": ""Puedes conseguir lugares al mismo precio o similar y en mejores condiciones.""}]"
+1579749924131737561,1605998980582855952,2026-09-19,classified,neutral,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1605998980582855952"", ""quote"": ""rooms are small""}]"
+1579749924131737561,1606055033648116184,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1606055033648116184"", ""quote"": ""the lack of heating in the room""}]"
+1579749924131737561,1605265973843866604,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1605316277169338015,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1603080979145155974,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1603095644329509908,2026-09-19,classified,neutral,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1603095644329509908"", ""quote"": ""The facilities are a bit old""}]"
+1579749924131737561,1602365715322681774,2026-09-19,classified,negative,1,0,0,1,1,1,0,1,"[{""category"": ""cleanliness"", ""review_id"": ""1602365715322681774"", ""quote"": ""a little dank smelling""}, {""category"": ""accuracy"", ""review_id"": ""1602365715322681774"", ""quote"": ""The room I got was not what was in the photo""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1602365715322681774"", ""quote"": ""The heater did not work at all""}, {""category"": ""host communication"", ""review_id"": ""1602365715322681774"", ""quote"": ""they told me they couldn't do anything""}, {""category"": ""value"", ""review_id"": ""1602365715322681774"", ""quote"": ""It was ok for the price, but not what I expected""}]"
+1579749924131737561,1602381687257858369,2026-09-19,classified,negative,1,0,0,0,1,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1602381687257858369"", ""quote"": ""Had stained bed sheets""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1602381687257858369"", ""quote"": ""heater would not warm up room at all""}]"
+1579749924131737561,1602412884320742521,2026-09-19,classified,negative,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1602412884320742521"", ""quote"": ""they LOST HEAT in the rooms!""}]"
+1579749924131737561,1602424204361643905,2026-09-19,classified,negative,1,0,0,0,1,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1602424204361643905"", ""quote"": ""dirty pillowcases and sheets""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1602424204361643905"", ""quote"": ""The HVAC system is outdated and struggles to keep up""}]"
+1579749924131737561,1602434435465873793,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1601637675294724818,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1601674176327024832,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1601700085398406042,2026-09-19,unresolved,,,,,,,,,,[]
+1579749924131737561,1600896489723152511,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1600913484074887087,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1579749924131737561,1600950719481538026,2026-09-19,classified,neutral,0,0,0,0,1,0,1,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1600950719481538026"", ""quote"": ""we couldn’t get the AC/heating unit to work""}, {""category"": ""location and safety"", ""review_id"": ""1600950719481538026"", ""quote"": ""Looked maybe a little sketchy upon arrival""}]"
+940563795661048271,1777631704600310140,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1774171200611886657,2026-09-19,classified,neutral,0,1,1,1,1,0,1,0,"[{""category"": ""noise"", ""review_id"": ""1774171200611886657"", ""quote"": ""unexpected block party (with loud music)""}, {""category"": ""check-in"", ""review_id"": ""1774171200611886657"", ""quote"": ""the way we were instructed to park in the driveway would wind us up with a ticket""}, {""category"": ""accuracy"", ""review_id"": ""1774171200611886657"", ""quote"": ""felt a little smaller than pictures appeared""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1774171200611886657"", ""quote"": ""some of the games were not working because of previous tenants""}, {""category"": ""location and safety"", ""review_id"": ""1774171200611886657"", ""quote"": ""restricted parking and went on way later than posted on the street""}]"
+940563795661048271,1769088948834083291,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1764031845512162564,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1764031845512162564"", ""quote"": ""a few of the machines need some maintenance""}]"
+940563795661048271,1758867754170567720,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1758867754170567720"", ""quote"": ""only a couple game under construction""}]"
+940563795661048271,1755148903629212543,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1753782737947553929,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1750977222137655223,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1748747493077503098,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1746585164788818621,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1742242644766565975,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1735744073104235644,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1734238059744944226,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1731388378767645833,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1731388378767645833"", ""quote"": ""a few games didn’t work""}]"
+940563795661048271,1729976963166198559,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1727038129824667887,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1725520905783164679,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1723369382913329226,2026-09-19,classified,neutral,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1723369382913329226"", ""quote"": ""not all of the arcade games worked""}]"
+940563795661048271,1717471845990111439,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1714737943025902388,2026-09-19,classified,neutral,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1714737943025902388"", ""quote"": ""A little noisy during the night due to street traffic""}]"
+940563795661048271,1711818685035966560,2026-09-19,classified,negative,1,0,0,1,1,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1711818685035966560"", ""quote"": ""The only frying pan at arrival was tiny & filthy""}, {""category"": ""accuracy"", ""review_id"": ""1711818685035966560"", ""quote"": ""very false advertising""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1711818685035966560"", ""quote"": ""at least 1/3 of the games didn’t work properly from day one""}]"
+940563795661048271,1703146560681429600,2026-09-19,classified,neutral,0,0,0,1,0,0,0,0,"[{""category"": ""accuracy"", ""review_id"": ""1703146560681429600"", ""quote"": ""its much smaller than I expected""}]"
+940563795661048271,1698038280393650762,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1696608435807573587,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1694437749246991147,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1692987687558232047,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1687851023075488531,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1681306768043302425,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1681306768043302425"", ""quote"": ""The only one thing I could have used was a fire table on the deck""}]"
+940563795661048271,1672648929055259185,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1669065404516723865,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1667633871142105706,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1662507358301826469,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1662507358301826469"", ""quote"": ""House needs some additional small coffee tables in common spaces and the arcade""}]"
+940563795661048271,1657422365208359578,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1652317731760690308,2026-09-19,classified,negative,0,0,0,0,1,1,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1652317731760690308"", ""quote"": ""This home could use some maintenance and upgrades.""}, {""category"": ""host communication"", ""review_id"": ""1652317731760690308"", ""quote"": ""Host refuses to refund for the 2 people.""}]"
+940563795661048271,1650952768645085739,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1645082651410690498,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1645082651410690498"", ""quote"": ""if the games are updated that would be good""}]"
+940563795661048271,1642194121428448527,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1632129022226626467,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1623390916341117767,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1621978388534092970,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1611813688533747164,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1606735289605468105,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1606735289605468105"", ""quote"": ""A few of the games were broken""}]"
+940563795661048271,1601624816691957981,2026-09-19,classified,negative,0,0,0,1,1,1,0,0,"[{""category"": ""accuracy"", ""review_id"": ""1601624816691957981"", ""quote"": ""A key advertised amenity was unavailable for the entire stay""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1601624816691957981"", ""quote"": ""one bathroom was disabled during the stay""}, {""category"": ""host communication"", ""review_id"": ""1601624816691957981"", ""quote"": ""Communication was inconsistent, and concerns were handled reactively rather than proactively.""}]"
+940563795661048271,1596592876626912397,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1592295034557314335,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1590085124862118234,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1588585995200434761,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1588585995200434761"", ""quote"": ""a couple games didn’t work or certain features didn’t work anymore""}]"
+940563795661048271,1587185147736536101,2026-09-19,classified,negative,1,1,0,0,1,1,1,1,"[{""category"": ""cleanliness"", ""review_id"": ""1587185147736536101"", ""quote"": ""It was not very cleanly.""}, {""category"": ""noise"", ""review_id"": ""1587185147736536101"", ""quote"": ""you could hear the people outside""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1587185147736536101"", ""quote"": ""Not all of the games worked.""}, {""category"": ""host communication"", ""review_id"": ""1587185147736536101"", ""quote"": ""Did not receive a response back but we tried the code""}, {""category"": ""location and safety"", ""review_id"": ""1587185147736536101"", ""quote"": ""smell them smoking downstairs at the barbershop""}, {""category"": ""value"", ""review_id"": ""1587185147736536101"", ""quote"": ""Overpriced.""}]"
+940563795661048271,1581344448026616889,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+940563795661048271,1570452231295361171,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1570452231295361171"", ""quote"": ""There were a few games that didn’t work""}]"
+1086376413099496945,1767505705447199238,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1760890110364035142,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1754407686621025508,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1750088288108314442,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1744468204897731171,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1737687230519288648,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1728335209509476845,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1728335209509476845"", ""quote"": ""Chilly AC""}]"
+1086376413099496945,1726918879551167629,2026-09-19,classified,neutral,0,0,0,0,0,1,1,0,"[{""category"": ""host communication"", ""review_id"": ""1726918879551167629"", ""quote"": ""Would strongly encourage better communication if there’s no parking available after you’ve paid""}, {""category"": ""location and safety"", ""review_id"": ""1726918879551167629"", ""quote"": ""there wasn’t a parking space available""}]"
+1086376413099496945,1718326444600286089,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1713210489672607440,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1708935584972748565,2026-09-19,classified,negative,0,0,0,1,1,0,0,1,"[{""category"": ""accuracy"", ""review_id"": ""1708935584972748565"", ""quote"": ""The listing advertised sleeping space for up to 8 guests, but our group of 5 adults found the accommodations uncomfortable""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1708935584972748565"", ""quote"": ""Both air mattresses deflated overnight""}, {""category"": ""value"", ""review_id"": ""1708935584972748565"", ""quote"": ""not a great value for the price""}]"
+1086376413099496945,1700089660278914275,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1693630598141005914,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1682080118911740134,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1680643937301201729,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1672651784453561769,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1663281965902038214,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1661780689286446037,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1656726528564607349,2026-09-19,classified,negative,1,0,0,1,0,0,0,1,"[{""category"": ""cleanliness"", ""review_id"": ""1656726528564607349"", ""quote"": ""olores incómodos que se metían por la ventilación""}, {""category"": ""accuracy"", ""review_id"": ""1656726528564607349"", ""quote"": ""las fotos muestran un hospedaje diferente a la realidad""}, {""category"": ""value"", ""review_id"": ""1656726528564607349"", ""quote"": ""el lugar no vale lo que cuesta""}]"
+1086376413099496945,1642963583532892274,2026-09-19,classified,negative,1,0,1,0,1,0,1,0,"[{""category"": ""cleanliness"", ""review_id"": ""1642963583532892274"", ""quote"": ""we dealt with a lingering odor""}, {""category"": ""check-in"", ""review_id"": ""1642963583532892274"", ""quote"": ""I reserved a parking spot that was eventually used by someone else""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1642963583532892274"", ""quote"": ""The building quality is just okay""}, {""category"": ""location and safety"", ""review_id"": ""1642963583532892274"", ""quote"": ""the lobby vibe was a bit creepy""}]"
+1086376413099496945,1602429702644673370,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1600249630793950405,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1590035235621765058,2026-09-19,classified,neutral,0,0,0,0,0,0,0,1,"[{""category"": ""value"", ""review_id"": ""1590035235621765058"", ""quote"": ""they don’t have free parking""}]"
+1086376413099496945,1587109898008978896,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1569104127555356710,2026-09-19,classified,negative,0,0,0,0,0,1,0,1,"[{""category"": ""host communication"", ""review_id"": ""1569104127555356710"", ""quote"": ""Milan just did his right thing in his rules""}, {""category"": ""value"", ""review_id"": ""1569104127555356710"", ""quote"": ""Milan contacted me for the extend payment""}]"
+1086376413099496945,1550243630113502055,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1547321615007109510,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1535013344338426312,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1522635981789095995,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1516157240102926701,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1511783464773282103,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1509590900570350348,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1497281541243271637,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1489269295625960516,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1474790278988054458,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1473342952275049962,2026-09-19,classified,neutral,1,0,0,0,1,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1473342952275049962"", ""quote"": ""The apartment complex is a bit dirty""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1473342952275049962"", ""quote"": ""The air conditioning was stronger in one room which can be a problem""}]"
+1086376413099496945,1459520627346899378,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1425458875616876466,2026-09-19,classified,neutral,0,0,0,0,0,0,1,1,"[{""category"": ""location and safety"", ""review_id"": ""1425458875616876466"", ""quote"": ""The direct neighborhood is dull and forgettable""}, {""category"": ""value"", ""review_id"": ""1425458875616876466"", ""quote"": ""the place itself is cookie cutter""}]"
+1086376413099496945,1415373889854089233,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1413969074854734348,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1406697043081629011,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1403790451971179737,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1400155601157795492,2026-09-19,classified,neutral,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1393598362521080102,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1388559950980757397,2026-09-19,classified,neutral,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1388559950980757397"", ""quote"": ""it was missing blankets and towels for all 4 guests""}]"
+1086376413099496945,1384985140025905883,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1377688208859590560,2026-09-19,classified,neutral,0,0,0,1,0,0,0,0,"[{""category"": ""accuracy"", ""review_id"": ""1377688208859590560"", ""quote"": ""didn't realize the third bed would be an air mattress""}]"
+1086376413099496945,1371874877898988877,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1368315498566406970,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1086376413099496945,1313891244933288889,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1773922450009831367,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1761149556227041455,2026-09-19,classified,negative,0,0,0,0,1,0,1,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1761149556227041455"", ""quote"": ""the place had issues with hot water""}, {""category"": ""location and safety"", ""review_id"": ""1761149556227041455"", ""quote"": ""the other place didn’t have parking""}]"
+1404451433779541458,1758053934581029814,2026-09-19,unresolved,,,,,,,,,,[]
+1404451433779541458,1750052014857081677,2026-09-19,classified,neutral,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1750052014857081677"", ""quote"": ""we had problems with the wifi the whole stay""}]"
+1404451433779541458,1744460115788948605,2026-09-19,classified,negative,0,0,1,1,1,1,0,0,"[{""category"": ""check-in"", ""review_id"": ""1744460115788948605"", ""quote"": ""garage door was locked and had no way to access until middle of day 2""}, {""category"": ""accuracy"", ""review_id"": ""1744460115788948605"", ""quote"": ""host described unit as having central air, it was cooled by 3 window units""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1744460115788948605"", ""quote"": ""Gas was shut off. So, with a gas stove and gas heated water, we did not have hot water past the first night""}, {""category"": ""host communication"", ""review_id"": ""1744460115788948605"", ""quote"": ""Vin is a terrible communicator""}]"
+1404451433779541458,1737036628311439926,2026-09-19,classified,negative,1,0,1,0,0,1,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1737036628311439926"", ""quote"": ""we personally had a bad experience with the cleaning""}, {""category"": ""check-in"", ""review_id"": ""1737036628311439926"", ""quote"": ""The apartment was handed over to me after four and a half hours""}, {""category"": ""host communication"", ""review_id"": ""1737036628311439926"", ""quote"": ""Communication with Vins was very poor""}]"
+1404451433779541458,1733566536549548082,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1729945989058921376,2026-09-19,classified,neutral,1,0,1,0,1,0,1,0,"[{""category"": ""cleanliness"", ""review_id"": ""1729945989058921376"", ""quote"": ""The unit has an underlying damp, moldly smell.""}, {""category"": ""check-in"", ""review_id"": ""1729945989058921376"", ""quote"": ""The unit I stayed in (no. 3) is not accessible.""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1729945989058921376"", ""quote"": ""The curtains block the window unit so I had to pin them out of the way.""}, {""category"": ""location and safety"", ""review_id"": ""1729945989058921376"", ""quote"": ""You cannot access the apartment from the back of the property so you have to wheel luggage around the block to the front.""}]"
+1404451433779541458,1723447750466976367,2026-09-19,classified,neutral,0,0,1,0,1,0,0,0,"[{""category"": ""check-in"", ""review_id"": ""1723447750466976367"", ""quote"": ""A bit difficult getting into the house from the back alley""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1723447750466976367"", ""quote"": ""There wasn’t much at the house to be able to cook a proper meal or bake anything.""}]"
+1404451433779541458,1719767814220583884,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1713100766626092138,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1706740384523643280,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1703715490300067270,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1693669049127892212,2026-09-19,classified,neutral,0,0,0,1,1,1,0,1,"[{""category"": ""accuracy"", ""review_id"": ""1693669049127892212"", ""quote"": ""was incorrect on the listing""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1693669049127892212"", ""quote"": ""the bathroom vanity is losing all its finish""}, {""category"": ""host communication"", ""review_id"": ""1693669049127892212"", ""quote"": ""failed to provide key checkin instructions""}, {""category"": ""value"", ""review_id"": ""1693669049127892212"", ""quote"": ""the rate was high for Jefferson Park""}]"
+1404451433779541458,1687836672871081740,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1684259406973407755,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1682208131635675071,2026-09-19,classified,negative,1,0,0,1,1,1,1,0,"[{""category"": ""cleanliness"", ""review_id"": ""1682208131635675071"", ""quote"": ""Stains on tables, stains on couch""}, {""category"": ""accuracy"", ""review_id"": ""1682208131635675071"", ""quote"": ""The pictures did not match the home""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1682208131635675071"", ""quote"": ""this unit also did not have any heat""}, {""category"": ""host communication"", ""review_id"": ""1682208131635675071"", ""quote"": ""He said he would check on it, and did not.""}, {""category"": ""location and safety"", ""review_id"": ""1682208131635675071"", ""quote"": ""The home did not feel secure""}]"
+1404451433779541458,1678447958441793564,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1672652782381883505,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1666888983370478630,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1663258403887989621,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1657463566694265712,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1655992431638143815,2026-09-19,classified,negative,0,0,0,1,1,1,1,1,"[{""category"": ""accuracy"", ""review_id"": ""1655992431638143815"", ""quote"": ""This unit does not have A/C in the listing""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1655992431638143815"", ""quote"": ""no safe or functioning cooling option""}, {""category"": ""host communication"", ""review_id"": ""1655992431638143815"", ""quote"": ""there was no one able to come and resolve our issues in person""}, {""category"": ""location and safety"", ""review_id"": ""1655992431638143815"", ""quote"": ""the neighborhood does not feel safe""}, {""category"": ""value"", ""review_id"": ""1655992431638143815"", ""quote"": ""the host has a no refund policy""}]"
+1404451433779541458,1653136431877448007,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1650924820115335845,2026-09-19,classified,negative,0,0,0,1,1,0,1,0,"[{""category"": ""accuracy"", ""review_id"": ""1650924820115335845"", ""quote"": ""wrong address""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1650924820115335845"", ""quote"": ""no condition no washing machine""}, {""category"": ""location and safety"", ""review_id"": ""1650924820115335845"", ""quote"": ""no parking""}]"
+1404451433779541458,1642278564050646670,2026-09-19,classified,positive,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1642278564050646670"", ""quote"": ""the upstairs neighbors stomping past 11 PM and hearing the downstairs neighbor’s tv while trying to sleep""}]"
+1404451433779541458,1637928087222860521,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1632880057240695717,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1621980268122035409,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1602402332375341579,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1590749509056361530,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1588621568633643279,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1584965668464630666,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1581338421000736062,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1569107771105182184,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1558868041673630242,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1536400257918908974,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1532082543223206995,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1530653305443630237,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1526950829882004521,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1525484764763862022,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1515443110589745136,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1515443110589745136"", ""quote"": ""the garage door was off the track and wouldn’t open""}]"
+1404451433779541458,1513931107601219149,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1510323833057053044,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1500843027321259688,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1495829850838604181,2026-09-19,classified,neutral,0,1,0,0,1,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1495829850838604181"", ""quote"": ""you can hear a-lot of footsteps from the upper level""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1495829850838604181"", ""quote"": ""the thermostat is not in the home the host has to adjust it""}]"
+1404451433779541458,1489329331520079048,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1486350912379691452,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1486350912379691452"", ""quote"": ""a few outlets weren’t working""}]"
+1404451433779541458,1484927376621829498,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1404451433779541458,1482013999576363314,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1764002212175586485,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1744236204244102008,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1736319815304387288,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1721120847627970709,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1698060883384519059,2026-09-19,classified,neutral,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1698060883384519059"", ""quote"": ""you can hear them walking around upstairs""}]"
+33636138,1668258451678120955,2026-09-19,classified,neutral,1,0,0,0,1,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1668258451678120955"", ""quote"": ""the place feels like it could use a bit of a refresh""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1668258451678120955"", ""quote"": ""foam mattresses sink in the middle""}]"
+33636138,1621915617825781628,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1571268623265645427,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1540735039893687468,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1535645073770117795,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1531351668583965845,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1526268849066860180,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1521165947440280266,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1515410171135411824,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1484987963348760950,2026-09-19,classified,positive,0,0,1,0,0,0,0,0,"[{""category"": ""check-in"", ""review_id"": ""1484987963348760950"", ""quote"": ""our lock code wasn't working at first""}]"
+33636138,1474837551363060516,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1470508137331373234,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1448022619149263260,2026-09-19,classified,positive,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1448022619149263260"", ""quote"": ""you do hear Gabriel and his family walking around at times""}]"
+33636138,1444380758430652597,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1358172611427184564,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1277707388384486085,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1272622277082968730,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1263943238706293104,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1263943238706293104"", ""quote"": ""often heavy traffic""}]"
+33636138,1252299341732076888,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1190681657378751757,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1160196000337137138,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1158848510840868711,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1140003308326857559,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1134892102170344798,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1130546180463688467,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1124767407794885768,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1122576539133862454,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1119639708671009234,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1114581054984092966,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1100088867260583305,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1092888257931272148,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1076169799255086023,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1058760092803103918,2026-09-19,classified,positive,0,1,1,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1058760092803103918"", ""quote"": ""you can hear others in their homes close by""}, {""category"": ""check-in"", ""review_id"": ""1058760092803103918"", ""quote"": ""Be ready to parallel park""}]"
+33636138,1044338983328869491,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1038474803034639700,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1018162641104239263,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,1008101428650254307,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,997855852519860781,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,993504295036331473,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,987786361544976792,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,982662816517364686,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,962434966769982744,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,947161774449327302,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,945673098137880723,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+33636138,944295277538201979,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1771042927281954783,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1771054351817306985,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1770318576471269264,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1768877538981225032,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1768886428994009850,2026-09-19,classified,negative,0,0,0,1,0,0,0,0,"[{""category"": ""accuracy"", ""review_id"": ""1768886428994009850"", ""quote"": ""They will put you in a room the size of a closet!!""}]"
+1111594719067783542,1767459336108033352,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1767486155363538947,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1767499324207072713,2026-09-19,classified,negative,0,0,0,1,0,0,0,1,"[{""category"": ""accuracy"", ""review_id"": ""1767499324207072713"", ""quote"": ""If you’re expecting a Godfrey experience comparable to that of the Godfrey in Detroit, look elsewhere""}, {""category"": ""value"", ""review_id"": ""1767499324207072713"", ""quote"": ""nickels and dimes you for everything""}]"
+1111594719067783542,1763806877590338782,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1759435255953905163,2026-09-19,classified,neutral,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1759435255953905163"", ""quote"": ""wish the rooms had microwaves""}]"
+1111594719067783542,1758817002924433862,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1757997465196743876,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1757305844986667981,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1754543256291685876,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1754559174350367176,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1754559174350367176"", ""quote"": ""some slight wear and tear in the room""}]"
+1111594719067783542,1752931136000796737,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1752958896655596035,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1751487491209932665,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1751514019041034251,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1750806258953143267,2026-09-19,classified,negative,0,0,0,0,1,0,0,1,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1750806258953143267"", ""quote"": ""Mainly due to the quality of the rooms and some let down of the other amenities""}, {""category"": ""value"", ""review_id"": ""1750806258953143267"", ""quote"": ""it's still not worth this much per night""}]"
+1111594719067783542,1749343200020471880,2026-09-19,classified,neutral,0,0,0,0,1,0,1,1,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1749343200020471880"", ""quote"": ""the water pressure in the shower was very low""}, {""category"": ""location and safety"", ""review_id"": ""1749343200020471880"", ""quote"": ""I did find myself having to uber a lot""}, {""category"": ""value"", ""review_id"": ""1749343200020471880"", ""quote"": ""the rooms were a bit underwhelming considering what I paid""}]"
+1111594719067783542,1749344788041205794,2026-09-19,classified,positive,1,0,0,0,1,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1749344788041205794"", ""quote"": ""it’s smelly but i think that’s on the city""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1749344788041205794"", ""quote"": ""I had issues with my room but they fixed it right away""}]"
+1111594719067783542,1749467744556548574,2026-09-19,classified,negative,0,0,0,0,1,1,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1749467744556548574"", ""quote"": ""toilet lever was broken and the shower fan wouldn’t turn on""}, {""category"": ""host communication"", ""review_id"": ""1749467744556548574"", ""quote"": ""not consistent on bringing us towels and toilet paper""}]"
+1111594719067783542,1747925762504992993,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1744252525149970668,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1740579908335733937,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1739290702205579704,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1738592716817465661,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1736301381476261850,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1736314006491100221,2026-09-19,classified,positive,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1736314006491100221"", ""quote"": ""its definitely loud""}]"
+1111594719067783542,1736321119968706277,2026-09-19,classified,neutral,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1736321119968706277"", ""quote"": ""The gym wasn’t the best though. Needs a refresh""}]"
+1111594719067783542,1734120680602355894,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1724903981500233861,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1723217604795022126,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1723362915193340971,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1723373465628597697,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1723402661251171509,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1721069399229156441,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1721070050908142532,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1720552840309409728,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1719613876678377175,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1719628506018376871,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1715407519584938909,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1713191860840653211,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1713267517499926006,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1712483944346769599,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1711677602519310940,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1709616133351850059,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1111594719067783542,1708753767488818309,2026-09-19,classified,neutral,0,0,0,0,1,0,0,1,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1708753767488818309"", ""quote"": ""Valet kept bring out the wrong cars for people""}, {""category"": ""value"", ""review_id"": ""1708753767488818309"", ""quote"": ""Would stay here again but not for the price.""}]"
+1111594719067783542,1708925719458515794,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1768149620263095839,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1768181892650080367,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1768220120865916946,2026-09-19,classified,negative,0,1,0,0,0,0,0,1,"[{""category"": ""noise"", ""review_id"": ""1768220120865916946"", ""quote"": ""to much outside noise""}, {""category"": ""value"", ""review_id"": ""1768220120865916946"", ""quote"": ""For the price, i believe breakfast should of been better""}]"
+1653649886808318571,1768221913180251970,2026-09-19,classified,negative,0,0,0,0,0,0,0,1,"[{""category"": ""value"", ""review_id"": ""1768221913180251970"", ""quote"": ""mandatory resort fee that they spring on you last minute""}]"
+1653649886808318571,1768231403697139513,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1768237703964137058,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1767396496913798213,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1763806229419115352,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1763308973841068845,2026-09-19,classified,positive,0,0,0,1,0,0,0,0,"[{""category"": ""accuracy"", ""review_id"": ""1763308973841068845"", ""quote"": ""some of the photos can be a little misleading, especially regarding the view from the window""}]"
+1653649886808318571,1761662516632126128,2026-09-19,classified,neutral,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1761662516632126128"", ""quote"": ""a bit disappointed in the breakfast area""}]"
+1653649886808318571,1758936743891784342,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1755886216723275950,2026-09-19,classified,negative,0,0,0,0,0,0,0,1,"[{""category"": ""value"", ""review_id"": ""1755886216723275950"", ""quote"": ""not worth the $$$""}]"
+1653649886808318571,1753891232078024358,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1753019471397164679,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1748734469609571537,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1745123188435948455,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1742111514963012140,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1739139140863468742,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1739158002752834509,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1728993314725129864,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1728287461646817167,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1728425557834789084,2026-09-19,classified,negative,1,0,0,1,0,1,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1728425557834789084"", ""quote"": ""The robe they left for me was dirty had blood/maybe food stains all over it""}, {""category"": ""accuracy"", ""review_id"": ""1728425557834789084"", ""quote"": ""my room was completely different from what I picked from and paid for""}, {""category"": ""host communication"", ""review_id"": ""1728425557834789084"", ""quote"": ""The communication with my host was horrible!!!!""}]"
+1653649886808318571,1725414529513679483,2026-09-19,classified,negative,1,0,0,0,0,1,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1725414529513679483"", ""quote"": ""i had used gum on my nightstand and ripped sheets""}, {""category"": ""host communication"", ""review_id"": ""1725414529513679483"", ""quote"": ""when i tried to reach out, no response""}]"
+1653649886808318571,1723201503090618962,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1723202451932870219,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1723222144811914109,2026-09-19,classified,neutral,0,0,0,1,0,0,0,1,"[{""category"": ""accuracy"", ""review_id"": ""1723222144811914109"", ""quote"": ""we did think it would be a little nicer of a view from the room""}, {""category"": ""value"", ""review_id"": ""1723222144811914109"", ""quote"": ""It is a good location for what we paid""}]"
+1653649886808318571,1723253466867336384,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1723269871133765422,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1723369409300191240,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1723403213778943381,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1719026814979655908,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1716718885804730107,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1709601262892574188,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1708186116045389902,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1707319420529715728,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1703141720464261032,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1696476446302011856,2026-09-19,classified,neutral,0,0,0,0,0,0,0,1,"[{""category"": ""value"", ""review_id"": ""1696476446302011856"", ""quote"": ""Parking can be a problem if you don’t know ahead of time""}]"
+1653649886808318571,1693663743786078562,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1693663743786078562"", ""quote"": ""they could use an extra toaster or two as it really gets backed up for toasts/bagels""}]"
+1653649886808318571,1692110043777337367,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1688636239595694984,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1686472535228527003,2026-09-19,classified,neutral,0,0,0,1,0,1,0,0,"[{""category"": ""accuracy"", ""review_id"": ""1686472535228527003"", ""quote"": ""miss information that was not correct""}, {""category"": ""host communication"", ""review_id"": ""1686472535228527003"", ""quote"": ""the front desk attendant did not listen after reading the information  my concern were still dismissed""}]"
+1653649886808318571,1673431195657293888,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1653649886808318571,1672714243894675516,2026-09-19,classified,neutral,0,0,0,0,0,0,0,1,"[{""category"": ""value"", ""review_id"": ""1672714243894675516"", ""quote"": ""you don’t quite get the “bang for your buck.”""}]"
+1653649886808318571,1671877721009416900,2026-09-19,classified,neutral,1,0,0,1,0,0,0,0,"[{""category"": ""cleanliness"", ""review_id"": ""1671877721009416900"", ""quote"": ""there was hair from previous guests in the bathroom""}, {""category"": ""accuracy"", ""review_id"": ""1671877721009416900"", ""quote"": ""I didn’t get the room I requested""}]"
+1252943953599434616,1774000363680002867,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1766790692878305892,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1765309160086757546,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1764013641536546024,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1761662181972736270,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1759430952987548283,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1754358258090921594,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1753012650625757800,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1751554613563400855,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1747946586182153940,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1746445763771624793,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1746445763771624793"", ""quote"": ""rear pad is quite snug""}]"
+1252943953599434616,1743597736246441349,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1741395142029185867,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1739186617551578101,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1734099369711204252,2026-09-19,classified,positive,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1734099369711204252"", ""quote"": ""Upstairs neighbors can be a bit noisy""}]"
+1252943953599434616,1730493338423089929,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1728277538710703556,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1725512763289573964,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1721241105613383419,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1719638271136824758,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1715953356174633517,2026-09-19,classified,neutral,0,1,0,0,1,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1715953356174633517"", ""quote"": ""the upstairs neighbor sounded like they were moving furniture until 1am last night""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1715953356174633517"", ""quote"": ""luke warm shower""}]"
+1252943953599434616,1713974114933106959,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1711638540749327848,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1708768625106902312,2026-09-19,classified,negative,1,0,0,0,1,1,0,1,"[{""category"": ""cleanliness"", ""review_id"": ""1708768625106902312"", ""quote"": ""persistent ant infestation""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1708768625106902312"", ""quote"": ""the hosts unwillingness to address it with professional pest control""}, {""category"": ""host communication"", ""review_id"": ""1708768625106902312"", ""quote"": ""the host called instead of replying via messaging, and pressured me to cancel for a refund""}, {""category"": ""value"", ""review_id"": ""1708768625106902312"", ""quote"": ""attempted to charge me a higher nightly rate""}]"
+1252943953599434616,1703105683267073882,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1700096321959427168,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1697852729468766072,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1695839653076942389,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1691506813253792546,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1687902970693838868,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1680597671739583200,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1677029356159858886,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1674788059607808702,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1672672687478389860,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1669750267240341910,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1666161734668226700,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1663992878110066053,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1661109973960812082,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1655998484969444974,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1655998484969444974"", ""quote"": ""the hot water being limited""}]"
+1252943953599434616,1653848809632468563,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1649464411393974124,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1647235245806095237,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1642980728459065550,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1640796532711672728,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1637901258789732118,2026-09-19,classified,neutral,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1637901258789732118"", ""quote"": ""Hot water in the shower was ice cold one morning""}]"
+1252943953599434616,1635032177371980005,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1632791096041650902,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1629909651158624823,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+1252943953599434616,1628467437670496269,2026-09-19,classified,neutral,0,0,0,0,1,0,1,1,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1628467437670496269"", ""quote"": ""It did take a while for the apartment to warm up""}, {""category"": ""location and safety"", ""review_id"": ""1628467437670496269"", ""quote"": ""street parking was scarce""}, {""category"": ""value"", ""review_id"": ""1628467437670496269"", ""quote"": ""we did get a $100 ticket for parking in the school zone during school hours""}]"
+1252943953599434616,1616899337895084003,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,1655290882184858871,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1655290882184858871"", ""quote"": ""street parking definitely filled up in the evenings""}]"
+40674594,1608875467409147796,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,1558136396829748595,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,1409560960780245563,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,1301662785923317881,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,1175407408619686089,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,997180187128572404,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,911640840931113691,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,896397551467151368,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""896397551467151368"", ""quote"": ""The only recommendation would be to add a desk""}]"
+40674594,793570569223949510,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,773991586282734795,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""773991586282734795"", ""quote"": ""an issue with the drinking water tap in the sink""}]"
+40674594,760904472336526315,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,746379671262462851,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""746379671262462851"", ""quote"": ""Although it's not near downtown""}]"
+40674594,739116753753196511,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,723196820886022962,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,713729115718184514,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,710198613689077871,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,702883013184944617,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,699320428432326151,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,693477642606869932,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,678259969357514006,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,662379052916108383,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,657989916576933684,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,639800023117069421,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,632593840344612640,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,628222694828041379,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,623234350774731493,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,618874053415561143,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,612327702080461977,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,600733632290320995,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,591261273942280754,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""591261273942280754"", ""quote"": ""Parking was a little sparse at times""}]"
+40674594,587003356542621384,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,580454663939834726,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""580454663939834726"", ""quote"": ""The floors were a bit squeaky every now and then""}]"
+40674594,550746485382374767,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,529052421836107784,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,521691381070675293,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,517451803333524534,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,511616953360203552,2026-09-19,classified,positive,0,1,0,0,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""511616953360203552"", ""quote"": ""creeky floors""}]"
+40674594,507251333923028383,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,505044154362108513,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,500707392709030964,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,495626745930978564,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,490534600259775230,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,486233043249891441,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,481094960280541865,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,475316348293251445,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,470936890639873222,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,464474711686203230,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,460075369385886695,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+40674594,456449187691959992,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1744255920610678216,2026-09-19,classified,neutral,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1744255920610678216"", ""quote"": ""The location can be a little inconvenient if you are relying on public transportation""}]"
+719144162937963429,1734157182988851886,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1722493622838948885,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1710225338900147516,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1710225338900147516"", ""quote"": ""just a little hard to find parking at night""}]"
+719144162937963429,1700735712669062647,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1681420585149533005,2026-09-19,classified,positive,0,0,1,0,0,0,0,0,"[{""category"": ""check-in"", ""review_id"": ""1681420585149533005"", ""quote"": ""I didn’t like the 3 doors you have to go through to get in""}]"
+719144162937963429,1637145691995623889,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1621960646464203378,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1599511209398981086,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1591471899796880823,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1587130426534187879,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1572622556825062240,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1541449541629437945,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1538615781370818364,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1521893261803872654,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1520489859685178457,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1517575548601485640,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1505903273502442999,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1498705232986001335,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1498705232986001335"", ""quote"": ""most nights I was unable to find a place to park on the block""}]"
+719144162937963429,1490750620280935484,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1486389870042532893,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1486389870042532893"", ""quote"": ""not enough cooking utensils""}]"
+719144162937963429,1461009928733881448,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1461009928733881448"", ""quote"": ""It does get warm in the bedroom""}]"
+719144162937963429,1450820088594593565,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1439226869221667949,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1427718432114990061,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1416102608980651246,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1411031270222664955,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1408103785603700472,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1404483052358363192,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1398002836325091319,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1393644537318262744,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1381351366651591931,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1327031508590422889,2026-09-19,classified,negative,0,1,0,0,1,0,1,0,"[{""category"": ""noise"", ""review_id"": ""1327031508590422889"", ""quote"": ""very noisy (kids running, music, snoring, loud staircase)""}, {""category"": ""amenities and maintenance"", ""review_id"": ""1327031508590422889"", ""quote"": ""the TV is too far from the couch for comfortable indoor lounging""}, {""category"": ""location and safety"", ""review_id"": ""1327031508590422889"", ""quote"": ""the door opens outward dangerously near the main entrance""}]"
+719144162937963429,1274811797058833270,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1274811797058833270"", ""quote"": ""parking sometimes took an extra minute or two""}]"
+719144162937963429,1257388449807233829,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1230528369368059748,2026-09-19,classified,neutral,0,0,0,0,0,0,0,0,[]
+719144162937963429,1226241318687980182,2026-09-19,classified,neutral,0,1,0,0,0,0,1,0,"[{""category"": ""noise"", ""review_id"": ""1226241318687980182"", ""quote"": ""The unit above us was very noisy with a child late into the night""}, {""category"": ""location and safety"", ""review_id"": ""1226241318687980182"", ""quote"": ""We had to park far from the unit often.""}]"
+719144162937963429,1220415631140344348,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1216741103701591358,2026-09-19,classified,positive,0,0,1,0,0,0,0,0,"[{""category"": ""check-in"", ""review_id"": ""1216741103701591358"", ""quote"": ""There were a few issues with the actual check in""}]"
+719144162937963429,1195758986817806383,2026-09-19,classified,positive,0,0,0,0,0,0,1,0,"[{""category"": ""location and safety"", ""review_id"": ""1195758986817806383"", ""quote"": ""Neighborhood was just a little on the rough side.""}]"
+719144162937963429,1176953475537300516,2026-09-19,classified,neutral,0,1,0,1,0,0,0,0,"[{""category"": ""noise"", ""review_id"": ""1176953475537300516"", ""quote"": ""The noise level from the apartment over the basement was normal for a family with children who lives there, however it was not what we had expected""}, {""category"": ""accuracy"", ""review_id"": ""1176953475537300516"", ""quote"": ""Claudia mentioned in prior email that the noise was taken care of""}]"
+719144162937963429,1145739264098674708,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1119623225045928456,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1109460576955744932,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,1077696540103965369,2026-09-19,classified,positive,0,0,0,0,1,0,0,0,"[{""category"": ""amenities and maintenance"", ""review_id"": ""1077696540103965369"", ""quote"": ""if you are planning on doing some cooking, know that you will need to bring some additional items with you""}]"
+719144162937963429,969664838550627533,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,956639955503435297,2026-09-19,classified,positive,0,0,1,0,0,0,0,0,"[{""category"": ""check-in"", ""review_id"": ""956639955503435297"", ""quote"": ""the keylock would stick but eventually unlock""}]"
+719144162937963429,949374361940488962,2026-09-19,classified,positive,0,0,1,0,0,0,0,0,"[{""category"": ""check-in"", ""review_id"": ""949374361940488962"", ""quote"": ""There were some issues with the check-in (look system)""}]"
+719144162937963429,944259788890677838,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]
+719144162937963429,942109072071950569,2026-09-19,classified,positive,0,0,0,0,0,0,0,0,[]

@@ -1,0 +1,108 @@
+{
+  "status": "awaiting_human_labels",
+  "n_total": 200,
+  "n_complete": 0,
+  "n_excluded": 0,
+  "n_needs_discussion": 0,
+  "n_not_complete": 200,
+  "metrics": [
+    {
+      "category": "cleanliness",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "support": 0,
+      "n": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "category": "noise",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "support": 0,
+      "n": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "category": "check-in",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "support": 0,
+      "n": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "category": "accuracy",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "support": 0,
+      "n": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "category": "amenities and maintenance",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "support": 0,
+      "n": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "category": "host communication",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "support": 0,
+      "n": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "category": "location and safety",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "support": 0,
+      "n": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    },
+    {
+      "category": "value",
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "tn": 0,
+      "support": 0,
+      "n": 0,
+      "precision": null,
+      "recall": null,
+      "f1": null
+    }
+  ],
+  "sentiment_accuracy": null,
+  "note": "Only independently completed human labels are scored. Null means undefined or not yet measured."
+}
