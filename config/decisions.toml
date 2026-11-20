@@ -36,6 +36,13 @@ min_comparables = 5
 outlier_low_percentile = 1
 outlier_high_percentile = 99
 weekend_nights = ["Friday", "Saturday"]
+model_type = "gradient_boosting"  # chosen by the backtest (MAE $98 vs ridge $107); see docs/eval_changelog.md
+ridge_alpha = 1.0
+min_category_count = 5           # rarer neighbourhoods / property types are grouped together
+min_group_size = 5               # fewer listings than this -> the neighbourhood median is weak; fall back
+range_low_quantile = 0.10        # price range = model estimate adjusted by the 10th and 90th
+range_high_quantile = 0.90       # percentile of out-of-fold errors (an 80% range)
+predict_when_no_price = true     # listing with no price: give a modeled range, flagged, never a made-up current price
 
 [reviews]                    # owner: Xinrui Xu
 max_reviews_per_listing = 50
