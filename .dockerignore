@@ -1,0 +1,11 @@
+# Files Docker leaves out of the image. Owner: Ziling Yan.
+.env
+.venv/
+.git/
+.pytest_cache/
+__pycache__/
+**/__pycache__/
+data/curated/
+data/raw/
+*.pyc
+.DS_Store
