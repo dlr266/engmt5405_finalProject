@@ -12,6 +12,19 @@ long_stay_min_nights = 28
 model = "claude-haiku-5-5"
 max_tokens = 800
 
+[strategy]                   # owner: David Reeves
+# The order of the combined plan. The first agent's advice is listed first.
+# Investment is first because it carries the registration (compliance) flag.
+agent_priority = ["investment", "pricing", "market", "reviews"]
+# The two evidence items the price conflict check reads. The market and pricing agents must use these claim IDs.
+market_price_claim = "market.median_price"       # median price of the comparable listings
+pricing_price_claim = "pricing.suggested_price"  # the pricing agent's suggested nightly price
+# A suggested price within 5% of the listing's own price counts as "same", not higher or lower.
+same_price_tolerance = 0.05
+# When market and pricing disagree and are equally uncertain, follow this agent.
+# Market wins a tie because its number is observed and the pricing number is modeled.
+tie_winner = "market"
+
 [market]                     # owner: Jiwon Park
 same_room_type = true
 max_distance_km = 1.0
