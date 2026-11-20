@@ -4,8 +4,6 @@ The syllabus asks us to list the AI tools we used. Each member adds their own ro
 
 | Member | Tool and model | Used for |
 |---|---|---|
-| Member | Tool and model | Used for |
-|---|---|---|
-| David Reeves | ... strategy agent (first version) |
-| Narain | ... |
-| Ziling Yan | ... |
+| David Reeves | Claude (Claude Fable 5.2), Claude app | Project plan, interface contract, project scaffold, sample data builder, GitHub issues and board, data pipeline and data report, LangGraph workflow and run command, strategy agent (first version) |
+| Narain | Claude (Claude Opus 5.5), Claude app | Pricing model, baselines and temporal backtest (models/), pricing agent (src/agents/pricing.py), pricing tests |
+| Ziling Yan | Claude (Claude Opus 5.5), Claude app | Checker agent code and its tests, GitHub Actions test workflow, Dockerfile and .dockerignore |
