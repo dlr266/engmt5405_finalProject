@@ -70,6 +70,20 @@ def test_every_supported_calculation_is_recomputed():
         assert checker.run(state_with(clean_result("market", [item])))["status"] == "PASS", calculation
 
 
+def test_calculation_names_with_extra_words_are_read():
+    listings = load_tables()["listings"]
+    my_price = float(listings.loc[listings["id"] == DEMO_ID, "price_per_night"].iloc[0])
+    item = median_item(round(my_price), listing_ids=[DEMO_ID], calculation="value as listed")
+    assert checker.run(state_with(clean_result("market", [item])))["status"] == "PASS"
+
+
+def test_whole_dollar_rounding_is_allowed_for_small_numbers():
+    rows = neighbours()
+    cheapest = float(rows["price_per_night"].min())
+    item = median_item(round(cheapest), calculation="min")
+    assert checker.run(state_with(clean_result("market", [item])))["status"] == "PASS"
+
+
 def test_single_listing_value_is_checked():
     listings = load_tables()["listings"]
     my_price = float(listings.loc[listings["id"] == DEMO_ID, "price_per_night"].iloc[0])
@@ -111,13 +125,13 @@ def test_missing_agent_result_fails():
     state["pricing"] = None
     result = checker.run(state)
     assert result["status"] == "FAIL"
-    assert "pricing.*" in result["held_items"]
+    assert "pricing" in result["held_items"]
 
 
 def test_result_that_breaks_the_contract_fails():
     result = checker.run(state_with({"agent": "market"}))
     assert result["status"] == "FAIL"
-    assert "market.*" in result["held_items"]
+    assert "market" in result["held_items"]
 
 
 def test_modeled_value_that_is_not_a_number_fails():

@@ -18,7 +18,8 @@ Status:
 - PASS: everything was checked and matched.
 
 held_items holds claim IDs kept out of the final plan. When a whole result is unusable
-(missing or not following the contract), it holds "<agent>.*", meaning every claim from that agent.
+(missing or not following the contract), it holds the agent's name, for example "pricing",
+which is what the strategy agent looks for.
 
 Settings come from the [checker] section of config/decisions.toml.
 """
@@ -100,13 +101,13 @@ class Checker:
     def check_agent(self, name, result):
         if result is None:
             self.note("FAIL", "%s: no result (the agent did not run or it crashed)" % name)
-            self.hold("%s.*" % name)
+            self.hold(name)
             return
 
         problems = find_result_problems(result)
         if problems:
             self.note("FAIL", "%s: does not follow the contract: %s" % (name, "; ".join(problems)))
-            self.hold("%s.*" % name)
+            self.hold(name)
             return
         self.note("PASS", "%s: follows the contract" % name)
 
@@ -165,7 +166,7 @@ class Checker:
             self.hold(claim_id, invalid=True)
             return
 
-        calculation = str(source["calculation"]).strip().lower()
+        calculation = calculation_name(source["calculation"])
         function = CALCULATIONS.get(calculation)
         if function is None:
             self.note("FLAG", "%s: calculation '%s' is not one the checker can recompute"
@@ -207,18 +208,31 @@ class Checker:
             self.note("FLAG", "%s: numbers in the advice with no evidence item: %s" % (name, ", ".join(missing)))
 
     def text_matches(self, number, is_percent, value):
-        """A number in text matches a value if it is the same after rounding, or the same share as a percent."""
+        """A number in text matches a value only if it is exactly that value or that value rounded.
+
+        No 1% tolerance here: agents write their evidence numbers into the text, so a text number that is
+        merely close (for example $279 when the evidence says $278) is a different number.
+        """
         candidates = [value, round(value), round(value, 1), round(value, 2)]
         if is_percent:
             candidates += [value * 100, round(value * 100), round(value * 100, 1)]
-        return any(self.same_value(number, candidate) for candidate in candidates)
+        return any(float(number) == float(candidate) for candidate in candidates)
 
     # ----- helpers -------------------------------------------------------------
 
     def same_value(self, reported, expected):
-        """True if two numbers match within the tolerance, or two texts are equal."""
+        """True if two numbers match within the tolerance or after rounding, or two texts are equal.
+
+        Agents often round to whole dollars, so a reported 25 for a true 25.4 is accepted
+        even though it is more than 1% off.
+        """
         if is_number(reported) and is_number(expected):
             reported, expected = float(reported), float(expected)
+            # Rounding is only accepted when it changes the number by a small share:
+            # whole numbers from 10 up, one decimal from 1 up, two decimals always.
+            allowed_digits = [2] + ([1] if abs(expected) >= 1 else []) + ([0] if abs(expected) >= 10 else [])
+            if any(reported == round(expected, digits) for digits in allowed_digits):
+                return True
             if expected == 0:
                 return abs(reported) <= self.tolerance
             return abs(reported - expected) <= self.tolerance * abs(expected)
@@ -267,6 +281,12 @@ class Checker:
         known = set(table[id_column].tolist())
         known |= set(load_tables()["listings"]["id"].tolist())
         return [listing_id for listing_id in listing_ids if listing_id not in known]
+
+
+def calculation_name(text):
+    """The calculation's first word, so "value as listed" reads as "value" and "Median" as "median"."""
+    words = re.findall(r"[a-z]+", str(text).lower())
+    return words[0] if words else ""
 
 
 def is_number(value):
