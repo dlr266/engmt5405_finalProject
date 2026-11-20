@@ -8,7 +8,8 @@ The written rules, in the order they are applied:
 1. Checker rule. A result the checker held is not used.
 2. Price conflict rule. The market agent and the pricing agent can point in opposite directions:
    one says the price should go up, the other says it should go down.
-   - Market points up when the median of the comparable listings is above the listing's own price.
+   - Market points up when the median of the comparable listings is above the listing's own price
+     by more than the band in the settings file (5%).
    - Pricing points up when the listing's own price is below the whole suggested range. A price
      inside the range means "keep it", which is what the pricing agent tells the host in words.
    On a conflict only one agent is followed: the one with the lower uncertainty. On a tie, the agent
