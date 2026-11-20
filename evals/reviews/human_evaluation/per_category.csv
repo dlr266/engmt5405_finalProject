@@ -1,9 +1,9 @@
-category,tp,fp,fn,tn,support,n,precision,recall,f1
-cleanliness,0,0,0,0,0,0,,,
-noise,0,0,0,0,0,0,,,
-check-in,0,0,0,0,0,0,,,
-accuracy,0,0,0,0,0,0,,,
-amenities and maintenance,0,0,0,0,0,0,,,
-host communication,0,0,0,0,0,0,,,
-location and safety,0,0,0,0,0,0,,,
-value,0,0,0,0,0,0,,,
+category,tp,fp,fn,tn,abstained_positive,abstained_negative,support,n,precision,recall,f1
+cleanliness,0,0,0,0,0,0,0,0,,,
+noise,0,0,0,0,0,0,0,0,,,
+check-in,0,0,0,0,0,0,0,0,,,
+accuracy,0,0,0,0,0,0,0,0,,,
+amenities and maintenance,0,0,0,0,0,0,0,0,,,
+host communication,0,0,0,0,0,0,0,0,,,
+location and safety,0,0,0,0,0,0,0,0,,,
+value,0,0,0,0,0,0,0,0,,,

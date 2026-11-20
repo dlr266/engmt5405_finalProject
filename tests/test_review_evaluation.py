@@ -46,6 +46,10 @@ def test_duplicate_or_missing_prediction_is_rejected():
         score([human(),human()],[model()],["cleanliness"],["negative"])
     with pytest.raises(ValueError,match="Missing or unresolved"):
         score([human()],[],["cleanliness"],["negative"])
+    abstention=model();abstention["prediction_status"]="unresolved"
+    result=score([human()],[abstention],["cleanliness"],["negative"])
+    assert result["model_abstentions"]==1 and result["classification_coverage"]==0
+    assert result["metrics"][0]["fn"]==1 and result["metrics"][0]["tn"]==0
 
 
 def test_sample_is_reproducible_unlabeled_and_balanced(tmp_path):
@@ -55,3 +59,24 @@ def test_sample_is_reproducible_unlabeled_and_balanced(tmp_path):
     for name in {x["assigned_to"] for x in first}:
         assert sum(x["assigned_to"]==name and x["phase"]=="Presentation" for x in first)==17
     assert all(x["status"]=="Not started" and x["sentiment"]=="" for x in first)
+
+
+def test_ai_drafts_do_not_count_as_completed_human_review():
+    row=human();row.update({"AI_label_source":"Claude Haiku 5.5","human_review_status":"Pending"})
+    with pytest.raises(ValueError,match="not recorded completed human review"):
+        score([row],[model()],["cleanliness"],["negative"])
+
+
+def test_reviewed_ai_references_are_reported_with_their_provenance():
+    row=human();row.update({"AI_label_source":"Claude Haiku 5.5","human_review_status":"Reviewed",
+                           "human_reviewer":"Xinrui Xu","reviewed_at":"2026-11-20"})
+    result=score([row],[model()],["cleanliness"],["negative"])
+    assert result["reference_label_method"]=="AI-assisted, human-reviewed"
+    assert "not independent" in result["interpretation"]
+
+
+def test_all_ai_draft_rows_keep_human_review_pending(tmp_path):
+    from evals.prepare_ai_review_labels import prepare as prepare_ai
+    rows,summary=prepare_ai(tmp_path)
+    assert len(rows)==200 and summary["ai_drafts"]==199 and summary["needs_discussion"]==1
+    assert all(r["human_review_status"]=="Pending" and not r["human_reviewer"] and not r["reviewed_at"] for r in rows)

@@ -1,4 +1,4 @@
-"""Score independent human labels against saved model predictions. Owner: Xinrui Xu."""
+"""Compare actually reviewed references with saved model predictions. Owner: Xinrui Xu."""
 import argparse
 import csv
 import json
@@ -31,9 +31,12 @@ def score(labels, predictions, categories, sentiments):
     index_rows(labels,"label")
     predicted=index_rows(predictions,"prediction")
     complete=[x for x in labels if x.get("status")=="Complete"]
-    counts={c:{"tp":0,"fp":0,"fn":0,"tn":0} for c in categories}
-    correct_sentiment=0
+    counts={c:{"tp":0,"fp":0,"fn":0,"tn":0,"abstained_positive":0,"abstained_negative":0} for c in categories}
+    correct_sentiment=0; abstained=0
     for row in complete:
+        if row.get("AI_label_source") and (row.get("human_review_status")!="Reviewed"
+                or not row.get("human_reviewer","").strip() or not row.get("reviewed_at","").strip()):
+            raise ValueError("AI-assisted row has not recorded completed human review: "+row["review_id"])
         if not all(row.get(k,"").strip() for k in ("snapshot_id","listing_id","review_id","comments")):
             raise ValueError("Completed row has missing source fields")
         if row.get("sentiment") not in sentiments or any(row.get(c) not in ("0","1") for c in categories):
@@ -41,8 +44,21 @@ def score(labels, predictions, categories, sentiments):
         if any(row[c]=="1" for c in categories) and not row.get("complaint_evidence","").strip():
             raise ValueError("Completed complaint row has no supporting evidence: "+row["review_id"])
         model=predicted.get(key(row))
-        if model is None or model.get("prediction_status")!="classified":
+        if model is None:
             raise ValueError("Missing or unresolved prediction for a completed human row: "+row["review_id"])
+        if model.get("prediction_status")=="unresolved":
+            # An explicit abstention is not a negative label. Count missed positives for recall,
+            # disclose both abstention classes, and never credit an absent label as a true negative.
+            abstained+=1
+            for c in categories:
+                if row[c]=="1":
+                    counts[c]["fn"]+=1
+                    counts[c]["abstained_positive"]+=1
+                else:
+                    counts[c]["abstained_negative"]+=1
+            continue
+        if model.get("prediction_status")!="classified":
+            raise ValueError("Unknown saved prediction status")
         if model.get("sentiment") not in sentiments or any(model.get(c) not in ("0","1") for c in categories):
             raise ValueError("Saved prediction has invalid or missing labels")
         correct_sentiment+=int(row["sentiment"]==model["sentiment"])
@@ -59,12 +75,17 @@ def score(labels, predictions, categories, sentiments):
         f1=2*tp/(2*tp+fp+fn) if 2*tp+fp+fn else None
         metrics.append({"category":category,**c,"support":tp+fn,"n":len(complete),
                         "precision":precision,"recall":recall,"f1":f1})
-    return {"status":"scored" if complete else "awaiting_human_labels", "n_total":len(labels),
+    assisted=any(x.get("AI_label_source") for x in labels)
+    return {"status":"scored" if complete else "awaiting_human_review" if assisted else "awaiting_human_labels",
+            "reference_label_method":"AI-assisted, human-reviewed" if assisted and complete else "AI-assisted, human review pending" if assisted else "Human labels",
+            "interpretation":"Agreement with the reviewed reference labels. AI-assisted references are not independent ground truth." if assisted else "Comparison against supplied human labels.", "n_total":len(labels),
             "n_complete":len(complete),"n_excluded":sum(x.get("status")=="Exclude" for x in labels),
             "n_needs_discussion":sum(x.get("status")=="Needs discussion" for x in labels),
             "n_not_complete":len(labels)-len(complete),"metrics":metrics,
+            "model_abstentions":abstained,
+            "classification_coverage":(len(complete)-abstained)/len(complete) if complete else None,
             "sentiment_accuracy":correct_sentiment/len(complete) if complete else None,
-            "note":"Only independently completed human labels are scored. Null means undefined or not yet measured."}
+            "note":"Only completed, recorded human reviews are scored. Explicit model abstentions count as missed positive complaints and incorrect sentiment, never as confirmed negative labels. Null means undefined or not yet measured."}
 
 
 def main(argv=None):
@@ -86,7 +107,7 @@ def main(argv=None):
     result=score(labels,predictions,config["categories"],config["sentiments"])
     folder=Path(args.output_dir);folder.mkdir(parents=True,exist_ok=True)
     (folder/"summary.json").write_text(json.dumps(result,indent=2)+"\n")
-    fields=["category","tp","fp","fn","tn","support","n","precision","recall","f1"]
+    fields=["category","tp","fp","fn","tn","abstained_positive","abstained_negative","support","n","precision","recall","f1"]
     with (folder/"per_category.csv").open("w",newline="") as f:
         writer=csv.DictWriter(f,fieldnames=fields);writer.writeheader();writer.writerows(result["metrics"])
     print(json.dumps({k:v for k,v in result.items() if k!="metrics"},indent=2))

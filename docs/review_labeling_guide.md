@@ -1,6 +1,6 @@
 # Airbnb360 review labeling guide
 
-Version 1.0, November 19, 2026. Owner: Xinrui Xu. Uses the eight categories and three sentiment tags in `config/decisions.toml`. Label one whole review per row independently, without seeing the agent's predictions. The examples below are invented for training; the shared sheet contains real comments.
+Version 1.1, November 20, 2026. Owner: Xinrui Xu. Uses the eight categories and three sentiment tags in `config/decisions.toml`. The workflow is AI-assisted labeling with human review. Xinrui will review the AI-generated drafts before finalizing the dataset. Human review is currently pending. The examples below are invented for training; the shared sheet contains real comments.
 
 ## Complaint categories
 
@@ -29,6 +29,6 @@ For ambiguity, unsupported languages or a complaint outside the categories, choo
 
 ## Finish and hand off
 
-Check the source IDs, review text, one sentiment, all eight 0/1 labels and a quote for every 1 before setting **Complete**. Never edit a source ID or the original comment. Dates may be blank if unavailable. Each person first labels the 17 rows assigned to them in the Presentation phase. The remaining 98 rows complete the 200-review set by November 28. The person names identify annotators, not reviewers. Assignments are proposed and may be changed by agreement.
+The sheet contains 199 AI drafts and one comment consisting only of a period that needs discussion. Check each original comment, correct the sentiment and all eight 0/1 labels, and verify every supporting quote. After actual human review, record human_review_status as Reviewed, the actual human_reviewer and reviewed_at, then set status to Complete. Keep all review fields pending until review occurs. Never edit source IDs or comments. Earlier assigned_to names preserve proposed allocation only and do not identify label authors. The Presentation and Final phase tags remain scheduling context.
 
-The set is sampled reproducibly across all 19 demo listings that have reviews; the no-reviews listing is tested separately in code. Save an agreed export before scoring. Report sample size, exclusions and per-category support. Record later rule changes and relabel affected rows.
+The set is sampled reproducibly across all 19 demo listings that have reviews; the no-reviews listing is tested separately in code. Save an actually reviewed export before scoring. Report the reference method as AI-assisted and human-reviewed, alongside sample size, exclusions and per-category support. Reused model drafts are not independent ground truth. Record later rule changes and relabel affected rows.

@@ -1,0 +1,23 @@
+{
+  "method": "AI-assisted labeling with human review",
+  "human_review_status": "Pending",
+  "rows": 200,
+  "ai_drafts": 199,
+  "needs_discussion": 1,
+  "human_reviewed": 0,
+  "reference_label_limit": "Reusing the agent's predictions as draft references is not independent ground truth. No accuracy results are reported before actual human review.",
+  "original_assignments": "Proposed team review assignments retained for context, not claims of who authored labels.",
+  "AI_draft_overrides": {
+    "1682800796517284785": {
+      "sentiment": "negative",
+      "complaints": {
+        "noise": "nonstop hammering, drilling",
+        "amenities and maintenance": "There was also no hand soap in the bathroom"
+      }
+    },
+    "1540716395131290065": {
+      "sentiment": "positive",
+      "complaints": {}
+    }
+  }
+}

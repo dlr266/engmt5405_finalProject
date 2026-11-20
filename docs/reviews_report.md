@@ -12,11 +12,11 @@ Every recommendation references a category evidence item containing supporting r
 
 The live run processed all 20 demo listings and selected 912 comments. It classified 906 comments, with six unresolved. All saved agent results follow the shared contract. An independent check matched 331 complaint quotations to the original text and matched each category count to its distinct cited review IDs, with no failures. Graph replay returned a combined plan for every listing and held no review claims. Replay used existing caches and made no new metered API calls. Other unfinished agents still generate flags, so this is not final team integration approval.
 
-The full offline project test suite passes 107 tests. Coverage includes invalid quotes and IDs, duplicate and missing classifications, no-review cases, snapshot mismatch, offline behavior, instruction-like input, score denominators and shared-helper compatibility.
+The full offline project test suite passes 110 tests. Coverage includes invalid quotes and IDs, duplicate and missing classifications, no-review cases, snapshot mismatch, offline behavior, instruction-like input, score denominators and shared-helper compatibility.
 
 ## Human evaluation
 
-A reproducible 200-review sample covers all 19 demo listings with comments. The shared sheet assigns 17 first-round rows per person. Human labels remain independent of model predictions. The evaluation script verifies original text and exact text IDs, rejects incomplete completed rows and missing predictions, and calculates category precision, recall, F1 and support. Sentiment accuracy is separate. Undefined metrics remain null. The initial human evaluation is pending because no independent labels were supplied in the local export. No accuracy or F1 result is claimed.
+A reproducible 200-review sample covers all 19 demo listings with comments. The revised workflow uses AI-assisted labeling with human review. The sheet contains 199 draft labels and one unreadable comment for discussion. Xinrui will review before finalizing the dataset. Human review is currently pending, with no reviewer or review date recorded. The evaluation script verifies original text and exact IDs, rejects unreviewed AI drafts marked Complete, and calculates agreement metrics against reviewed references. It records the AI-assisted reference method. Undefined metrics remain null. No accuracy or F1 result is claimed.
 
 ## Improvement and cost
 

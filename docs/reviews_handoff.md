@@ -23,19 +23,19 @@ AIRBNB360_LLM_MODE=live uv run python -m evals.run_reviews
 # Rebuild the initial unlabeled sample. Do not overwrite ongoing shared human labels.
 uv run python -m evals.prepare_review_labels --output-dir .cache/rebuilt_labels
 
-# Export the Review labels tab as CSV after independent annotation.
+# Export the Review labels tab as CSV after actual human review.
 uv run python -m evals.score_reviews --labels path/to/human_export.csv
 ```
 
-Saved runs and predictions are under `evals/reviews/live_run/`. Score output is under `evals/reviews/human_evaluation/`. Raw prompts, API cache and the usage CSV remain local in `.cache/`.
+Saved runs and predictions are under `evals/reviews/live_run/`. Score output is under `evals/reviews/human_evaluation/`. The current AI-assisted drafts are in `data/labels/review_labels_ai_assisted.csv`; their provenance is recorded in `ai_labeling_manifest.json`. Raw prompts, API cache and the usage CSV remain local in `.cache/`.
 
 ## Shared human labeling sheet
 
 https://docs.google.com/spreadsheets/d/10FXpOrEIV_t2lzxGFoaUxH_RwMqgs7H-Z1SNGEiJKUo/edit
 
-All five teammates have editor access. The guide tab defines the labels and completion rules. Filter `assigned_to` to your name and `phase` to `Presentation`: 17 rows per person, 102 total. The remaining 98 rows are for the final set. Assignments can be adjusted by agreement. The source CSV and sampling manifest are in `data/labels/`.
+All five teammates have editor access. The guide defines an AI-assisted workflow with human review pending. There are 199 AI draft rows and one unreadable comment needing a human decision. Xinrui will review the drafts before finalizing them. The original assignment and phase columns remain scheduling context, not attribution of label authorship. Source data, sampling and AI-labeling manifests are in `data/labels/`.
 
-All human label cells were initially blank. Xinrui's first-round assignments are slots 52–68 (sheet rows 58–74). These require Xinrui's independent judgments, not the model's predictions. The scoring script checks exact source text and text IDs, refuses incomplete completed rows and refuses missing predictions. An empty completed set produces an explicit pending result, with no F1 claim.
+Each row records AI_label_source and human_review_status. human_reviewer and reviewed_at stay blank until actual review. Complete requires recorded review, valid labels and supporting evidence. The score script checks exact source text and IDs and rejects unreviewed AI rows marked Complete. It reports the AI-assisted reference method and computes agreement only after review. No current F1 result is claimed.
 
 ## Shared helper change requiring David review
 
@@ -45,7 +45,7 @@ Three offline regression tests cover thinking before text, metering responses wi
 
 ## Limits and pending work
 
-- Human precision, recall and F1 are pending independent labels. Running the agent successfully is not a measure of classification accuracy.
+- Precision, recall and F1 against the reviewed references are pending actual human review. AI-assisted references are not independent ground truth. Running the agent successfully is not a measure of classification accuracy.
 - Exact quote checks catch invented quotations, not all semantic mistakes. Suspicious instruction-like comments are held for human review, and other malicious text may still evade detection.
 - Nonempty review selection can miss complaints in older comments. The validation sample is balanced across the available demo listings, not representative of all Chicago properties.
 - No-review listings produce no inferred improvement. Unsupported or unresolved comments stay unclassified and are flagged.
