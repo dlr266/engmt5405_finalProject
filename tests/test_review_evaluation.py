@@ -72,6 +72,7 @@ def test_reviewed_ai_references_are_reported_with_their_provenance():
                            "human_reviewer":"Xinrui Xu","reviewed_at":"2026-11-20"})
     result=score([row],[model()],["cleanliness"],["negative"])
     assert result["reference_label_method"]=="AI-assisted, human-reviewed"
+    assert result["n_reviewed"]==1 and result["n_pending"]==0
     assert "not independent" in result["interpretation"]
 
 

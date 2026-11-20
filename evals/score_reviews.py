@@ -80,6 +80,8 @@ def score(labels, predictions, categories, sentiments):
             "reference_label_method":"AI-assisted, human-reviewed" if assisted and complete else "AI-assisted, human review pending" if assisted else "Human labels",
             "interpretation":"Agreement with the reviewed reference labels. AI-assisted references are not independent ground truth." if assisted else "Comparison against supplied human labels.", "n_total":len(labels),
             "n_complete":len(complete),"n_excluded":sum(x.get("status")=="Exclude" for x in labels),
+            "n_reviewed":sum(x.get("human_review_status")=="Reviewed" for x in labels),
+            "n_pending":sum(x.get("status") not in ("Complete","Exclude") for x in labels),
             "n_needs_discussion":sum(x.get("status")=="Needs discussion" for x in labels),
             "n_not_complete":len(labels)-len(complete),"metrics":metrics,
             "model_abstentions":abstained,

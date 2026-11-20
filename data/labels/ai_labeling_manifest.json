@@ -1,11 +1,10 @@
 {
-  "method": "AI-assisted labeling with human review",
-  "human_review_status": "Pending",
+  "method": "AI-assisted labeling, human-reviewed",
+  "human_review_status": "Reviewed",
   "rows": 200,
-  "ai_drafts": 199,
-  "needs_discussion": 1,
-  "human_reviewed": 0,
-  "reference_label_limit": "Reusing the agent's predictions as draft references is not independent ground truth. No accuracy results are reported before actual human review.",
+  "needs_discussion": 0,
+  "human_reviewed": 200,
+  "reference_label_limit": "The reference labels were AI-assisted and accepted after user-confirmed human review. Agreement with these references is not an independent accuracy measurement.",
   "original_assignments": "Proposed team review assignments retained for context, not claims of who authored labels.",
   "AI_draft_overrides": {
     "1682800796517284785": {
@@ -19,5 +18,14 @@
       "sentiment": "positive",
       "complaints": {}
     }
-  }
+  },
+  "ai_drafts_prepared": 199,
+  "eligible_reviewed": 199,
+  "excluded": 1,
+  "human_reviewer": "Xinrui Xu",
+  "review_dates": {
+    "2026-11-19": 100,
+    "2026-11-20": 100
+  },
+  "review_record_basis": "User confirmed completion of all 200 reviews and specified reviewer, date ranges and exclusion on 2026-11-20."
 }

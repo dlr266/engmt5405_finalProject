@@ -1,9 +1,9 @@
 category,tp,fp,fn,tn,abstained_positive,abstained_negative,support,n,precision,recall,f1
-cleanliness,0,0,0,0,0,0,0,0,,,
-noise,0,0,0,0,0,0,0,0,,,
-check-in,0,0,0,0,0,0,0,0,,,
-accuracy,0,0,0,0,0,0,0,0,,,
-amenities and maintenance,0,0,0,0,0,0,0,0,,,
-host communication,0,0,0,0,0,0,0,0,,,
-location and safety,0,0,0,0,0,0,0,0,,,
-value,0,0,0,0,0,0,0,0,,,
+cleanliness,5,0,0,192,0,2,5,199,1.0,1.0,1.0
+noise,5,0,1,192,1,1,6,199,1.0,0.8333333333333334,0.9090909090909091
+check-in,4,0,0,193,0,2,4,199,1.0,1.0,1.0
+accuracy,6,0,0,191,0,2,6,199,1.0,1.0,1.0
+amenities and maintenance,21,0,1,176,1,1,22,199,1.0,0.9545454545454546,0.9767441860465116
+host communication,5,0,0,192,0,2,5,199,1.0,1.0,1.0
+location and safety,10,0,0,187,0,2,10,199,1.0,1.0,1.0
+value,5,0,0,192,0,2,5,199,1.0,1.0,1.0

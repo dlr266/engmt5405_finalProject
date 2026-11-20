@@ -7,7 +7,7 @@ Owner: Xinrui Xu. Generated from the local implementation for team review.
 - `live_run/usage.json`: new metered calls for the full run, reusing smoke-test cache entries.
 - `live_run/integration_summary.json`: independent validation of 331 complaint quotations and complaint counts, and graph replay for every demo listing. Other agents may still be placeholders.
 - `cost_audit.json`: all locally metered costs in the session, plus an explicit unknown cost for 11 pre-fix responses.
-- `human_evaluation/`: intentionally pending output from the AI-assisted draft CSV before human review. Null metrics are not a result of zero model error.
+- `human_evaluation/`: comparison of the saved predictions with 199 user-confirmed reviewed references; one period-only comment is excluded. The reviewer and dates are recorded in data/labels/ai_labeling_manifest.json. These are AI-assisted reference agreement metrics, not independent accuracy.
 
 Run `uv run python -m evals.score_reviews --labels <shared-sheet-export.csv>` after actual human review. Resolve missing predictions and incomplete annotations before claiming a score. The script rejects duplicate keys, altered source text, rounded IDs and unreviewed AI drafts marked Complete. It reports AI-assisted reference provenance; the resulting comparison is not an independent accuracy test.
 

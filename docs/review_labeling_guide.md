@@ -1,6 +1,6 @@
 # Airbnb360 review labeling guide
 
-Version 1.1, November 20, 2026. Owner: Xinrui Xu. Uses the eight categories and three sentiment tags in `config/decisions.toml`. The workflow is AI-assisted labeling with human review. Xinrui will review the AI-generated drafts before finalizing the dataset. Human review is currently pending. The examples below are invented for training; the shared sheet contains real comments.
+Version 1.2, November 20, 2026. Owner: Xinrui Xu. Uses the eight categories and three sentiment tags in `config/decisions.toml`. The workflow is AI-assisted labeling with human review. Xinrui Xu confirmed review of all 200 rows. Slots 1–100 were reviewed on November 19, 2026 and slots 101–200 on November 20, 2026. There are 199 included rows and one excluded comment with no usable content. The examples below are invented for training; the shared sheet contains real comments.
 
 ## Complaint categories
 
@@ -29,6 +29,6 @@ For ambiguity, unsupported languages or a complaint outside the categories, choo
 
 ## Finish and hand off
 
-The sheet contains 199 AI drafts and one comment consisting only of a period that needs discussion. Check each original comment, correct the sentiment and all eight 0/1 labels, and verify every supporting quote. After actual human review, record human_review_status as Reviewed, the actual human_reviewer and reviewed_at, then set status to Complete. Keep all review fields pending until review occurs. Never edit source IDs or comments. Earlier assigned_to names preserve proposed allocation only and do not identify label authors. The Presentation and Final phase tags remain scheduling context.
+The sheet records Reviewed for all 200 rows, based on Xinrui’s confirmation. human_reviewer is Xinrui Xu. reviewed_at is 2026-11-19 for slots 1–100 and 2026-11-20 for slots 101–200. status is Complete for the 199 included rows and Exclude for slot 189, whose comment is only a period. Its review record is retained, but it is excluded from scoring. Never edit source IDs or comments. Earlier assigned_to names preserve proposed allocation only and do not identify label authors. The Presentation and Final phase tags remain scheduling context.
 
 The set is sampled reproducibly across all 19 demo listings that have reviews; the no-reviews listing is tested separately in code. Save an actually reviewed export before scoring. Report the reference method as AI-assisted and human-reviewed, alongside sample size, exclusions and per-category support. Reused model drafts are not independent ground truth. Record later rule changes and relabel affected rows.

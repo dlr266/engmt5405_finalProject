@@ -16,7 +16,21 @@ The full offline project test suite passes 110 tests. Coverage includes invalid 
 
 ## Human evaluation
 
-A reproducible 200-review sample covers all 19 demo listings with comments. The revised workflow uses AI-assisted labeling with human review. The sheet contains 199 draft labels and one unreadable comment for discussion. Xinrui will review before finalizing the dataset. Human review is currently pending, with no reviewer or review date recorded. The evaluation script verifies original text and exact IDs, rejects unreviewed AI drafts marked Complete, and calculates agreement metrics against reviewed references. It records the AI-assisted reference method. Undefined metrics remain null. No accuracy or F1 result is claimed.
+A reproducible 200-review sample covers all 19 demo listings with comments. Xinrui Xu confirmed review of all 200 AI-assisted rows: the first 100 on November 19, 2026 and the second 100 on November 20, 2026. Slot 189 contains only a period and was excluded by Xinrui; 199 rows are included in the comparison. Reviewer, dates and exclusion are recorded from this user confirmation. The evaluation checks original text and exact IDs and preserves the AI-assisted reference method. Two original model predictions abstained; they count as missed positive complaints and incorrect sentiment rather than confirmed negative labels.
+
+| Category | Support | Precision | Recall | F1 |
+|---|---:|---:|---:|---:|
+| cleanliness | 5 | 1.0000 | 1.0000 | 1.0000 |
+| noise | 6 | 1.0000 | 0.8333 | 0.9091 |
+| check-in | 4 | 1.0000 | 1.0000 | 1.0000 |
+| accuracy | 6 | 1.0000 | 1.0000 | 1.0000 |
+| amenities and maintenance | 22 | 1.0000 | 0.9545 | 0.9767 |
+| host communication | 5 | 1.0000 | 1.0000 | 1.0000 |
+| location and safety | 10 | 1.0000 | 1.0000 | 1.0000 |
+| value | 5 | 1.0000 | 1.0000 | 1.0000 |
+
+Sentiment agreement and original model classification coverage on the included rows are both 197/199 (98.995%). These high agreement values reflect AI-assisted references that largely reuse the model drafts, accepted after user-confirmed review. They do not establish independent accuracy.
+
 
 ## Improvement and cost
 

@@ -1,6 +1,7 @@
 """Prepare traceable AI drafts for Xinrui to review. Never certify human review."""
 import csv
 import json
+import argparse
 from pathlib import Path
 
 from src.common.config import REPO_ROOT, load_settings
@@ -48,7 +49,12 @@ def prepare(output_dir=None):
         result.append(row)
     folder=Path(output_dir) if output_dir else REPO_ROOT/"data/labels"
     folder.mkdir(parents=True,exist_ok=True)
-    with (folder/"review_labels_ai_assisted.csv").open("w",newline="",encoding="utf-8") as f:
+    target=folder/"review_labels_ai_assisted.csv"
+    if target.exists():
+        with target.open(newline="",encoding="utf-8") as f:
+            if any(r.get("human_review_status")=="Reviewed" for r in csv.DictReader(f)):
+                raise ValueError("Refusing to overwrite reviewed labels; use a new output directory for draft regeneration")
+    with target.open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=headers,lineterminator="\n");w.writeheader();w.writerows(result)
     summary={"method":"AI-assisted labeling with human review", "human_review_status":"Pending",
              "rows":len(result),"ai_drafts":sum(r["status"]=="AI draft - review pending" for r in result),
@@ -61,4 +67,7 @@ def prepare(output_dir=None):
 
 
 if __name__=="__main__":
-    _,summary=prepare();print(json.dumps(summary,indent=2))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output-dir")
+    args=parser.parse_args()
+    _,summary=prepare(args.output_dir);print(json.dumps(summary,indent=2))

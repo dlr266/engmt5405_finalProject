@@ -33,9 +33,9 @@ Saved runs and predictions are under `evals/reviews/live_run/`. Score output is 
 
 https://docs.google.com/spreadsheets/d/10FXpOrEIV_t2lzxGFoaUxH_RwMqgs7H-Z1SNGEiJKUo/edit
 
-All five teammates have editor access. The guide defines an AI-assisted workflow with human review pending. There are 199 AI draft rows and one unreadable comment needing a human decision. Xinrui will review the drafts before finalizing them. The original assignment and phase columns remain scheduling context, not attribution of label authorship. Source data, sampling and AI-labeling manifests are in `data/labels/`.
+All five teammates have editor access. The guide defines an AI-assisted workflow with user-confirmed human review complete. Xinrui Xu reviewed all 200 rows: slots 1–100 on 2026-11-19 and slots 101–200 on 2026-11-20. 199 rows are included and slot 189 is excluded as no usable text. The original assignment and phase columns remain scheduling context, not attribution of label authorship. Source data, sampling and AI-labeling manifests are in `data/labels/`.
 
-Each row records AI_label_source and human_review_status. human_reviewer and reviewed_at stay blank until actual review. Complete requires recorded review, valid labels and supporting evidence. The score script checks exact source text and IDs and rejects unreviewed AI rows marked Complete. It reports the AI-assisted reference method and computes agreement only after review. No current F1 result is claimed.
+Each row retains AI_label_source and records Reviewed, Xinrui Xu and the user-specified review date. Completion and dates were recorded from Xinrui’s confirmation. The 199 included rows are scored against the original saved model predictions; two original predictions abstained. Category F1 agreement ranges from 0.9091 to 1.0000. These are comparisons with AI-assisted reviewed references, not independent ground truth.
 
 ## Shared helper change requiring David review
 
@@ -45,9 +45,9 @@ Three offline regression tests cover thinking before text, metering responses wi
 
 ## Limits and pending work
 
-- Precision, recall and F1 against the reviewed references are pending actual human review. AI-assisted references are not independent ground truth. Running the agent successfully is not a measure of classification accuracy.
+- Precision, recall and F1 against the 199 reviewed references are recorded in evals/reviews/human_evaluation/. AI-assisted references are not independent ground truth. Running the agent successfully is not a measure of classification accuracy.
 - Exact quote checks catch invented quotations, not all semantic mistakes. Suspicious instruction-like comments are held for human review, and other malicious text may still evade detection.
 - Nonempty review selection can miss complaints in older comments. The validation sample is balanced across the available demo listings, not representative of all Chicago properties.
 - No-review listings produce no inferred improvement. Unsupported or unresolved comments stay unclassified and are flagged.
 - The first pre-fix smoke attempt and diagnostic received 11 responses whose token usage was not recorded by the original helper. Their monetary cost is unknown. Later metered estimates must not be presented as the entire account bill.
-- David approval and merge, team annotation, integration feedback, final F1 results, final deck assembly, live rehearsal and Canvas submission remain external steps.
+- David approval and merge, integration feedback, final deck assembly, live rehearsal and Canvas submission remain external steps.
