@@ -114,7 +114,7 @@ def main():
             p[k] != old[(p["listing_id"], p["review_id"])][k]
             for k in ["prediction_status", "sentiment", *settings["categories"]])]
         with (folder / (name + "_changed_predictions.csv")).open("w", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=list(predictions[0]))
+            writer = csv.DictWriter(f, fieldnames=list(predictions[0]), lineterminator="\n")
             writer.writeheader(); writer.writerows(p for p in predictions if p["review_id"] in differences)
         summary[name] = {
             "selected": len(predictions), "classified": sum(p["prediction_status"] == "classified" for p in predictions),
