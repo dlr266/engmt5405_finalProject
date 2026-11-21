@@ -8,7 +8,10 @@ It never trusts a number it is given. For every agent result it:
 3. recomputes every "observed" number from the table, column, listing IDs and calculation
    named in its source, and compares it with the reported value,
 4. checks "modeled" and "assumed" numbers are real numbers and their listing IDs exist,
-5. checks every number written in the recommendation text also appears in the evidence.
+5. checks every number written in the recommendation text also appears in the evidence,
+6. when a source lists the reviews behind a number ("review_ids", and optionally "review_quotes"),
+   checks each review exists for that listing, each quote is copied exactly from its review,
+   and a count equals the number of distinct reviews listed.
 
 Status:
 - FAIL: a result is missing or broken, a listing ID does not exist, a source column does not exist,
@@ -18,7 +21,8 @@ Status:
 - PASS: everything was checked and matched.
 
 held_items holds claim IDs kept out of the final plan. When a whole result is unusable
-(missing or not following the contract), it holds "<agent>.*", meaning every claim from that agent.
+(missing or not following the contract), it holds the agent's name, for example "pricing",
+which is what the strategy agent looks for.
 
 Settings come from the [checker] section of config/decisions.toml.
 """
@@ -100,13 +104,13 @@ class Checker:
     def check_agent(self, name, result):
         if result is None:
             self.note("FAIL", "%s: no result (the agent did not run or it crashed)" % name)
-            self.hold("%s.*" % name)
+            self.hold(name)
             return
 
         problems = find_result_problems(result)
         if problems:
             self.note("FAIL", "%s: does not follow the contract: %s" % (name, "; ".join(problems)))
-            self.hold("%s.*" % name)
+            self.hold(name)
             return
         self.note("PASS", "%s: follows the contract" % name)
 
@@ -146,6 +150,9 @@ class Checker:
             self.hold(claim_id, invalid=True)
             return
 
+        if "review_ids" in source and not self.check_review_citations(claim_id, item, source):
+            return
+
         if item["kind"] == "observed":
             self.check_observed(claim_id, item, source, table, id_column)
         elif item["kind"] == "modeled":
@@ -165,7 +172,7 @@ class Checker:
             self.hold(claim_id, invalid=True)
             return
 
-        calculation = str(source["calculation"]).strip().lower()
+        calculation = calculation_name(source["calculation"])
         function = CALCULATIONS.get(calculation)
         if function is None:
             self.note("FLAG", "%s: calculation '%s' is not one the checker can recompute"
@@ -191,6 +198,41 @@ class Checker:
                                                                     column, expected))
             self.hold(claim_id, invalid=True)
 
+    # ----- reviews cited in a source -------------------------------------------
+
+    def check_review_citations(self, claim_id, item, source):
+        """Check the reviews a number is built from. Return False (and hold the claim) if any check fails."""
+        reviews = load_tables()["reviews"]
+        mine = reviews[reviews["listing_id"].isin(source["listing_ids"])]
+        text_by_id = dict(zip(mine["review_id"].astype(str), mine["comments"].astype(str)))
+        review_ids = [str(review_id) for review_id in source["review_ids"]]
+
+        unknown = [review_id for review_id in review_ids if review_id not in text_by_id]
+        if unknown:
+            self.note("FAIL", "%s: review IDs not found for this listing: %s" % (claim_id, unknown[:5]))
+            self.hold(claim_id, invalid=True)
+            return False
+
+        for citation in source.get("review_quotes", []):
+            review_id = str(citation.get("review_id"))
+            quote = str(citation.get("quote", ""))
+            if review_id not in review_ids or not quote or quote not in text_by_id.get(review_id, ""):
+                self.note("FAIL", "%s: quote is not copied exactly from review %s: %r" % (claim_id, review_id,
+                                                                                         quote[:60]))
+                self.hold(claim_id, invalid=True)
+                return False
+
+        if "count" in str(source["calculation"]).lower() and is_number(item["value"]):
+            distinct = len(set(review_ids))
+            if item["value"] != distinct:
+                self.note("FAIL", "%s: reported %s, but the source lists %d distinct reviews"
+                          % (claim_id, item["value"], distinct))
+                self.hold(claim_id, invalid=True)
+                return False
+
+        self.note("PASS", "%s: %d cited reviews exist and every quote matches" % (claim_id, len(review_ids)))
+        return True
+
     # ----- numbers written in the recommendation text ---------------------------
 
     def check_numbers_in_text(self, name, result):
@@ -207,18 +249,31 @@ class Checker:
             self.note("FLAG", "%s: numbers in the advice with no evidence item: %s" % (name, ", ".join(missing)))
 
     def text_matches(self, number, is_percent, value):
-        """A number in text matches a value if it is the same after rounding, or the same share as a percent."""
+        """A number in text matches a value only if it is exactly that value or that value rounded.
+
+        No 1% tolerance here: agents write their evidence numbers into the text, so a text number that is
+        merely close (for example $279 when the evidence says $278) is a different number.
+        """
         candidates = [value, round(value), round(value, 1), round(value, 2)]
         if is_percent:
             candidates += [value * 100, round(value * 100), round(value * 100, 1)]
-        return any(self.same_value(number, candidate) for candidate in candidates)
+        return any(float(number) == float(candidate) for candidate in candidates)
 
     # ----- helpers -------------------------------------------------------------
 
     def same_value(self, reported, expected):
-        """True if two numbers match within the tolerance, or two texts are equal."""
+        """True if two numbers match within the tolerance or after rounding, or two texts are equal.
+
+        Agents often round to whole dollars, so a reported 25 for a true 25.4 is accepted
+        even though it is more than 1% off.
+        """
         if is_number(reported) and is_number(expected):
             reported, expected = float(reported), float(expected)
+            # Rounding is only accepted when it changes the number by a small share:
+            # whole numbers from 10 up, one decimal from 1 up, two decimals always.
+            allowed_digits = [2] + ([1] if abs(expected) >= 1 else []) + ([0] if abs(expected) >= 10 else [])
+            if any(reported == round(expected, digits) for digits in allowed_digits):
+                return True
             if expected == 0:
                 return abs(reported) <= self.tolerance
             return abs(reported - expected) <= self.tolerance * abs(expected)
@@ -267,6 +322,12 @@ class Checker:
         known = set(table[id_column].tolist())
         known |= set(load_tables()["listings"]["id"].tolist())
         return [listing_id for listing_id in listing_ids if listing_id not in known]
+
+
+def calculation_name(text):
+    """The calculation's first word, so "value as listed" reads as "value" and "Median" as "median"."""
+    words = re.findall(r"[a-z]+", str(text).lower())
+    return words[0] if words else ""
 
 
 def is_number(value):

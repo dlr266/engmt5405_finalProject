@@ -51,3 +51,7 @@ Three offline regression tests cover thinking before text, metering responses wi
 - No-review listings produce no inferred improvement. Unsupported or unresolved comments stay unclassified and are flagged.
 - The first pre-fix smoke attempt and diagnostic received 11 responses whose token usage was not recorded by the original helper. Their monetary cost is unknown. Later metered estimates must not be presented as the entire account bill.
 - David approval and merge, integration feedback, final deck assembly, live rehearsal and Canvas submission remain external steps.
+
+## Latest-main compatibility check
+
+The review branch now includes main commit `4c4537d`. Both documentation conflicts were resolved by retaining every main row and appending Xinrui’s rows at the end, without blank lines inside either table. The merged branch passes 135 offline tests. A separate 20-listing sample-data replay used the unchanged saved real review outputs with the current market, pricing, investment, checker and strategy code; other LLM calls stayed offline. All 20 returned a plan, had no checker FAIL, held items, invalid sources or contract errors, and met the dashboard eligibility predicate before user acknowledgment. This is compatibility evidence, not a new full-data/live evaluation or user approval. Results: `evals/reviews/main_sync_validation.json`.

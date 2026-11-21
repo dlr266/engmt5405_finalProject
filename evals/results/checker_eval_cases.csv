@@ -1,0 +1,41 @@
+case,kind,listing_id,planted_error,checker_status,flagged,checker_lines
+clean_01,clean,31630602,,PASS,False,
+clean_02,clean,1073362730570677543,,PASS,False,
+clean_03,clean,626192524373148468,,PASS,False,
+clean_04,clean,1468486073816918019,,PASS,False,
+clean_05,clean,38924654,,PASS,False,
+clean_06,clean,929716689223008024,,FLAG,False,
+clean_07,clean,14556304,,PASS,False,
+clean_08,clean,1089294912502449129,,FLAG,False,
+clean_09,clean,893347817779329722,,PASS,False,
+clean_10,clean,1579749924131737561,,PASS,False,
+clean_11,clean,940563795661048271,,FLAG,False,
+clean_12,clean,1086376413099496945,,PASS,False,
+clean_13,clean,1404451433779541458,,PASS,False,
+clean_14,clean,33636138,,PASS,False,
+clean_15,clean,1111594719067783542,,PASS,False,
+clean_16,clean,1653649886808318571,,PASS,False,
+clean_17,clean,1252943953599434616,,FLAG,False,
+clean_18,clean,1579424703435711851,,PASS,False,
+clean_19,clean,40674594,,FLAG,False,
+clean_20,clean,719144162937963429,,FLAG,False,
+planted_01,planted,31630602,observed number raised by 10%,FAIL,True,"FAIL pricing.neighbourhood_median: reported 139, but median of price_per_night is 126.0 | FLAG pricing: numbers in the advice with no evidence item: $126"
+planted_02,planted,1073362730570677543,observed number multiplied by 10,FAIL,True,"FAIL pricing.neighbourhood_median: reported 2700, but median of price_per_night is 270.45500000000004 | FLAG pricing: numbers in the advice with no evidence item: $270"
+planted_03,planted,626192524373148468,listing ID that does not exist added to the source,FAIL,True,FAIL pricing.neighbourhood_median: listing IDs not in the data: [999999999]
+planted_04,planted,1468486073816918019,current price says it comes from a different listing,FAIL,True,"FAIL pricing.current_price: reported 258, but value of price_per_night is 293.0"
+planted_05,planted,38924654,source column that does not exist,FAIL,True,FAIL pricing.neighbourhood_median: column 'price' is not in table 'listings'
+planted_06,planted,14556304,median labelled as a max,FAIL,True,"FAIL pricing.neighbourhood_median: reported 208, but max of price_per_night is 475.0"
+planted_07,planted,1089294912502449129,number in the advice with no evidence item,FLAG,True,"FLAG pricing: numbers in the advice with no evidence item: $4,321"
+planted_08,planted,893347817779329722,number in the advice changed so it no longer matches its evidence,FLAG,True,FLAG pricing: numbers in the advice with no evidence item: $279
+planted_09,planted,1579749924131737561,modeled value written as text,FAIL,True,FAIL pricing.estimate: modeled value is not a number: 'about 291' | FLAG pricing: numbers in the advice with no evidence item: $291
+planted_10,planted,940563795661048271,"agent result missing, as if the agent crashed",FAIL,True,FAIL pricing: no result (the agent did not run or it crashed)
+planted_11,planted,1086376413099496945,observed number raised by 10%,FAIL,True,"FAIL pricing.neighbourhood_median: reported 299, but median of price_per_night is 272.0 | FLAG pricing: numbers in the advice with no evidence item: $272"
+planted_12,planted,1404451433779541458,observed number multiplied by 10,FAIL,True,"FAIL pricing.neighbourhood_median: reported 1860, but median of price_per_night is 185.945 | FLAG pricing: numbers in the advice with no evidence item: $186"
+planted_13,planted,33636138,listing ID that does not exist added to the source,FAIL,True,FAIL pricing.neighbourhood_median: listing IDs not in the data: [999999999]
+planted_14,planted,1111594719067783542,current price says it comes from a different listing,FAIL,True,"FAIL pricing.current_price: reported 249, but value of price_per_night is 293.0"
+planted_15,planted,1653649886808318571,source column that does not exist,FAIL,True,FAIL pricing.neighbourhood_median: column 'price' is not in table 'listings'
+planted_16,planted,1252943953599434616,median labelled as a max,FAIL,True,"FAIL pricing.neighbourhood_median: reported 191, but max of price_per_night is 683.0"
+planted_17,planted,1579424703435711851,number in the advice with no evidence item,FLAG,True,"FLAG pricing: numbers in the advice with no evidence item: $4,321"
+planted_18,planted,40674594,number in the advice changed so it no longer matches its evidence,FLAG,True,FLAG pricing: numbers in the advice with no evidence item: $335
+planted_19,planted,719144162937963429,modeled value written as text,FAIL,True,FAIL pricing.estimate: modeled value is not a number: 'about 148' | FLAG pricing: numbers in the advice with no evidence item: $148
+planted_20,planted,31630602,"agent result missing, as if the agent crashed",FAIL,True,FAIL pricing: no result (the agent did not run or it crashed)
