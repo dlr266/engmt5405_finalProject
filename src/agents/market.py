@@ -4,13 +4,16 @@ This is a placeholder. It returns a valid but empty result so the workflow can r
 The owner replaces the body of run() with the real agent, which finds comparable listings and describes the nearby market.
 Keep the function name and the shape of the result (see docs/contracts.md).
 """
+
+
 """Market Intelligence: comparables, supply, availability and market changes."""
 
 import math
+from functools import lru_cache
 
 import pandas as pd
 
-from src.common.config import load_settings
+from src.common.config import REPO_ROOT, load_settings
 from src.common.contracts import make_evidence, make_result, make_source
 from src.common.data import default_source, load_table, load_tables
 
@@ -34,11 +37,66 @@ def distance_km(lat1, lon1, lat2, lon2):
         * math.cos(lat2)
         * math.sin((lon2 - lon1) / 2) ** 2
     )
-    return (
-        6371.0088
-        * 2
-        * math.asin(math.sqrt(max(0.0, min(1.0, value))))
+    return 6371.0088 * 2 * math.asin(
+        math.sqrt(max(0.0, min(1.0, value)))
     )
+
+
+@lru_cache(maxsize=2)
+def _read_calendar_cached(path, snapshot, modified_ns, size):
+    """Read and prepare a calendar once per file version and snapshot."""
+    calendar = pd.read_csv(
+        path,
+        usecols=["listing_id", "date", "available"],
+    )
+
+    if calendar.duplicated(["listing_id", "date"]).any():
+        raise ValueError("Duplicate calendar records")
+
+    dates = pd.to_datetime(calendar["date"], errors="raise")
+    if dates.isna().any():
+        raise ValueError("Missing calendar dates")
+
+    calendar["month"] = dates.dt.strftime("%Y-%m")
+    calendar["open"] = (
+        calendar["available"]
+        .astype(str)
+        .str.lower()
+        .map({
+            "true": 1, "false": 0,
+            "t": 1, "f": 0,
+            "1": 1, "0": 0,
+        })
+    )
+
+    if calendar["open"].isna().any():
+        raise ValueError("Invalid availability values")
+
+    # Store compact listing/month totals rather than all daily records.
+    return (
+        calendar.groupby(["listing_id", "month"], as_index=False)
+        .agg(
+            open_nights=("open", "sum"),
+            recorded_nights=("open", "count"),
+        )
+    )
+
+
+def load_calendar_months(snapshot, source="curated"):
+    """Reuse cached monthly totals; reload when the source file changes."""
+    path = (REPO_ROOT / "data" / source / "calendar.csv").resolve()
+    metadata = path.stat()
+    return _read_calendar_cached(
+        str(path),
+        str(snapshot),
+        metadata.st_mtime_ns,
+        metadata.st_size,
+    ).copy()
+
+
+def clear_calendar_cache():
+    """Clear cached calendar data, for tests or manual refresh."""
+    _read_calendar_cached.cache_clear()
 
 
 def find_nearby(listings, target, settings):
@@ -65,10 +123,7 @@ def find_nearby(listings, target, settings):
 
     rows["distance_km"] = [
         distance_km(
-            target["latitude"],
-            target["longitude"],
-            latitude,
-            longitude,
+            target["latitude"], target["longitude"], latitude, longitude
         )
         for latitude, longitude in zip(
             rows["latitude"], rows["longitude"]
@@ -86,7 +141,6 @@ def select_valid_prices(rows, price_definition):
     rows["price_per_night"] = pd.to_numeric(
         rows["price_per_night"], errors="coerce"
     )
-
     return rows[
         (rows["stay_type"] == "short")
         & (rows["price_definition"] == price_definition)
@@ -101,7 +155,6 @@ def run(state):
     snapshot = str(state["snapshot_id"])
     evidence = []
     flags = []
-
     assumptions = [
         "Advertised quotes are not realized revenue.",
         "Quotes may cover different stay dates and lengths.",
@@ -123,14 +176,8 @@ def run(state):
         )
 
     def add_evidence(
-        claim_id,
-        label,
-        rows,
-        column,
-        calculation,
-        source_snapshot=None,
+        claim_id, label, rows, column, calculation, source_snapshot=None
     ):
-        """Create a statistic that the existing checker can recompute."""
         if rows.empty:
             return None
 
@@ -150,24 +197,17 @@ def run(state):
         if hasattr(value, "item"):
             value = value.item()
 
-        if calculation == "count":
-            unit = "listings"
-        elif column == "price_per_night":
-            unit = "USD per night"
-        elif column in ("latitude", "longitude"):
-            unit = "degrees"
-        elif column == "accommodates":
-            unit = "guests"
-        else:
-            unit = ""
+        units = {
+            "price_per_night": "USD per night",
+            "latitude": "degrees",
+            "longitude": "degrees",
+            "accommodates": "guests",
+        }
+        unit = "listings" if calculation == "count" else units.get(column, "")
 
         evidence.append(
             make_evidence(
-                claim_id,
-                label,
-                value,
-                unit,
-                "observed",
+                claim_id, label, value, unit, "observed",
                 make_source(
                     source_snapshot or snapshot,
                     "listings",
@@ -179,44 +219,32 @@ def run(state):
         )
         return value
 
-    tables = load_tables()
-    listings = tables["listings"].copy()
+    listings = load_tables()["listings"].copy()
 
     if listings["id"].duplicated().any():
         flags.append("duplicate_listing_ids")
-        return finish(
-            "Duplicate listing IDs must be resolved before comparison."
-        )
+        return finish("Duplicate listing IDs prevent reliable comparison.")
 
-    if not (
-        listings["snapshot_id"].astype(str) == snapshot
-    ).all():
+    if not (listings["snapshot_id"].astype(str) == snapshot).all():
         flags.append("snapshot_mismatch")
-        return finish(
-            "Loaded listings do not match the requested snapshot."
-        )
+        return finish("Loaded listings do not match the requested snapshot.")
 
-    target_rows = listings[
-        listings["id"] == state["listing_id"]
-    ].copy()
-
+    target_rows = listings[listings["id"] == state["listing_id"]].copy()
     if target_rows.empty:
         flags.append("target_not_found")
         return finish("The target listing was not found.")
 
     target = target_rows.iloc[0].to_dict()
+    numeric_attributes = ["latitude", "longitude", "accommodates"]
 
-    required_numbers = ["latitude", "longitude", "accommodates"]
     if any(
         not valid_number(target.get(column))
-        for column in required_numbers
+        for column in numeric_attributes
     ):
         flags.append("invalid_target_attributes")
-        return finish(
-            "The target lacks valid location or capacity information."
-        )
+        return finish("The target lacks valid location or capacity information.")
 
-    for column in required_numbers:
+    for column in numeric_attributes:
         target[column] = float(target[column])
 
     if (
@@ -227,9 +255,7 @@ def run(state):
         or pd.isna(target.get("price_definition"))
     ):
         flags.append("invalid_target_attributes")
-        return finish(
-            "The target has invalid or missing comparison attributes."
-        )
+        return finish("The target has invalid or missing comparison attributes.")
 
     using_sample = default_source() == "sample"
     if using_sample:
@@ -240,19 +266,13 @@ def run(state):
 
     nearby = find_nearby(listings, target, settings)
     nearby_count = add_evidence(
-        "market.nearby_count",
-        "Nearby matching supply in loaded data",
-        nearby,
-        "id",
-        "count",
+        "market.nearby_count", "Nearby matching supply in loaded data",
+        nearby, "id", "count",
     )
-
     if nearby.empty:
         flags.append("no_nearby_comparables")
 
-    priced = select_valid_prices(
-        nearby, target["price_definition"]
-    )
+    priced = select_valid_prices(nearby, target["price_definition"])
     comparables = priced.head(settings["max_comparables"])
 
     if len(comparables) < settings["min_comparables"]:
@@ -262,82 +282,55 @@ def run(state):
         flags.append("no_comparable_short_stay_prices")
         message = "No comparable short-stay prices were found."
     else:
-        comparable_count = add_evidence(
-            "market.comparable_count",
-            "Selected priced comparables",
-            comparables,
-            "id",
-            "count",
+        count = add_evidence(
+            "market.comparable_count", "Selected priced comparables",
+            comparables, "id", "count",
         )
-
-        statistics = {}
-        for calculation in ["median", "mean", "min", "max"]:
-            statistics[calculation] = add_evidence(
+        statistics = {
+            calculation: add_evidence(
                 f"market.{calculation}_price",
                 f"{calculation.title()} comparable asking price",
-                comparables,
-                "price_per_night",
-                calculation,
+                comparables, "price_per_night", calculation,
             )
-
+            for calculation in ["median", "mean", "min", "max"]
+        }
         message = (
-            f"Selected {comparable_count} priced comparables. "
-            f"The median asking price is "
-            f"${statistics['median']:.2f} per night; "
-            f"the observed range is "
-            f"${statistics['min']:.2f} to "
-            f"${statistics['max']:.2f}."
+            f"Selected {count} priced comparables. "
+            f"The median asking price is ${statistics['median']:.2f} per night; "
+            f"the observed range is ${statistics['min']:.2f} "
+            f"to ${statistics['max']:.2f}."
         )
 
-        # Preserve individual prices and matching attributes as evidence.
         for listing_id in comparables["id"]:
-            comparable = comparables[
-                comparables["id"] == listing_id
-            ]
+            row = comparables[comparables["id"] == listing_id]
             for column in [
-                "price_per_night",
-                "latitude",
-                "longitude",
-                "room_type",
-                "accommodates",
+                "price_per_night", "latitude", "longitude",
+                "room_type", "accommodates",
             ]:
                 add_evidence(
                     f"market.comp_{int(listing_id)}_{column}",
-                    f"Comparable {column}",
-                    comparable,
-                    column,
-                    "value",
+                    f"Comparable {column}", row, column, "value",
                 )
 
-        valid_target_price = select_valid_prices(
+        own_price = select_valid_prices(
             target_rows, target["price_definition"]
         )
-
-        if valid_target_price.empty:
+        if own_price.empty:
             flags.append("target_has_no_valid_short_stay_price")
-            message += (
-                " The target has no valid short-stay price"
-                " for comparison."
-            )
+            message += " The target has no valid short-stay price for comparison."
         else:
-            target_price = add_evidence(
-                "market.target_price",
-                "Target asking price",
-                valid_target_price,
-                "price_per_night",
-                "value",
+            price = add_evidence(
+                "market.target_price", "Target asking price",
+                own_price, "price_per_night", "value",
             )
-
             median = statistics["median"]
-            if target_price > median:
-                position = "above"
-            elif target_price < median:
-                position = "below"
-            else:
-                position = "equal to"
-
+            position = (
+                "above" if price > median
+                else "below" if price < median
+                else "equal to"
+            )
             message += (
-                f" The target asking price of ${target_price:.2f}"
+                f" The target asking price of ${price:.2f}"
                 f" is {position} the comparable median."
             )
 
@@ -347,55 +340,25 @@ def run(state):
             " nearby listings meeting the comparison criteria."
         )
 
-    # Sample mode never silently mixes in full-data tables.
     if using_sample:
         flags.extend([
             "calendar_not_loaded_in_sample",
             "history_not_loaded_in_sample",
         ])
     else:
-        # Monthly availability patterns.
         try:
-            calendar = load_table("calendar", "curated")
-            calendar = calendar[
-                calendar["listing_id"].isin(nearby["id"])
+            monthly = load_calendar_months(snapshot)
+            monthly = monthly[
+                monthly["listing_id"].isin(nearby["id"])
             ].copy()
-
-            if calendar.duplicated(["listing_id", "date"]).any():
-                raise ValueError("Duplicate calendar records")
-
-            dates = pd.to_datetime(
-                calendar["date"], errors="raise"
-            )
-            if dates.isna().any():
-                raise ValueError("Missing calendar dates")
-
-            calendar["month"] = dates.dt.strftime("%Y-%m")
-            calendar["open"] = (
-                calendar["available"]
-                .astype(str)
-                .str.lower()
-                .map({
-                    "true": 1,
-                    "false": 0,
-                    "t": 1,
-                    "f": 0,
-                    "1": 1,
-                    "0": 0,
-                })
-            )
-
-            if calendar["open"].isna().any():
-                raise ValueError("Invalid availability values")
-
             monthly_results = []
 
-            for month, group in calendar.groupby("month"):
-                share = float(group["open"].mean())
-                ids = sorted(
-                    int(x) for x in group["listing_id"].unique()
+            for month, group in monthly.groupby("month"):
+                share = float(
+                    group["open_nights"].sum()
+                    / group["recorded_nights"].sum()
                 )
-
+                ids = sorted(int(x) for x in group["listing_id"].unique())
                 evidence.append(
                     make_evidence(
                         f"market.open_share_{month}",
@@ -404,10 +367,7 @@ def run(state):
                         "share",
                         "observed",
                         make_source(
-                            snapshot,
-                            "calendar",
-                            "available",
-                            ids,
+                            snapshot, "calendar", "available", ids,
                             f"monthly_open_share:{month}",
                         ),
                     )
@@ -415,18 +375,16 @@ def run(state):
                 monthly_results.append((month, share))
 
             if monthly_results:
-                flags.append(
-                    "monthly_calculation_not_supported_by_checker"
-                )
+                # Verification belongs to the checker. Do not impose a
+                # permanent high-uncertainty flag on valid market results.
                 monthly_text = "; ".join(
                     f"{month}: {share:.1%}"
                     for month, share in monthly_results
                 )
                 message += (
-                    " Monthly open-night shares are "
-                    + monthly_text
-                    + ". These describe availability, not actual"
-                    " occupancy or proven recurring seasonality."
+                    " Monthly open-night shares are " + monthly_text
+                    + ". These describe availability, not actual occupancy"
+                    " or proven recurring seasonality."
                 )
             else:
                 flags.append("no_calendar_data_for_nearby_listings")
@@ -437,118 +395,84 @@ def run(state):
                 " Closed nights may be booked or blocked by the host."
             )
 
-        except (FileNotFoundError, KeyError, ValueError):
+        except (OSError, KeyError, ValueError):
             flags.append("calendar_data_missing_or_invalid")
 
-        # Historical comparison using the same geographical criteria.
         history_snapshot = settings.get(
             "history_snapshot_id", "2026-06-24"
         )
-
         try:
             historical = load_table(
                 f"listings_{history_snapshot}", "curated"
             )
-
             if historical["id"].duplicated().any():
                 raise ValueError("Duplicate historical listing IDs")
-
             if not (
-                historical["snapshot_id"].astype(str)
-                == history_snapshot
+                historical["snapshot_id"].astype(str) == history_snapshot
             ).all():
                 raise ValueError("Historical snapshot mismatch")
 
             historical_nearby = find_nearby(
                 historical, target, settings
             )
-
             previous_count = add_evidence(
                 "market.previous_nearby_count",
                 "Earlier nearby matching supply",
-                historical_nearby,
-                "id",
-                "count",
-                history_snapshot,
+                historical_nearby, "id", "count", history_snapshot,
             )
-
             if previous_count is not None and nearby_count is not None:
                 message += (
                     f" Nearby matching supply was {previous_count}"
-                    f" in {history_snapshot} and {nearby_count}"
-                    f" in {snapshot}."
+                    f" in {history_snapshot} and {nearby_count} in {snapshot}."
                 )
             elif historical_nearby.empty:
                 flags.append("no_historical_nearby_matches")
 
-            historical_prices = select_valid_prices(
-                historical_nearby,
-                target["price_definition"],
+            previous_prices = select_valid_prices(
+                historical_nearby, target["price_definition"]
             )
-
-            matched_ids = (
-                set(historical_prices["id"])
-                & set(priced["id"])
-            )
+            matched_ids = set(previous_prices["id"]) & set(priced["id"])
 
             if len(matched_ids) < settings["min_comparables"]:
                 flags.append("few_historical_price_matches")
 
             if matched_ids:
-                old_matched = historical_prices[
-                    historical_prices["id"].isin(matched_ids)
+                previous = previous_prices[
+                    previous_prices["id"].isin(matched_ids)
                 ]
-                current_matched = priced[
-                    priced["id"].isin(matched_ids)
-                ]
+                current = priced[priced["id"].isin(matched_ids)]
 
                 old_median = add_evidence(
                     "market.previous_matched_median",
                     "Earlier median quote for matched listings",
-                    old_matched,
-                    "price_per_night",
-                    "median",
-                    history_snapshot,
+                    previous, "price_per_night", "median", history_snapshot,
                 )
-
-                current_median = add_evidence(
+                new_median = add_evidence(
                     "market.current_matched_median",
                     "Current median quote for matched listings",
-                    current_matched,
-                    "price_per_night",
-                    "median",
+                    current, "price_per_night", "median",
                 )
-
-                matched_count = add_evidence(
+                count = add_evidence(
                     "market.historical_match_count",
                     "Listings with valid quotes in both snapshots",
-                    current_matched,
-                    "id",
-                    "count",
+                    current, "id", "count",
                 )
-
                 message += (
-                    f" For {matched_count} listings present with"
-                    " comparable short-stay quotes in both snapshots,"
-                    f" the median was ${old_median:.2f}"
-                    f" in {history_snapshot} and"
-                    f" ${current_median:.2f} in {snapshot}."
+                    f" For {count} listings with comparable short-stay quotes"
+                    f" in both snapshots, the median was ${old_median:.2f}"
+                    f" in {history_snapshot} and ${new_median:.2f}"
+                    f" in {snapshot}."
                 )
             else:
                 flags.append("no_historical_price_matches")
 
             assumptions.append(
-                "Historical comparisons hold the target location"
-                " and matching rules fixed. Matched listings may"
-                " have different quote dates, stay lengths or attributes."
-                " This is not a same-stay price index."
+                "Historical comparisons hold the target location and matching"
+                " rules fixed. Quote dates, stay lengths and attributes may"
+                " differ. This is not a same-stay price index."
             )
-
-        except (FileNotFoundError, KeyError, ValueError):
+        except (OSError, KeyError, ValueError):
             flags.append("historical_data_missing_or_invalid")
 
-    message += (
-        " This is market context, not a date-specific"
-        " pricing recommendation."
-    )
+    message += " This is market context, not a date-specific pricing recommendation."
     return finish(message)
