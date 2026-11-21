@@ -1,0 +1,40 @@
+{
+  "scope": "Labeling materials only. Report, slides, individual statement and combined work package excluded by user request.",
+  "files": [
+    {
+      "file": "Airbnb360_Review_Labeling_Guide_v1.docx",
+      "sha256": "4aaa77d8d5d7a85f0451e4f149e7ae06d68f81a6d5962f02d3e5181cd135fbcc",
+      "bytes": 38725
+    },
+    {
+      "file": "snapshots/Airbnb360_AI_Assisted_Review_Labels.xlsx",
+      "sha256": "81367ffe4739834048e4620a85cd87881b76a503a04ae028bdcdcab599099790",
+      "bytes": 62549
+    },
+    {
+      "file": "archive/Airbnb360_200_Real_Reviews.xlsx",
+      "sha256": "3bd0eb290721df0a7fe3657b6db661216170bfee37222bd4b8fc9d4f7a4195a3",
+      "bytes": 55879
+    },
+    {
+      "file": "archive/Airbnb360_Review_Labeling_Template.xlsx",
+      "sha256": "90614cb6215d7e1deda6fbe50382da12e3e008fb75430da374e3e851f007bfe0",
+      "bytes": 32249
+    },
+    {
+      "file": "archive/Airbnb360_Review_Labeling_Guide.docx",
+      "sha256": "c64fcecdb56ec647ca9f192c4f2c8ebde48814a7169dd563855abba69e401271",
+      "bytes": 38886
+    },
+    {
+      "file": "Kezia_Second_Review_Instructions.txt",
+      "sha256": "98c617c7b7bf2700cda601083e1eb1eeaf374ca91ce6176fbeb8d47858405113",
+      "bytes": 949
+    },
+    {
+      "file": "Kezia_50_Review_Check.md",
+      "sha256": "4c4b79c8f0c9027dba921b89d336732400675de194fb40855ab93180192ac378",
+      "bytes": 2282
+    }
+  ]
+}
