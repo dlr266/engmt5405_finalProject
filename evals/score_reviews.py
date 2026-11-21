@@ -76,7 +76,7 @@ def score(labels, predictions, categories, sentiments):
         metrics.append({"category":category,**c,"support":tp+fn,"n":len(complete),
                         "precision":precision,"recall":recall,"f1":f1})
     assisted=any(x.get("AI_label_source") for x in labels)
-    return {"status":"scored" if complete else "awaiting_human_review" if assisted else "awaiting_human_labels",
+    result = {"status":"scored" if complete else "awaiting_human_review" if assisted else "awaiting_human_labels",
             "reference_label_method":"AI-assisted, human-reviewed" if assisted and complete else "AI-assisted, human review pending" if assisted else "Human labels",
             "interpretation":"Agreement with the reviewed reference labels. AI-assisted references are not independent ground truth." if assisted else "Comparison against supplied human labels.", "n_total":len(labels),
             "n_complete":len(complete),"n_excluded":sum(x.get("status")=="Exclude" for x in labels),
@@ -88,6 +88,14 @@ def score(labels, predictions, categories, sentiments):
             "classification_coverage":(len(complete)-abstained)/len(complete) if complete else None,
             "sentiment_accuracy":correct_sentiment/len(complete) if complete else None,
             "note":"Only completed, recorded human reviews are scored. Explicit model abstentions count as missed positive complaints and incorrect sentiment, never as confirmed negative labels. Null means undefined or not yet measured."}
+    if any("reviewer_count" in row for row in labels):
+        result.update(
+            reference_stage="Final references after recorded joint decisions",
+            n_double_reviewed=sum(row.get("reviewer_count") == "2" for row in labels),
+            n_single_reviewed=sum(row.get("reviewer_count") == "1" for row in labels),
+            n_joint_consensus_reviews=sum(row.get("reference_stage") == "Joint consensus" for row in labels),
+        )
+    return result
 
 
 def main(argv=None):
