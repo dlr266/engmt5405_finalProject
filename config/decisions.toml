@@ -16,13 +16,15 @@ max_tokens = 800
 # The order of the combined plan. The first agent's advice is listed first.
 # Investment is first because it carries the registration (compliance) flag.
 agent_priority = ["investment", "pricing", "market", "reviews"]
-# The two evidence items the price conflict check reads. The market and pricing agents must use these claim IDs.
-market_price_claim = "market.median_price"       # median price of the comparable listings
-pricing_price_claim = "pricing.suggested_price"  # the pricing agent's suggested nightly price
-# A suggested price within 5% of the listing's own price counts as "same", not higher or lower.
+# The evidence items the price conflict check reads. The market and pricing agents must use these claim IDs.
+market_price_claim = "market.median_price"        # median price of the comparable listings
+pricing_range_low_claim = "pricing.range_low"     # low end of the pricing agent's suggested range
+pricing_range_high_claim = "pricing.range_high"   # high end of the pricing agent's suggested range
+# A market median within 5% of the listing's own price counts as "same", not higher or lower.
+# The pricing range needs no such band: a price inside the range is "same".
 same_price_tolerance = 0.05
 # When market and pricing disagree and are equally uncertain, follow this agent.
-# Market wins a tie because its number is observed and the pricing number is modeled.
+# Market wins a tie because its number is observed and the pricing range is modeled.
 tie_winner = "market"
 
 [market]                     # owner: Jiwon Park
