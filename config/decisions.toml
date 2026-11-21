@@ -52,6 +52,7 @@ label_sample_seed = 4405
 label_sample_size = 200
 presentation_reviews_per_member = 17
 batch_size = 5
+single_review_repair_attempts = 1 # One fresh prompt after invalid JSON/quotes; never force an abstention.
 max_review_chars = 6000
 min_recurring_complaints = 2
 max_actions = 3

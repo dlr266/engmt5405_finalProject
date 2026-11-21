@@ -1,0 +1,23 @@
+{
+  "provenance": "Actual cached Claude responses from 2026-11-19 baseline and 2026-11-21 bounded repair; development cases, not held-out. Original comments are read from data/sample/reviews.csv.",
+  "cases": [
+    {
+      "listing_id": "1468486073816918019",
+      "review_id": "1682800796517284785",
+      "initial_reply": "```json\n[\n  {\n    \"review_id\": \"1682800796517284785\",\n    \"sentiment\": \"negative\",\n    \"complaints\": [\n      {\n        \"category\": \"amenities and maintenance\",\n        \"quote\": \"we only got two towels and one roll of toilet paper\"\n      },\n      {\n        \"category\": \"amenities and maintenance\",\n        \"quote\": \"there was no hand soap in the bathroom\"\n      },\n      {\n        \"category\": \"noise\",\n        \"quote\": \"nonstop hammering, drilling,  conversation\"\n      },\n      {\n        \"category\": \"cleanliness\",\n        \"quote\": \"sometimes weed smell until at least 11 PM nightly\"\n      },\n      {\n        \"category\": \"host communication\",\n        \"quote\": \"we were told sorry for the inconvenience\"\n      }\n    ]\n  }\n]\n```",
+      "repair_reply": "```json\n[\n  {\n    \"review_id\": \"1682800796517284785\",\n    \"sentiment\": \"negative\",\n    \"complaints\": [\n      {\n        \"category\": \"amenities and maintenance\",\n        \"quote\": \"we only got two towels and one roll of toilet paper\"\n      },\n      {\n        \"category\": \"amenities and maintenance\",\n        \"quote\": \"there was also no hand soap in the bathroom\"\n      },\n      {\n        \"category\": \"noise\",\n        \"quote\": \"nonstop hammering, drilling,  conversation\"\n      },\n      {\n        \"category\": \"cleanliness\",\n        \"quote\": \"sometimes weed smell until at least 11 PM nightly\"\n      },\n      {\n        \"category\": \"host communication\",\n        \"quote\": \"we were told sorry for the inconvenience\"\n      }\n    ]\n  }\n]\n```"
+    },
+    {
+      "listing_id": "1089294912502449129",
+      "review_id": "1298037637588350598",
+      "initial_reply": "```json\n[\n  {\n    \"review_id\": \"1298037637588350598\",\n    \"sentiment\": \"neutral\",\n    \"complaints\": [\n      {\n        \"category\": \"noise\",\n        \"quote\": \"we could hear others when doing their laundry\"\n      },\n      {\n        \"category\": \"cleanliness\",\n        \"quote\": \"we did see a roach by the kitchen sink\"\n      },\n      {\n        \"category\": \"amenities and maintenance\",\n        \"quote\": \"the ceiling fan in room 1 was off balance\"\n      }\n    ]\n  }\n]\n```",
+      "repair_reply": "```json\n[\n  {\n    \"review_id\": \"1298037637588350598\",\n    \"sentiment\": \"neutral\",\n    \"complaints\": [\n      {\n        \"category\": \"noise\",\n        \"quote\": \"we could hear others when doing their laundry\"\n      },\n      {\n        \"category\": \"cleanliness\",\n        \"quote\": \"We also did see a roach by the kitchen sink\"\n      },\n      {\n        \"category\": \"amenities and maintenance\",\n        \"quote\": \"the ceiling fan in room 1 was off balance\"\n      }\n    ]\n  }\n]\n```"
+    },
+    {
+      "listing_id": "1404451433779541458",
+      "review_id": "1758053934581029814",
+      "initial_reply": "[{\"review_id\": \"1758053934581029814\", \"sentiment\": \"negative\", \"complaints\": [{\"category\": \"cleanliness\", \"quote\": \"the walls on the stair well that separates the units were FILTHY\"}, {\"category\": \"amenities and maintenance\", \"quote\": \"The stove did not work and we were not made aware\"}, {\"category\": \"amenities and maintenance\", \"quote\": \"there being no hot water in the whole house\"}, {\"category\": \"host communication\", \"quote\": \"we were not made aware\"}, {\"category\": \"value\", \"quote\": \"Airbnb only offered half of a refund\"}]}]",
+      "repair_reply": "```json\n[\n  {\n    \"review_id\": \"1758053934581029814\",\n    \"sentiment\": \"negative\",\n    \"complaints\": [\n      {\n        \"category\": \"cleanliness\",\n        \"quote\": \"The walls on the stair well that separates the units were FILTHY\"\n      },\n      {\n        \"category\": \"amenities and maintenance\",\n        \"quote\": \"The stove did not work\"\n      },\n      {\n        \"category\": \"amenities and maintenance\",\n        \"quote\": \"there being no hot water in the whole house\"\n      },\n      {\n        \"category\": \"host communication\",\n        \"quote\": \"we were not made aware\"\n      },\n      {\n        \"category\": \"value\",\n        \"quote\": \"Airbnb only offered half of a refund\"\n      }\n    ]\n  }\n]\n```"
+    }
+  ]
+}

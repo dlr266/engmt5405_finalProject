@@ -1,0 +1,340 @@
+{
+  "reference_method": "AI-assisted, human-reviewed; previously seen development references",
+  "interpretation": "Targeted recovery on seen failures, not held-out accuracy or a new full integration run.",
+  "baseline": "Replay current prompts with single_review_repair_attempts=0; frozen original predictions retained.",
+  "scope": "20 sample demo listings; review classification only; no other agent calls.",
+  "before": {
+    "selected": 912,
+    "classified": 906,
+    "validated_citations": 331,
+    "flags": [
+      {
+        "listing_id": "626192524373148468",
+        "flag": "unresolved_review:1152976581780896691"
+      },
+      {
+        "listing_id": "1468486073816918019",
+        "flag": "unsupported_label_or_quote:1682800796517284785"
+      },
+      {
+        "listing_id": "1468486073816918019",
+        "flag": "unresolved_review:1540716395131290065"
+      },
+      {
+        "listing_id": "1089294912502449129",
+        "flag": "unsupported_label_or_quote:1298037637588350598"
+      },
+      {
+        "listing_id": "1579749924131737561",
+        "flag": "unresolved_review:1601700085398406042"
+      },
+      {
+        "listing_id": "1404451433779541458",
+        "flag": "unsupported_label_or_quote:1758053934581029814"
+      }
+    ],
+    "reference_evaluation": {
+      "status": "scored",
+      "reference_label_method": "AI-assisted, human-reviewed",
+      "interpretation": "Agreement with the reviewed reference labels. AI-assisted references are not independent ground truth.",
+      "n_total": 200,
+      "n_complete": 199,
+      "n_excluded": 1,
+      "n_reviewed": 200,
+      "n_pending": 0,
+      "n_needs_discussion": 0,
+      "n_not_complete": 1,
+      "metrics": [
+        {
+          "category": "cleanliness",
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "tn": 192,
+          "abstained_positive": 1,
+          "abstained_negative": 1,
+          "support": 6,
+          "n": 199,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        {
+          "category": "noise",
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "tn": 192,
+          "abstained_positive": 1,
+          "abstained_negative": 1,
+          "support": 6,
+          "n": 199,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        {
+          "category": "check-in",
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 193,
+          "abstained_positive": 0,
+          "abstained_negative": 2,
+          "support": 4,
+          "n": 199,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "category": "accuracy",
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "tn": 191,
+          "abstained_positive": 0,
+          "abstained_negative": 2,
+          "support": 6,
+          "n": 199,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "category": "amenities and maintenance",
+          "tp": 20,
+          "fp": 1,
+          "fn": 1,
+          "tn": 176,
+          "abstained_positive": 1,
+          "abstained_negative": 1,
+          "support": 21,
+          "n": 199,
+          "precision": 0.9523809523809523,
+          "recall": 0.9523809523809523,
+          "f1": 0.9523809523809523
+        },
+        {
+          "category": "host communication",
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 192,
+          "abstained_positive": 0,
+          "abstained_negative": 2,
+          "support": 5,
+          "n": 199,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "category": "location and safety",
+          "tp": 9,
+          "fp": 1,
+          "fn": 0,
+          "tn": 187,
+          "abstained_positive": 0,
+          "abstained_negative": 2,
+          "support": 9,
+          "n": 199,
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315
+        },
+        {
+          "category": "value",
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 192,
+          "abstained_positive": 0,
+          "abstained_negative": 2,
+          "support": 5,
+          "n": 199,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ],
+      "model_abstentions": 2,
+      "classification_coverage": 0.9899497487437185,
+      "sentiment_accuracy": 0.9798994974874372,
+      "note": "Only completed, recorded human reviews are scored. Explicit model abstentions count as missed positive complaints and incorrect sentiment, never as confirmed negative labels. Null means undefined or not yet measured.",
+      "reference_stage": "Final references after recorded joint decisions",
+      "n_double_reviewed": 50,
+      "n_single_reviewed": 150,
+      "n_joint_consensus_reviews": 5
+    },
+    "different_from_frozen_prediction_ids": []
+  },
+  "after": {
+    "selected": 912,
+    "classified": 908,
+    "validated_citations": 338,
+    "flags": [
+      {
+        "listing_id": "626192524373148468",
+        "flag": "unresolved_review:1152976581780896691"
+      },
+      {
+        "listing_id": "1468486073816918019",
+        "flag": "unsupported_label_or_quote:1682800796517284785"
+      },
+      {
+        "listing_id": "1468486073816918019",
+        "flag": "unresolved_review:1540716395131290065"
+      },
+      {
+        "listing_id": "1579749924131737561",
+        "flag": "unresolved_review:1601700085398406042"
+      }
+    ],
+    "reference_evaluation": {
+      "status": "scored",
+      "reference_label_method": "AI-assisted, human-reviewed",
+      "interpretation": "Agreement with the reviewed reference labels. AI-assisted references are not independent ground truth.",
+      "n_total": 200,
+      "n_complete": 199,
+      "n_excluded": 1,
+      "n_reviewed": 200,
+      "n_pending": 0,
+      "n_needs_discussion": 0,
+      "n_not_complete": 1,
+      "metrics": [
+        {
+          "category": "cleanliness",
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "tn": 192,
+          "abstained_positive": 1,
+          "abstained_negative": 1,
+          "support": 6,
+          "n": 199,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        {
+          "category": "noise",
+          "tp": 5,
+          "fp": 0,
+          "fn": 1,
+          "tn": 192,
+          "abstained_positive": 1,
+          "abstained_negative": 1,
+          "support": 6,
+          "n": 199,
+          "precision": 1.0,
+          "recall": 0.8333333333333334,
+          "f1": 0.9090909090909091
+        },
+        {
+          "category": "check-in",
+          "tp": 4,
+          "fp": 0,
+          "fn": 0,
+          "tn": 193,
+          "abstained_positive": 0,
+          "abstained_negative": 2,
+          "support": 4,
+          "n": 199,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "category": "accuracy",
+          "tp": 6,
+          "fp": 0,
+          "fn": 0,
+          "tn": 191,
+          "abstained_positive": 0,
+          "abstained_negative": 2,
+          "support": 6,
+          "n": 199,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "category": "amenities and maintenance",
+          "tp": 20,
+          "fp": 1,
+          "fn": 1,
+          "tn": 176,
+          "abstained_positive": 1,
+          "abstained_negative": 1,
+          "support": 21,
+          "n": 199,
+          "precision": 0.9523809523809523,
+          "recall": 0.9523809523809523,
+          "f1": 0.9523809523809523
+        },
+        {
+          "category": "host communication",
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 192,
+          "abstained_positive": 0,
+          "abstained_negative": 2,
+          "support": 5,
+          "n": 199,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        },
+        {
+          "category": "location and safety",
+          "tp": 9,
+          "fp": 1,
+          "fn": 0,
+          "tn": 187,
+          "abstained_positive": 0,
+          "abstained_negative": 2,
+          "support": 9,
+          "n": 199,
+          "precision": 0.9,
+          "recall": 1.0,
+          "f1": 0.9473684210526315
+        },
+        {
+          "category": "value",
+          "tp": 5,
+          "fp": 0,
+          "fn": 0,
+          "tn": 192,
+          "abstained_positive": 0,
+          "abstained_negative": 2,
+          "support": 5,
+          "n": 199,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      ],
+      "model_abstentions": 2,
+      "classification_coverage": 0.9899497487437185,
+      "sentiment_accuracy": 0.9798994974874372,
+      "note": "Only completed, recorded human reviews are scored. Explicit model abstentions count as missed positive complaints and incorrect sentiment, never as confirmed negative labels. Null means undefined or not yet measured.",
+      "reference_stage": "Final references after recorded joint decisions",
+      "n_double_reviewed": 50,
+      "n_single_reviewed": 150,
+      "n_joint_consensus_reviews": 5
+    },
+    "different_from_frozen_prediction_ids": [
+      "1298037637588350598",
+      "1758053934581029814"
+    ]
+  },
+  "new_usage": {
+    "api_calls": 3,
+    "input_tokens": 3321,
+    "output_tokens": 684,
+    "estimated_usd": 0.0006741000000000001,
+    "note": "Token estimate for this invocation, not an invoice; cache hits add no usage rows."
+  }
+}
