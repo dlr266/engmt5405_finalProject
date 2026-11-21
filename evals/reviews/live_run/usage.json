@@ -1,0 +1,17 @@
+{
+  "mode": "live",
+  "model": "claude-haiku-5-5",
+  "listings_run": 20,
+  "contract_errors": [],
+  "selected_reviews": 912,
+  "classified_reviews": 906,
+  "new_api_calls": 186,
+  "input_tokens": 166254,
+  "output_tokens": 53596,
+  "pricing_source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+  "input_usd_per_million_tokens": 0.1,
+  "output_usd_per_million_tokens": 0.5,
+  "estimated_new_usd": 0.0434234,
+  "cost_note": "Token-based estimate for new uncached calls, not an invoice. Shared helper cache hits are not charged again.",
+  "human_label_status": "Pending independent human annotation; no accuracy claim is made."
+}

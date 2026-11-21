@@ -1,0 +1,12 @@
+{
+  "metered_api_calls": 197,
+  "input_tokens": 175180,
+  "output_tokens": 56500,
+  "estimated_metered_usd": 0.045768,
+  "unmetered_received_responses": 11,
+  "unmetered_cost_usd": null,
+  "unmetered_note": "10 original smoke batches plus one diagnostic failed after response receipt but before the original helper wrote usage. These costs cannot be reconstructed from its local log.",
+  "scope": "All locally metered responses in this work session, including connectivity check and smoke tests; not the shared account bill.",
+  "pricing_source": "https://platform.claude.com/docs/en/models/haiku-5-5/overview",
+  "model": "claude-haiku-5-5"
+}

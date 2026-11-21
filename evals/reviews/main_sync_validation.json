@@ -1,0 +1,209 @@
+{
+  "data_source": "sample",
+  "review_outputs": "saved real Claude run; replayed unchanged",
+  "other_llm_calls": "fake mode",
+  "new_api_calls": 0,
+  "note": "Checks compatibility with latest main; not a new live/full-curated-data evaluation or user approval.",
+  "runs": [
+    {
+      "listing_id": 31630602,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 1073362730570677543,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 626192524373148468,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 1468486073816918019,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 38924654,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 929716689223008024,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 14556304,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 1089294912502449129,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 893347817779329722,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 1579749924131737561,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 940563795661048271,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 1086376413099496945,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 1404451433779541458,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 33636138,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 1111594719067783542,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 1653649886808318571,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 1252943953599434616,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 1579424703435711851,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 40674594,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    },
+    {
+      "listing_id": 719144162937963429,
+      "errors": [],
+      "checker_status": "FLAG",
+      "held_items": [],
+      "invalid_sources": [],
+      "contract_errors": {},
+      "strategy_returned": true,
+      "dashboard_approval_eligible_before_user_ack": true
+    }
+  ]
+}
