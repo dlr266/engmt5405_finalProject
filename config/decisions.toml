@@ -48,6 +48,18 @@ predict_when_no_price = true     # listing with no price: give a modeled range, 
 
 [reviews]                    # owner: Xinrui Xu
 max_reviews_per_listing = 50
+label_sample_seed = 4405
+label_sample_size = 200
+presentation_reviews_per_member = 17
+batch_size = 5
+max_review_chars = 6000
+min_recurring_complaints = 2
+max_actions = 3
+input_usd_per_million_tokens = 0.10
+output_usd_per_million_tokens = 0.50
+# Standard Claude API Haiku 5.5 tier, prompts <=100k tokens; verified 2026-11-19.
+pricing_source = "https://platform.claude.com/docs/en/models/haiku-5-5/overview"
+live_run_budget_usd = 1.00
 categories = [
     "cleanliness",
     "noise",

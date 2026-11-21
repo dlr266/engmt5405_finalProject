@@ -1,0 +1,19 @@
+Second Reviewer – Kezia
+https://docs.google.com/spreadsheets/d/10FXpOrEIV_t2lzxGFoaUxH_RwMqgs7H-Z1SNGEiJKUo/edit#gid=854732105
+
+50 reviews: original slots 1–50, sheet rows 7–56. Original IDs and comments copied from the live source and verified. Label and reviewer fields were blank at handoff.
+
+D: sentiment
+E:L: eight complaint categories, 0 or 1
+M: complaint_evidence — short exact source quotes for every category marked 1, as category: quote; category: quote
+N: notes / uncertainty / AI tool used if applicable
+O: labeling_method
+P: human_reviewer
+Q: reviewed_at (actual completion date)
+R: status
+
+Labeling guide:
+https://docs.google.com/spreadsheets/d/10FXpOrEIV_t2lzxGFoaUxH_RwMqgs7H-Z1SNGEiJKUo/edit#gid=478132783
+General rules: A4:B15; evidence instruction: A10:B10; category definitions and synthetic examples: A23:C31.
+
+This is a prepared blank handoff, not completed second-person labeling. No claim that issue #41 is complete.
