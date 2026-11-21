@@ -61,7 +61,7 @@ def explain_agent(name, result):
                     "Calculation": source.get("calculation"),
                 })
             if rows:
-                st.dataframe(pd.DataFrame(rows), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
             else:
                 st.info("No numeric evidence is available for this agent.")
         with st.expander("Assumptions and limitations"):
@@ -166,7 +166,7 @@ investment = state.get("investment") or {}
 scenario_table = financial_table(investment)
 if scenario_table is not None:
     st.subheader("Investment sensitivity: three occupancy scenarios")
-    st.dataframe(scenario_table, use_container_width=True, hide_index=True)
+    st.dataframe(scenario_table, width="stretch", hide_index=True)
     st.caption("Revenue is modeled from a nightly asking quote, not realized bookings. Figures are USD per average month.")
 else:
     st.info("To see financial scenarios, enter the required assumptions in the sidebar and rerun.")
