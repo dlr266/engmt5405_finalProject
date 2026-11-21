@@ -6,5 +6,9 @@ The syllabus asks us to list the AI tools we used. Each member adds their own ro
 |---|---|---|
 | David Reeves | Claude (Claude Fable 5.2), Claude app | Project plan, interface contract, project scaffold, sample data builder, GitHub issues and board, data pipeline and data report, LangGraph workflow and run command, strategy agent (first version) |
 | Narain | Claude (Claude Opus 5.5), Claude app | Pricing model, baselines and temporal backtest (models/), pricing agent (src/agents/pricing.py), pricing tests |
-| Ziling Yan | Claude (Claude Opus 5.5), Claude app | Checker agent code and its tests, GitHub Actions test workflow, Dockerfile and .dockerignore |
+
+
 |Ji Won Park | ChatGPT (GPT-6 Astra) | Market Intelligence agent and interpret workflow validation results |
+
+| Ziling Yan | Claude (Claude Opus 5.5), Claude app | Checker agent code and its tests, GitHub Actions test workflow, Dockerfile and .dockerignore, checker test set and its results |
+
