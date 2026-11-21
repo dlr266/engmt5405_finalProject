@@ -96,8 +96,15 @@ def checker_rows():
             summary["caught"], summary["planted"], 100 * summary["catch_rate"]), "", source,
             "10 error types, each planted twice in real pricing results"),
         row("Checker", "Clean results flagged by mistake", "%d of %d (%.0f%%)" % (
-            summary["flagged_by_mistake"], summary["clean"], 100 * summary["false_flag_rate"]), "", source),
-    ]
+            summary["flagged_by_mistake"], summary["clean"], 100 * summary["false_flag_rate"]), "", source,
+            "Pricing results only. The checker was fixed while looking at these 40 cases, so this is not a fresh test"),
+    ] + ([row("Checker", "Held-out clean results flagged by mistake", "%d of %d (%.0f%%)" % (
+            summary["heldout_flagged_by_mistake"], summary["heldout_clean"], 100 * summary["heldout_false_flag_rate"]),
+            "", source, "Real market, investment and reviews results the checker was never tuned on")]
+         if "heldout_clean" in summary else []) + ([row("Checker", "Held-out planted errors caught", "%d of %d (%.0f%%)" % (
+            summary["heldout_caught"], summary["heldout_planted"], 100 * summary["heldout_catch_rate"]),
+            "", source, "Errors planted in market and reviews results after the fixes, with no checker change. Small sample")]
+         if "heldout_planted" in summary else [])
 
 
 def placeholder_rows(name, agent):

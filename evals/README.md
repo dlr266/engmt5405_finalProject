@@ -15,6 +15,10 @@ Run it (no API key needed):
     uv run python -m evals.checker_eval
 
 The rates are written to `results/checker_eval_summary.md`, and every case to `results/checker_eval_cases.csv`.
+The checker was fixed while looking at those 40 cases, so they are not a fresh test. A held-out set is also run:
+60 real market, investment and reviews results and 6 errors planted in them, none of which the checker was tuned on.
+Their rates are reported separately in the same summary.
+
 `tests/test_checker_eval.py` runs the same set on every pull request, so a drop in either rate fails the tests.
 Changes made because of this test set are in `docs/eval_changelog.md`.
 
