@@ -1,0 +1,86 @@
+listing_id,neighbourhood,room_type,demo_case,night,price_per_night,kind,source,modeled_same_stay
+31630602,Near West Side,Private room,normal,weekday,133.51,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+31630602,Near West Side,Private room,normal,weekend,198.59,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+31630602,Near West Side,Private room,normal,"quoted stay (2026-09-21, 2 nights, 0% weekend)",129.5,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+1073362730570677543,West Town,Entire home/apt,normal,weekday,177.48,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1073362730570677543,West Town,Entire home/apt,normal,weekend,264.0,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1073362730570677543,West Town,Entire home/apt,normal,"quoted stay (2026-09-28, 2 nights, 0% weekend)",135.5,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+1073362730570677543,West Town,Entire home/apt,normal,weekday,104.0,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",177.48
+1073362730570677543,West Town,Entire home/apt,normal,weekend,160.67,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-11, 3 nights (67% weekend)",231.27
+626192524373148468,Lake View,Entire home/apt,normal,weekday,430.3,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+626192524373148468,Lake View,Entire home/apt,normal,weekend,640.05,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+626192524373148468,Lake View,Entire home/apt,normal,"quoted stay (2026-10-04, 2 nights, 0% weekend)",470.5,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+626192524373148468,Lake View,Entire home/apt,normal,weekday,359.0,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",430.3
+1468486073816918019,Jefferson Park,Entire home/apt,normal,weekday,203.91,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1468486073816918019,Jefferson Park,Entire home/apt,normal,weekend,303.31,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1468486073816918019,Jefferson Park,Entire home/apt,normal,"quoted stay (2026-09-27, 2 nights, 0% weekend)",258.5,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+1468486073816918019,Jefferson Park,Entire home/apt,normal,weekday,207.0,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",203.91
+1468486073816918019,Jefferson Park,Entire home/apt,normal,weekend,191.67,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-11, 3 nights (67% weekend)",265.71
+38924654,Loop,Entire home/apt,normal,weekday,299.51,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+38924654,Loop,Entire home/apt,normal,weekend,445.51,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+38924654,Loop,Entire home/apt,normal,"quoted stay (2026-09-29, 2 nights, 0% weekend)",405.67,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+38924654,Loop,Entire home/apt,normal,weekday,230.2,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",299.51
+929716689223008024,Garfield Ridge,Entire home/apt,normal,weekday,280.97,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+929716689223008024,Garfield Ridge,Entire home/apt,normal,weekend,417.93,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+929716689223008024,Garfield Ridge,Entire home/apt,normal,"quoted stay (2026-09-21, 2 nights, 0% weekend)",315.6,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+929716689223008024,Garfield Ridge,Entire home/apt,normal,weekday,315.6,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",280.97
+929716689223008024,Garfield Ridge,Entire home/apt,normal,weekend,286.93,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-11, 3 nights (67% weekend)",366.12
+14556304,Edgewater,Private room,normal,weekday,118.03,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+14556304,Edgewater,Private room,normal,weekend,175.56,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+14556304,Edgewater,Private room,normal,"quoted stay (2026-10-27, 3 nights, 0% weekend)",115.0,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+14556304,Edgewater,Private room,normal,weekday,110.0,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 3 nights (0% weekend)",118.03
+14556304,Edgewater,Private room,normal,weekend,106.5,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-11, 4 nights (50% weekend)",143.95
+1089294912502449129,Brighton Park,Entire home/apt,normal,weekday,233.24,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1089294912502449129,Brighton Park,Entire home/apt,normal,weekend,346.94,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1089294912502449129,Brighton Park,Entire home/apt,normal,"quoted stay (2026-10-19, 2 nights, 0% weekend)",118.0,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+893347817779329722,Dunning,Entire home/apt,normal,weekday,209.97,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+893347817779329722,Dunning,Entire home/apt,normal,weekend,312.32,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+893347817779329722,Dunning,Entire home/apt,normal,"quoted stay (2026-09-23, 3 nights, 33% weekend)",246.0,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+893347817779329722,Dunning,Entire home/apt,normal,weekday,251.0,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 3 nights (0% weekend)",209.97
+893347817779329722,Dunning,Entire home/apt,normal,weekend,251.0,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-11, 3 nights (67% weekend)",273.6
+1579749924131737561,Near North Side,Private room,normal,weekday,240.76,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1579749924131737561,Near North Side,Private room,normal,weekend,358.13,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1579749924131737561,Near North Side,Private room,normal,"quoted stay (2026-09-20, 1 nights, 0% weekend)",230.79,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+1579749924131737561,Near North Side,Private room,normal,weekday,109.47,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",240.76
+1579749924131737561,Near North Side,Private room,normal,weekend,135.01,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-11, 3 nights (67% weekend)",313.73
+940563795661048271,Belmont Cragin,Entire home/apt,normal,weekday,347.58,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+940563795661048271,Belmont Cragin,Entire home/apt,normal,weekend,517.02,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+940563795661048271,Belmont Cragin,Entire home/apt,normal,"quoted stay (2026-09-20, 2 nights, 0% weekend)",682.0,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+940563795661048271,Belmont Cragin,Entire home/apt,normal,weekday,682.0,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",347.58
+1086376413099496945,Near South Side,Entire home/apt,normal,weekday,245.97,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1086376413099496945,Near South Side,Entire home/apt,normal,weekend,365.88,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1086376413099496945,Near South Side,Entire home/apt,normal,"quoted stay (2026-09-29, 2 nights, 0% weekend)",189.0,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+1086376413099496945,Near South Side,Entire home/apt,normal,weekday,162.0,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",245.97
+1086376413099496945,Near South Side,Entire home/apt,normal,weekend,206.75,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-11, 4 nights (50% weekend)",299.99
+1404451433779541458,Portage Park,Entire home/apt,normal,weekday,150.27,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1404451433779541458,Portage Park,Entire home/apt,normal,weekend,223.52,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1404451433779541458,Portage Park,Entire home/apt,normal,"quoted stay (2026-09-20, 2 nights, 0% weekend)",135.5,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+1404451433779541458,Portage Park,Entire home/apt,normal,weekday,167.5,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",150.27
+1404451433779541458,Portage Park,Entire home/apt,normal,weekend,184.0,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-11, 3 nights (67% weekend)",195.81
+33636138,Lower West Side,Entire home/apt,normal,weekday,225.44,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+33636138,Lower West Side,Entire home/apt,normal,weekend,335.33,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+33636138,Lower West Side,Entire home/apt,normal,"quoted stay (2026-09-21, 2 nights, 0% weekend)",260.37,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+33636138,Lower West Side,Entire home/apt,normal,weekday,155.0,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",225.44
+1111594719067783542,Near North Side,Private room,no_license,weekday,245.72,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1111594719067783542,Near North Side,Private room,no_license,weekend,365.5,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1111594719067783542,Near North Side,Private room,no_license,"quoted stay (2026-09-20, 1 nights, 0% weekend)",249.0,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+1111594719067783542,Near North Side,Private room,no_license,weekday,305.78,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",245.72
+1111594719067783542,Near North Side,Private room,no_license,weekend,220.0,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-11, 3 nights (67% weekend)",320.19
+1653649886808318571,Near North Side,Private room,no_license,weekday,245.94,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1653649886808318571,Near North Side,Private room,no_license,weekend,365.83,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1653649886808318571,Near North Side,Private room,no_license,"quoted stay (2026-09-20, 1 nights, 0% weekend)",269.1,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+1653649886808318571,Near North Side,Private room,no_license,weekday,244.98,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",245.94
+1653649886808318571,Near North Side,Private room,no_license,weekend,272.0,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-11, 3 nights (67% weekend)",320.48
+1252943953599434616,Bridgeport,Entire home/apt,no_price,weekday,167.95,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1252943953599434616,Bridgeport,Entire home/apt,no_price,weekend,249.82,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1579424703435711851,Woodlawn,Entire home/apt,no_reviews,weekday,388.78,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1579424703435711851,Woodlawn,Entire home/apt,no_reviews,weekend,578.3,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+1579424703435711851,Woodlawn,Entire home/apt,no_reviews,"quoted stay (2027-01-01, 5 nights, 40% weekend)",244.0,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+40674594,Irving Park,Entire home/apt,long_stay_quote,weekday,270.99,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+40674594,Irving Park,Entire home/apt,long_stay_quote,weekend,403.1,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+40674594,Irving Park,Entire home/apt,long_stay_quote,"quoted stay (2027-01-04, 32 nights, 25% weekend)",61.92,observed,"Inside Airbnb quote, 2026-09-19 snapshot (long stay)",
+719144162937963429,Austin,Entire home/apt,few_comparables,weekday,140.98,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+719144162937963429,Austin,Entire home/apt,few_comparables,weekend,209.7,modeled,"pricing model, 2026-09-19 snapshot, weekend slope 0.397",
+719144162937963429,Austin,Entire home/apt,few_comparables,"quoted stay (2026-09-21, 2 nights, 0% weekend)",136.0,observed,"Inside Airbnb quote, 2026-09-19 snapshot (short stay)",
+719144162937963429,Austin,Entire home/apt,few_comparables,weekday,133.5,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-08, 2 nights (0% weekend)",140.98
+719144162937963429,Austin,Entire home/apt,few_comparables,weekend,154.33,observed,"hand-collected on Airbnb on 2026-11-22, check-in 2026-12-11, 3 nights (67% weekend)",183.7

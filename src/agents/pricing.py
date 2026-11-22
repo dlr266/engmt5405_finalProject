@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 
 from models.pricing_model import (fit_price_model, group_members, predict_prices, price_range,
-                                  short_stay_rows, trim_outliers)
+                                  short_stay_rows, trim_outliers, weekday_weekend_prices)
 from src.common.config import load_settings
 from src.common.contracts import make_evidence, make_result, make_source
 from src.common.data import default_source, get_listing, load_tables
@@ -74,7 +74,8 @@ def run(state):
     # Model estimate and range, rounded to whole dollars (the text shows the same numbers).
     estimate = float(predict_prices(model, pd.DataFrame([listing]))[0])
     low, high = (float(v[0]) for v in price_range(model, np.array([estimate])))
-    estimate, low, high = round(estimate), round(low), round(high)
+    weekday, weekend = (float(v) for v in weekday_weekend_prices(model, estimate))
+    estimate, low, high, weekday, weekend = round(estimate), round(low), round(high), round(weekday), round(weekend)
 
     method = "%s regression on log price, trained on %d short-stay listings of snapshot %s" % (
         model["model_type"], model["n_train"], snapshot)
@@ -90,6 +91,21 @@ def run(state):
                       make_source(snapshot, "listings", "price_per_night", [listing_id],
                                   range_note % (settings["range_high_quantile"] * 100))),
     ]
+
+    # Weekday and weekend nights: the estimate moved by the weekend effect (models/pricing_model.py, task 5.2).
+    effect = "estimate x exp(weekend slope %.3f x (%s - mean weekend share %.2f)); slope fitted on %d quoted stays"
+    evidence += [
+        make_evidence("pricing.weekday_estimate", "Model estimate for a weekday night (Sunday to Thursday)", weekday,
+                      "USD per night", "modeled",
+                      make_source(snapshot, "listings", "price_per_night", [listing_id],
+                                  effect % (model["weekend_slope"], "0", model["weekend_mean_share"], model["weekend_n"]))),
+        make_evidence("pricing.weekend_estimate", "Model estimate for a weekend night (%s)" % " and ".join(settings["weekend_nights"]),
+                      weekend, "USD per night", "modeled",
+                      make_source(snapshot, "listings", "price_per_night", [listing_id],
+                                  effect % (model["weekend_slope"], "1", model["weekend_mean_share"], model["weekend_n"]))),
+    ]
+    nights_text = " Expect about $%d on weekday nights and $%d on %s nights." % (
+        weekday, weekend, " and ".join(settings["weekend_nights"]))
 
     # Neighbourhood baseline: median of the training listings in the same neighbourhood and room type.
     members = group_members(train, listing["neighbourhood"], listing["room_type"])
@@ -121,15 +137,15 @@ def run(state):
             advice = "Your current quote of $%d is inside that range, in line with similar listings." % current
         if current < cut_low or current > cut_high:
             flags.append("current_price_extreme: outside the 1st to 99th percentile of short-stay prices")
-        recommendation = "Based on its attributes, " + range_text + " " + advice + neighbourhood_text
+        recommendation = "Based on its attributes, " + range_text + nights_text + " " + advice + neighbourhood_text
     elif stay_type in ("medium", "long"):
         flags.append("not_short_stay_quote: the only price is for a %s stay and is not compared" % stay_type)
         recommendation = ("The only price in the snapshot is a quote for a %s stay, which is not comparable with short "
-                          "stays. As a starting point, %s%s" % (stay_type, range_text, neighbourhood_text))
+                          "stays. As a starting point, %s%s%s" % (stay_type, range_text, nights_text, neighbourhood_text))
     else:
         flags.append("no_price: no price in the snapshot; the range is modeled only")
         recommendation = ("This listing has no price in the snapshot, so it cannot be compared. As a starting point, "
-                          "%s%s" % (range_text, neighbourhood_text))
+                          "%s%s%s" % (range_text, nights_text, neighbourhood_text))
 
     narrow = (high - low) / estimate < settings["narrow_range_ratio"]
     uncertainty = "high" if (not has_short_price or not neighbourhood_text) else ("low" if narrow and not flags else "medium")
@@ -141,6 +157,10 @@ def run(state):
         "Prices outside the %d-%d percentile range were left out of training."
         % (settings["outlier_low_percentile"], settings["outlier_high_percentile"]),
         "The model was trained on this snapshot's listings, which can include this one.",
-        "No weekend or seasonal adjustment is applied yet.",
+        "Weekday and weekend prices use one Chicago-wide weekend effect, estimated from quoted stays that start on "
+        "different days. It is the same for every listing.",
+        "The weekend effect comes from summer and early-fall stays booked a few days ahead. A hand check of December "
+        "prices found a much smaller weekend premium, so the weekend price may be too high for other periods.",
+        "No seasonal or holiday adjustment is applied.",
     ]
     return make_result(AGENT, recommendation, evidence, assumptions, uncertainty, flags)
