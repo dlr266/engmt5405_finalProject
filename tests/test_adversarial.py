@@ -117,9 +117,10 @@ def test_bad_investment_input_gives_a_flag_not_a_number(field, value):
     assert not any("cash_flow" in item["claim_id"] for item in result["evidence"])
 
 
-@pytest.mark.xfail(strict=True, reason="Found by this test: a loan term under about two weeks rounds to 0 months "
-                                       "and the investment agent raises an error, so the whole run stops. "
-                                       "Owner: Kezia. Remove this mark once it returns a flag instead.")
+@pytest.mark.xfail(strict=False, reason="Found by this test: a loan term under about two weeks rounded to 0 months "
+                                        "and the investment agent raised an error. Kezia's fix makes it return a "
+                                        "flag. Not strict, so the suite passes before and after her fix merges. "
+                                        "Remove this mark once the fix is on main.")
 def test_very_short_loan_term_gives_a_flag_not_a_crash():
     state = new_state(DEMO_ID, investment_inputs=dict(GOOD_INPUTS, loan_term_years="0.01"))
     state["listing"] = get_listing(load_tables(), DEMO_ID)
@@ -150,11 +151,17 @@ def test_unknown_listing_stops_with_an_error_and_no_advice():
     assert not (state.get("strategy") or {}).get("plan")
 
 
-def test_short_loan_term_through_the_whole_workflow_shows_no_advice():
-    """Until the bug above is fixed, the run must at least stop cleanly instead of showing numbers."""
+def test_short_loan_term_through_the_whole_workflow_never_shows_cash_flow():
+    """Before the fix the run stops with no plan; after it the investment agent flags the term.
+    Either way no cash flow number is shown for an impossible loan term."""
     state = run_listing(DEMO_ID, investment_inputs=dict(GOOD_INPUTS, loan_term_years="0.01"))
-    assert state["checker"]["status"] == "FAIL"
-    assert not (state.get("strategy") or {}).get("plan")
+    result = state.get("investment")
+    if result is None:   # before the fix: the agent crashed, so the checker stops the run
+        assert state["checker"]["status"] == "FAIL"
+        assert not (state.get("strategy") or {}).get("plan")
+    else:                # after the fix: a flag and no cash flow evidence
+        assert result["flags"]
+        assert not any("cash_flow" in item["claim_id"] for item in result["evidence"])
 
 
 # ----- evidence a broken agent could produce -------------------------------------------------
