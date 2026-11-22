@@ -2,9 +2,11 @@
 
 Written by `uv run python -m models.backtest`. Do not edit by hand.
 
-- Training listings (June short stays, prices between $50.00 and $1726.64): 5194
+- Held out: test listings were split into 5 folds. Each fold was predicted by models and medians trained on the other June listings only, so no listing is in its own training data.
+- Training listings per fold (June short stays, extreme prices trimmed): 4267 to 4272
+- June price cut-offs (1st and 99th percentile): $50.00 and $1726.64
 - Test listings (September short stays that also had a June short-stay price): 4724
-- Comparable median fell back to the neighbourhood median for 529 listings (too few comparables)
+- Comparable median fell back to the neighbourhood median for 636 listings (too few comparables)
 - Price range: 10% to 90% quantile of out-of-fold errors
 - `last_price` is a reference only. A new listing has no earlier price.
 
@@ -12,14 +14,14 @@ Written by `uv run python -m models.backtest`. Do not edit by hand.
 
 | method | test_set | n | mae | rmse | median_abs_pct_error | range_coverage_pct |
 |---|---|---|---|---|---|---|
-| ridge | all | 4724 | 107.02 | 294.69 | 25.54 | 79.06 |
-| ridge | within_june_cutoffs | 4658 | 93.1 | 154.85 | 25.08 | 79.97 |
-| gradient_boosting | all | 4724 | 98.0 | 283.9 | 22.66 | 80.42 |
-| gradient_boosting | within_june_cutoffs | 4658 | 83.29 | 128.33 | 22.34 | 81.19 |
-| neighbourhood_median | all | 4724 | 139.71 | 349.02 | 32.12 | nan |
-| neighbourhood_median | within_june_cutoffs | 4658 | 120.81 | 196.35 | 31.54 | nan |
-| comparable_median | all | 4724 | 123.64 | 328.3 | 27.32 | nan |
-| comparable_median | within_june_cutoffs | 4658 | 105.71 | 172.67 | 26.87 | nan |
+| ridge | all | 4724 | 108.08 | 295.63 | 26.09 | 78.75 |
+| ridge | within_june_cutoffs | 4658 | 94.13 | 156.23 | 25.67 | 79.63 |
+| gradient_boosting | all | 4724 | 103.69 | 289.7 | 24.25 | 77.96 |
+| gradient_boosting | within_june_cutoffs | 4658 | 88.49 | 135.63 | 23.89 | 78.75 |
+| neighbourhood_median | all | 4724 | 141.9 | 349.84 | 32.94 | nan |
+| neighbourhood_median | within_june_cutoffs | 4658 | 123.01 | 197.79 | 32.51 | nan |
+| comparable_median | all | 4724 | 125.96 | 331.29 | 27.83 | nan |
+| comparable_median | within_june_cutoffs | 4658 | 107.8 | 175.06 | 27.37 | nan |
 | last_price | all | 4724 | 89.13 | 200.65 | 15.63 | nan |
 | last_price | within_june_cutoffs | 4658 | 82.52 | 163.2 | 15.61 | nan |
 
@@ -27,7 +29,7 @@ Written by `uv run python -m models.backtest`. Do not edit by hand.
 
 | room_type | n | mae | rmse | median_abs_pct_error | baseline_mae |
 |---|---|---|---|---|---|
-| Entire home/apt | 3775 | 110.35 | 312.11 | 23.25 | 157.43 |
-| Hotel room | 46 | 119.68 | 156.27 | 22.27 | 186.84 |
-| Private room | 887 | 45.14 | 115.56 | 19.63 | 63.83 |
-| Shared room | 16 | 52.59 | 56.51 | 98.39 | 31.34 |
+| Entire home/apt | 3775 | 116.2 | 318.13 | 24.9 | 159.37 |
+| Hotel room | 46 | 131.34 | 169.97 | 29.47 | 187.9 |
+| Private room | 887 | 49.71 | 121.13 | 21.24 | 67.14 |
+| Shared room | 16 | 65.84 | 70.91 | 129.1 | 32.3 |

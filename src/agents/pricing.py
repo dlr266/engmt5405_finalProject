@@ -22,7 +22,6 @@ from src.common.contracts import make_evidence, make_result, make_source
 from src.common.data import default_source, get_listing, load_tables
 
 AGENT = "pricing"
-MIN_TRAINING_ROWS = 20   # below this the model is not worth fitting
 
 
 @lru_cache(maxsize=4)
@@ -33,7 +32,7 @@ def trained_model(source, snapshot_id):
     listings = listings[listings["snapshot_id"] == snapshot_id]
     train, cutoffs = trim_outliers(short_stay_rows(listings), settings["outlier_low_percentile"],
                                    settings["outlier_high_percentile"])
-    if len(train) < MIN_TRAINING_ROWS:
+    if len(train) < settings["min_training_rows"]:   # too few prices to fit a model
         return train, cutoffs, None
     return train, cutoffs, fit_price_model(train, settings)
 
@@ -113,7 +112,7 @@ def run(state):
         current = round(float(current))
         evidence.append(make_evidence(
             "pricing.current_price", "Current short-stay quote per night", current, "USD per night", "observed",
-            make_source(snapshot, "listings", "price_per_night", [listing_id], "value as listed")))
+            make_source(snapshot, "listings", "price_per_night", [listing_id], "value")))
         if current > high:
             advice = "Your current quote of $%d is above that range. If bookings are slow, consider moving toward $%d." % (current, high)
         elif current < low:
@@ -132,7 +131,7 @@ def run(state):
         recommendation = ("This listing has no price in the snapshot, so it cannot be compared. As a starting point, "
                           "%s%s" % (range_text, neighbourhood_text))
 
-    narrow = (high - low) / estimate < 0.5
+    narrow = (high - low) / estimate < settings["narrow_range_ratio"]
     uncertainty = "high" if (not has_short_price or not neighbourhood_text) else ("low" if narrow and not flags else "medium")
 
     assumptions = [
