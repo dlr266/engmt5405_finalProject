@@ -12,6 +12,7 @@ Methods compared (all trained on June data only):
 - ridge / gradient_boosting: the regression models on log price
 - neighbourhood_median: median June price for the same neighbourhood and room type (fallback: room type)
 - comparable_median: median June price of comparable listings (market agent's limits)
+Each test listing's own June row is held out of training (settings: backtest_folds, random_seed).
 - last_price: the listing's own June price (a reference only: a new host would not have one)
 """
 import numpy as np
@@ -43,10 +44,10 @@ def main():
     september = load_table(TEST_SNAPSHOT)
     require_same_price_definition(june, september)   # stops if a 2025 price slipped in
 
-    # Training set: June short-stay prices, extreme prices trimmed.
+    # All June short-stay prices, and the cut-offs used to mark extreme prices.
     train_all = short_stay_rows(june)
-    train, (cut_low, cut_high) = trim_outliers(train_all, pricing["outlier_low_percentile"],
-                                               pricing["outlier_high_percentile"])
+    _, (cut_low, cut_high) = trim_outliers(train_all, pricing["outlier_low_percentile"],
+                                           pricing["outlier_high_percentile"])
     # Test set: September short-stay prices of listings that also had a June short-stay price.
     test = short_stay_rows(september)
     test = test[test["id"].isin(train_all["id"])].reset_index(drop=True)
@@ -54,24 +55,39 @@ def main():
     actual = test["price_per_night"].to_numpy()
     in_cutoffs = (actual >= cut_low) & (actual <= cut_high)   # test prices inside the June 1st-99th percentile range
 
-    predictions = {}
-    ranges = {}
-    for model_type in ["ridge", "gradient_boosting"]:
-        model = fit_price_model(train, pricing, model_type=model_type)
-        predictions[model_type] = predict_prices(model, test)
-        ranges[model_type] = price_range(model, predictions[model_type])
+    # Hold out each test listing's own June row: split the test listings into folds, and for each fold
+    # train on every other June listing. No method ever sees the listing it is predicting.
+    folds = pricing["backtest_folds"]
+    rng = np.random.default_rng(pricing["random_seed"])
+    test_fold = rng.permutation(len(test)) % folds          # fold number for each test listing
 
-    predictions["neighbourhood_median"], _ = group_baseline(train, test, pricing["min_group_size"])
+    methods = ["ridge", "gradient_boosting", "neighbourhood_median", "comparable_median"]
+    predictions = {m: np.full(len(test), np.nan) for m in methods}
+    ranges = {m: (np.full(len(test), np.nan), np.full(len(test), np.nan)) for m in ["ridge", "gradient_boosting"]}
+    used_fallback, train_sizes = 0, []
 
-    comparable, used_fallback = [], 0
-    neighbourhood = predictions["neighbourhood_median"]
-    for i, row in test.iterrows():
-        median, _ = comparable_median(train, row, market)
-        if median is None:                 # too few comparables: use the neighbourhood median instead
-            median, used_fallback = neighbourhood[i], used_fallback + 1
-        comparable.append(median)
-    predictions["comparable_median"] = np.array(comparable)
-    predictions["last_price"] = test["id"].map(june_price).to_numpy()
+    for fold in range(folds):
+        idx = np.where(test_fold == fold)[0]                 # positions of this fold's test listings
+        rows = test.iloc[idx]
+        held_out = train_all[~train_all["id"].isin(rows["id"])]
+        train, _ = trim_outliers(held_out, pricing["outlier_low_percentile"], pricing["outlier_high_percentile"])
+        train_sizes.append(len(train))
+
+        for model_type in ["ridge", "gradient_boosting"]:
+            model = fit_price_model(train, pricing, model_type=model_type)
+            predictions[model_type][idx] = predict_prices(model, rows)
+            low, high = price_range(model, predictions[model_type][idx])
+            ranges[model_type][0][idx], ranges[model_type][1][idx] = low, high
+
+        neighbourhood, _ = group_baseline(train, rows, pricing["min_group_size"])
+        predictions["neighbourhood_median"][idx] = neighbourhood
+        for position, (_, row), fallback in zip(idx, rows.iterrows(), neighbourhood):
+            median, _ = comparable_median(train, row, market)
+            if median is None:             # too few comparables: use the neighbourhood median instead
+                median, used_fallback = fallback, used_fallback + 1
+            predictions["comparable_median"][position] = median
+
+    predictions["last_price"] = test["id"].map(june_price).to_numpy()   # reference only: the listing's own June price
 
     # Error table: every method on all test listings, and on test prices inside the June cut-offs.
     rows = []
@@ -106,7 +122,10 @@ def main():
         "",
         "Written by `uv run python -m models.backtest`. Do not edit by hand.",
         "",
-        "- Training listings (June short stays, prices between $%.2f and $%.2f): %d" % (cut_low, cut_high, len(train)),
+        "- Held out: test listings were split into %d folds. Each fold was predicted by models and medians trained on"
+        " the other June listings only, so no listing is in its own training data." % folds,
+        "- Training listings per fold (June short stays, extreme prices trimmed): %d to %d" % (min(train_sizes), max(train_sizes)),
+        "- June price cut-offs (1st and 99th percentile): $%.2f and $%.2f" % (cut_low, cut_high),
         "- Test listings (September short stays that also had a June short-stay price): %d" % len(test),
         "- Comparable median fell back to the neighbourhood median for %d listings (too few comparables)" % used_fallback,
         "- Price range: %d%% to %d%% quantile of out-of-fold errors" % (pricing["range_low_quantile"] * 100,

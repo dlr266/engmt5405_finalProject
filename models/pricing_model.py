@@ -95,7 +95,7 @@ def fit_price_model(train, settings, model_type=None):
     residuals = log_price - out_of_fold
     pipeline.fit(train[FEATURES], log_price)
 
-    return {
+    model = {
         "pipeline": pipeline,
         "model_type": model_type,
         "n_train": int(len(train)),
@@ -103,6 +103,10 @@ def fit_price_model(train, settings, model_type=None):
         "residual_low": float(np.quantile(residuals, settings["range_low_quantile"])),
         "residual_high": float(np.quantile(residuals, settings["range_high_quantile"])),
     }
+    # Weekend effect: how the out-of-fold error moves with the share of weekend nights in the quoted stay.
+    shares = weekend_share(train, settings["weekend_nights"])
+    model.update(fit_weekend_effect(residuals, shares))
+    return model
 
 
 def predict_prices(model, rows):
@@ -114,6 +118,55 @@ def predict_prices(model, rows):
 def price_range(model, predicted):
     """Low and high end of the range around a predicted price (same shape as predicted)."""
     return predicted * np.exp(model["residual_low"]), predicted * np.exp(model["residual_high"])
+
+
+# ---------------------------------------------------------------- weekend adjustment (task 5.2)
+#
+# The public data has no price for each night. Each 2026 price is the average over one quoted stay, and those
+# stays start on different days. A stay of Fri+Sat nights is all weekend; a Mon+Tue stay has no weekend night.
+# So: fit the model without any day information, then ask how its error changes with the weekend share of the
+# quoted stay. The slope (in log price) is the weekend effect.
+
+def weekend_share(rows, weekend_nights):
+    """Share of the quoted stay's nights that fall on weekend nights (0 to 1). Missing when the quote is missing."""
+    shares = []
+    for checkin, nights in zip(rows["quote_checkin"], rows["quote_nights"]):
+        if pd.isna(checkin) or pd.isna(nights) or nights <= 0:
+            shares.append(np.nan)
+            continue
+        dates = pd.date_range(pd.Timestamp(checkin), periods=int(nights))   # one date per night slept
+        shares.append(float(np.mean([day.day_name() in weekend_nights for day in dates])))
+    return np.array(shares)
+
+
+def fit_weekend_effect(residuals, shares):
+    """Straight-line fit of log-price error on weekend share. Returns the slope, its standard error, and the mean share.
+
+    weekend_slope = 0.10 means an all-weekend stay is priced about exp(0.10) - 1 = 10.5% above an all-weekday one.
+    """
+    keep = ~np.isnan(shares)
+    x, y = shares[keep], np.asarray(residuals)[keep]
+    if len(x) < 3 or np.var(x) == 0:
+        return {"weekend_slope": 0.0, "weekend_slope_se": float("nan"), "weekend_mean_share": 0.0, "weekend_n": int(len(x))}
+    slope, intercept = np.polyfit(x, y, 1)                      # ordinary least squares, one predictor
+    spread = y - (intercept + slope * x)
+    se = np.sqrt(np.sum(spread ** 2) / (len(x) - 2) / np.sum((x - x.mean()) ** 2))   # standard error of the slope
+    return {"weekend_slope": float(slope), "weekend_slope_se": float(se),
+            "weekend_mean_share": float(x.mean()), "weekend_n": int(len(x))}
+
+
+def weekday_weekend_prices(model, estimate):
+    """Turn a model estimate (for the typical mix of nights) into a weekday-night and a weekend-night price."""
+    slope, mean_share = model["weekend_slope"], model["weekend_mean_share"]
+    weekday = estimate * np.exp(slope * (0.0 - mean_share))     # a stay with no weekend nights
+    weekend = estimate * np.exp(slope * (1.0 - mean_share))     # a stay of only weekend nights
+    return weekday, weekend
+
+
+def adjust_for_stay(model, estimate, shares):
+    """Adjust estimates to the weekend share of a particular quoted stay (used to test the adjustment)."""
+    shares = np.where(np.isnan(shares), model["weekend_mean_share"], shares)   # unknown share -> no adjustment
+    return estimate * np.exp(model["weekend_slope"] * (shares - model["weekend_mean_share"]))
 
 
 # ---------------------------------------------------------------- baselines

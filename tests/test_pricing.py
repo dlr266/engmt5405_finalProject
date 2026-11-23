@@ -4,8 +4,9 @@ import re
 import numpy as np
 import pandas as pd
 
-from models.pricing_model import (comparable_median, error_measures, group_baseline, short_stay_rows,
-                                  trim_outliers)
+from models.pricing_model import (adjust_for_stay, comparable_median, error_measures, fit_weekend_effect,
+                                  group_baseline, short_stay_rows, trim_outliers, weekday_weekend_prices,
+                                  weekend_share)
 from src.agents import pricing
 from src.common.contracts import find_result_problems
 from src.common.state import new_state
@@ -112,3 +113,36 @@ def test_error_measures():
     measures = error_measures([100, 200], [110, 180])
     assert measures["mae"] == 15.0
     assert np.isclose(measures["rmse"], np.sqrt((100 + 400) / 2))
+
+
+# ---- weekend adjustment (task 5.2)
+
+def test_weekend_share_counts_friday_and_saturday_nights():
+    stays = pd.DataFrame({"quote_checkin": ["2026-11-20", "2026-11-23", "2026-11-19", None],
+                          "quote_nights": [2, 2, 2, 2]})          # Fri+Sat, Mon+Tue, Thu+Fri, missing
+    shares = weekend_share(stays, ["Friday", "Saturday"])
+    assert list(shares[:3]) == [1.0, 0.0, 0.5]
+    assert np.isnan(shares[3])
+
+
+def test_weekend_effect_recovers_a_known_slope():
+    shares = np.array([0.0, 0.0, 0.5, 0.5, 1.0, 1.0])
+    effect = fit_weekend_effect(0.1 * shares - 0.05, shares)      # errors grow by 0.1 per unit of weekend share
+    assert np.isclose(effect["weekend_slope"], 0.1)
+    assert np.isclose(effect["weekend_mean_share"], 0.5)
+
+
+def test_weekend_night_costs_more_when_slope_is_positive():
+    model = {"weekend_slope": 0.1, "weekend_mean_share": 0.5}
+    weekday, weekend = weekday_weekend_prices(model, 100.0)
+    assert weekday < 100.0 < weekend
+    assert np.isclose(weekend / weekday, np.exp(0.1))
+    assert np.isclose(adjust_for_stay(model, np.array([100.0]), np.array([np.nan]))[0], 100.0)   # unknown -> unchanged
+
+
+def test_agent_gives_weekday_and_weekend_prices():
+    result = pricing.run(new_state(NORMAL))
+    values = evidence_values(result)
+    kinds = {item["claim_id"]: item["kind"] for item in result["evidence"]}
+    assert "pricing.weekday_estimate" in values and "pricing.weekend_estimate" in values
+    assert kinds["pricing.weekday_estimate"] == kinds["pricing.weekend_estimate"] == "modeled"
