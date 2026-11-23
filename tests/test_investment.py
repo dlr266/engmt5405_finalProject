@@ -95,3 +95,15 @@ def test_input_validation_rejects_out_of_range_numbers():
     result = run(make_state(inputs=inputs))
     assert "down_payment_percent_out_of_range" in result["flags"]
     assert not any("monthly_cash_flow" in i["claim_id"] for i in result["evidence"])
+
+def test_short_loan_term_returns_flag():
+    inputs = dict(FINANCE)
+    inputs["loan_term_years"] = 0.01
+
+    result = run(make_state(inputs=inputs))
+
+    assert "loan_term_shorter_than_one_month" in result["flags"]
+    assert not any(
+        "monthly_cash_flow" in item["claim_id"]
+        for item in result["evidence"]
+    )
