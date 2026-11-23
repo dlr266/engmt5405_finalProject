@@ -10,9 +10,9 @@
 # Use real model answers by passing your local .env file (never copy the key into the image):
 #   docker run --rm --env-file .env airbnb360 uv run python -m src.graph.run 31630602
 #
-# When the Streamlit dashboard is ready (app/dashboard.py), run it with:
-#   docker run --rm -p 8501:8501 airbnb360 uv run streamlit run app/dashboard.py --server.address 0.0.0.0
-# and open http://localhost:8501 in a browser.
+# Open the dashboard (all four agents, the checker and the combined plan):
+#   docker run --rm -p 8501:8501 airbnb360 uv run streamlit run app/dashboard.py --server.address 0.0.0.0 --server.headless true
+# then open http://localhost:8501 in a browser. Stop it with Ctrl+C.
 
 FROM python:3.12-slim
 

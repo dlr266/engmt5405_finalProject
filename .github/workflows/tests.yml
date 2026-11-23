@@ -39,3 +39,13 @@ jobs:
 
       - name: Run one demo listing inside the image
         run: docker run --rm airbnb360 uv run python -m src.graph.run 31630602
+
+      - name: Start the dashboard inside the image and check it answers
+        run: |
+          docker run -d --name dashboard -p 8501:8501 airbnb360 uv run streamlit run app/dashboard.py --server.address 0.0.0.0 --server.headless true
+          for attempt in $(seq 1 30); do
+            if curl -fs http://localhost:8501/_stcore/health; then echo " dashboard is up"; exit 0; fi
+            sleep 2
+          done
+          docker logs dashboard
+          exit 1
