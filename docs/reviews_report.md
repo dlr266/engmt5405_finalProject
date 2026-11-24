@@ -1,6 +1,6 @@
 # Guest Review Intelligence report section draft
 
-Owner: Xinrui Xu. Prepared locally on November 20, 2026. Not yet approved or merged.
+Owner: Xinrui Xu. Prepared locally on November 20, 2026. Not yet approved or merged. The human evaluation numbers were updated on November 24, 2026 to match `evals/reviews/human_evaluation/summary.md`.
 
 ## Method
 
@@ -18,18 +18,20 @@ The full offline project test suite passes 110 tests. Coverage includes invalid 
 
 A reproducible 200-review sample covers all 19 demo listings with comments. Xinrui Xu confirmed review of all 200 AI-assisted rows: the first 100 on November 19, 2026 and the second 100 on November 20, 2026. Slot 189 contains only a period and was excluded by Xinrui; 199 rows are included in the comparison. Reviewer, dates and exclusion are recorded from this user confirmation. The evaluation checks original text and exact IDs and preserves the AI-assisted reference method. Two original model predictions abstained; they count as missed positive complaints and incorrect sentiment rather than confirmed negative labels.
 
+Kezia Mally Puteri then reviewed 50 of the rows a second time. The two reviews differed on six judgments across five reviews, and the final reference uses the decisions the two reviewers recorded together. The table compares the frozen model predictions with that final reference. The first-review-only values are kept in `evals/reviews/human_evaluation/first_reviewer_evaluation/`.
+
 | Category | Support | Precision | Recall | F1 |
 |---|---:|---:|---:|---:|
-| cleanliness | 5 | 1.0000 | 1.0000 | 1.0000 |
+| cleanliness | 6 | 1.0000 | 0.8333 | 0.9091 |
 | noise | 6 | 1.0000 | 0.8333 | 0.9091 |
 | check-in | 4 | 1.0000 | 1.0000 | 1.0000 |
 | accuracy | 6 | 1.0000 | 1.0000 | 1.0000 |
-| amenities and maintenance | 22 | 1.0000 | 0.9545 | 0.9767 |
+| amenities and maintenance | 21 | 0.9524 | 0.9524 | 0.9524 |
 | host communication | 5 | 1.0000 | 1.0000 | 1.0000 |
-| location and safety | 10 | 1.0000 | 1.0000 | 1.0000 |
+| location and safety | 9 | 0.9000 | 1.0000 | 0.9474 |
 | value | 5 | 1.0000 | 1.0000 | 1.0000 |
 
-Sentiment agreement and original model classification coverage on the included rows are both 197/199 (98.995%). These high agreement values reflect AI-assisted references that largely reuse the model drafts, accepted after user-confirmed review. They do not establish independent accuracy.
+The average F1 over the eight categories is 0.965. Sentiment agreement is 195/199 (97.99%). Original model classification coverage is 197/199 (98.99%). These high agreement values reflect AI-assisted references that largely reuse the model drafts, accepted after user-confirmed review. They do not establish independent accuracy.
 
 
 ## Improvement and cost
