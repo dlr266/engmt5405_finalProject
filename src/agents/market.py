@@ -1,12 +1,7 @@
 """Market Intelligence agent. Owner: Jiwon Park.
 
-This is a placeholder. It returns a valid but empty result so the workflow can run end to end.
-The owner replaces the body of run() with the real agent, which finds comparable listings and describes the nearby market.
-Keep the function name and the shape of the result (see docs/contracts.md).
+Comparables, supply, availability and market changes.
 """
-
-
-"""Market Intelligence: comparables, supply, availability and market changes."""
 
 import math
 from functools import lru_cache

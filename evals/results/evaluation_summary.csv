@@ -1,7 +1,7 @@
 Module,Measure,Result,Compared with,Source,Note
-Pricing,"Mean absolute error, USD per night",$98.00,$139.71 for the neighbourhood median,models/results/backtest_results.csv,"June 2026 prices predict September 2026 prices, 4724 listings, gradient_boosting model. The listing's own June price misses by $89.13, but a new listing has no earlier price"
-Pricing,"Median absolute error, % of price",22.7%,32.1% for the neighbourhood median,models/results/backtest_results.csv,
-Pricing,Share of real prices inside the suggested range,80.4%,"aim is 80%, the range is the 10% to 90% error band",models/results/backtest_results.csv,
+Pricing,"Mean absolute error, USD per night",$103.69,$141.90 for the neighbourhood median,models/results/backtest_results.csv,"June 2026 prices predict September 2026 prices, 4724 listings, gradient_boosting model. The listing's own June price misses by $89.13, but a new listing has no earlier price"
+Pricing,"Median absolute error, % of price",24.3%,32.9% for the neighbourhood median,models/results/backtest_results.csv,
+Pricing,Share of real prices inside the suggested range,78.0%,"aim is 80%, the range is the 10% to 90% error band",models/results/backtest_results.csv,
 Reviews,"Complaint category F1, average over 8 categories",0.965,lowest category 0.909 (cleanliness),evals/reviews/human_evaluation/,"199 reviews scored. References are AI-assisted labels reviewed by a person, not independent ground truth"
 Reviews,Sentiment accuracy,98.0%,,evals/reviews/human_evaluation/,"References are AI-assisted labels reviewed by a person, not independent ground truth"
 Reviews,Reviews the model classified,99.0%,2 abstained,evals/reviews/human_evaluation/,

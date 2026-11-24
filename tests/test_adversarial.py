@@ -117,10 +117,8 @@ def test_bad_investment_input_gives_a_flag_not_a_number(field, value):
     assert not any("cash_flow" in item["claim_id"] for item in result["evidence"])
 
 
-@pytest.mark.xfail(strict=False, reason="Found by this test: a loan term under about two weeks rounded to 0 months "
-                                        "and the investment agent raised an error. Kezia's fix makes it return a "
-                                        "flag. Not strict, so the suite passes before and after her fix merges. "
-                                        "Remove this mark once the fix is on main.")
+# Found by this test on Nov 21: a loan term under about two weeks rounded to 0 months and the investment
+# agent raised an error. Kezia's fix (#69) makes it return a flag instead.
 def test_very_short_loan_term_gives_a_flag_not_a_crash():
     state = new_state(DEMO_ID, investment_inputs=dict(GOOD_INPUTS, loan_term_years="0.01"))
     state["listing"] = get_listing(load_tables(), DEMO_ID)
