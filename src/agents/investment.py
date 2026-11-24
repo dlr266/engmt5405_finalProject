@@ -79,6 +79,8 @@ def _finance_inputs(inputs):
         errors.append("annual_interest_percent_negative")
     if result["loan_term_years"] <= 0:
         errors.append("loan_term_years_must_be_positive")
+    elif result["loan_term_years"] < 1 / 12:
+        errors.append("loan_term_shorter_than_one_month")
     if result["monthly_fixed_expenses"] < 0:
         errors.append("monthly_fixed_expenses_negative")
     return (result if not errors else {}), errors

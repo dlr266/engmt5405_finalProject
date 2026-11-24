@@ -47,3 +47,9 @@ The default uses actual saved model replies in `../recovery_cases.json` and make
 `--live` reruns all 20 listings using the original local prompt cache for the baseline, and permits new correction calls if their cache entries are missing. It requires the project's configured API credentials for those new calls; no cache files or credentials are committed.
 
 The regression suite also builds recovered review results and replays all 20 sample listings through the integrated graph with the other model calls offline. Every replay returns a strategy plan, with no runtime error, contract violation, checker FAIL or held item. This is a saved-review compatibility check, not a full-data live rerun or actual host approval.
+
+## Post-presentation synchronization — November 24, 2026
+
+Merged main `bada3fb` into `task-6-3-review-recovery` after the presentation, as Dave requested. Resolved the shared changelog conflict by retaining every main and review-branch row in one table. Main’s pricing, checker, adversarial-test and dashboard updates are retained.
+
+Validation after synchronization: `AIRBNB360_LLM_MODE=fake uv run pytest -q` finished with 209 passed and 1 XPASS, no failures. The XPASS is an existing adversarial loan-term case on the merged main. The recorded recovery replay still gives 906/912 before and 908/912 after, with macro F1 0.964741 unchanged and zero new API calls. Original predictions, reviewed references and canonical evaluation files remain unchanged. PR #71 is left for Dave to review and merge.
