@@ -25,7 +25,7 @@ On the 50 overlapping reviews, sentiment matched in 47/50 (94%), complaint label
 
 ## Provenance and limitations
 
-Both reference streams are AI-assisted and human-reviewed. The first references largely reuse the evaluated model drafts. Double review and consensus improve traceability but do not establish independent accuracy. These numbers compare frozen predictions with the recorded reviewed references. David’s acceptance of the revised method and the treatment of one excluded row under issue #41 remain team decisions.
+Both reference streams are AI-assisted and human-reviewed. The first references largely reuse the evaluated model drafts. Double review and consensus improve traceability but do not establish independent accuracy. These numbers compare frozen predictions with the recorded reviewed references. On November 24, 2026, David Reeves accepted this AI-assisted, human-reviewed method for the final validation set, with the limitation above stated wherever the numbers are reported. Issue #41 is closed on that basis. The one excluded row, a comment that is only a period, stays excluded.
 
 Original first-review labels: `data/labels/review_labels_ai_assisted.csv`. Original second-review labels: `data/labels/review_labels_kezia.csv`. Recorded decisions: `data/labels/review_consensus.csv`. Final reference: `data/labels/review_labels_consensus.csv`. Manifest: `data/labels/consensus_manifest.json`. The first-review-only score is retained under `first_reviewer_evaluation/`.
 
