@@ -31,3 +31,9 @@ def test_live_mode_uses_a_cached_answer(monkeypatch, tmp_path):
     (tmp_path / (key + ".json")).write_text(json.dumps({"prompt": "What is 2 + 2?", "reply": "4"}))
 
     assert llm.ask_llm("What is 2 + 2?") == "4"
+
+
+def test_tests_stay_in_fake_mode_even_when_a_key_is_set(monkeypatch):
+    """tests/conftest.py forces fake mode, so a key in .env cannot make the tests call the paid API."""
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "not-a-real-key")
+    assert llm.get_mode() == "fake"
