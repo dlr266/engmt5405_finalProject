@@ -37,7 +37,7 @@ One plain dictionary passes through the workflow. Start one with `new_state(list
 | `investment` | investment and compliance agent | One agent result |
 | `checker` | checker | One checker result |
 | `strategy` | strategy agent | One combined plan |
-| `human_approved` | dashboard | `True` or `False` |
+| `human_approved` | nothing yet | Starts as `False` and stays `False` during a run. The dashboard records an approval in a file instead (section 9). |
 | `errors` | any step | List of error messages |
 
 ## 3. Agent result
@@ -76,6 +76,17 @@ The `source` dictionary:
 | `listing_ids` | The listing IDs that were used |
 | `calculation` | What was done, for example `"median"` |
 
+A source may carry extra fields. Only the five above are required. Today only the review agent adds extra fields:
+
+| Extra field | Used by | Meaning |
+|---|---|---|
+| `review_ids` | review agent | The IDs of the reviews behind this number |
+| `review_quotes` | review agent | A list of `{"review_id": ..., "quote": ...}`. Each quote is copied exactly from that review. |
+| `classified_review_ids` | review agent | The IDs of every review the model classified for this listing |
+
+When a source has `review_ids`, the checker checks three things: each review exists for that listing, each quote
+is found word for word in its review, and a number whose calculation is a count equals the number of distinct review IDs.
+
 Example:
 
 ```python
@@ -96,12 +107,14 @@ Build it with `make_checker_result(...)`.
 |---|---|---|
 | `status` | text | `"PASS"`, `"FLAG"`, or `"FAIL"` |
 | `invalid_sources` | list of text | Claim IDs whose source could not be verified |
-| `held_items` | list of text | Claim IDs kept out of the final plan |
+| `held_items` | list of text | Claim IDs kept out of the final plan. When a whole result is unusable, the agent's name, for example `"pricing"`. |
 | `trace` | list of text | One line for each check that was run |
 
-- **PASS:** every number was recomputed and matched.
-- **FLAG:** the numbers are valid, but something needs a person's attention.
-- **FAIL:** a number, a source, or a listing ID is wrong. The strategy agent does not use that result.
+- **PASS:** everything was checked and matched.
+- **FLAG:** every number checks out, but a person should look at something: an agent's own flags, high uncertainty,
+  a number that could not be recomputed, or a number in the advice text with no evidence item.
+- **FAIL:** a result is missing or broken, a listing ID or a source column does not exist, or a recomputed number
+  does not match. The run stops before the strategy agent, so no combined plan is made.
 
 ## 6. Strategy result
 
@@ -128,3 +141,15 @@ problems = find_result_problems(result)   # an empty list means the result is va
 ```
 
 The test suite runs this check on every agent.
+
+## 9. Human approval
+
+The host approves a plan in the dashboard. The approval is saved as a file. It is not written into the state.
+
+- The "Approve for weekly report" button calls `save_approval(state)` in `workflows/report_store.py`.
+- It writes one JSON file per listing, with `"approval_status": "human_approved"` and `"advisory_only": true`.
+  The folder is `~/.airbnb360/approved`, or the folder named in the environment variable `AIRBNB360_REPORT_DIR`.
+- It refuses to save when the checker status is not PASS or FLAG, when the checker held or rejected any evidence,
+  when there is no combined plan, when the run has errors, or when an agent still carries the flag `placeholder`.
+- `load_approvals()` in the same file returns only the saved files with that status. The weekly report (task F2)
+  is to read approvals through it, so it can only contain approved plans.

@@ -35,6 +35,14 @@ def test_evidence_without_source_details_is_caught():
     assert find_result_problems(result) != []
 
 
+def test_a_source_may_carry_extra_fields():
+    """The review agent adds review_ids and review_quotes to a source (docs/contracts.md, section 4)."""
+    result = example_result()
+    result["evidence"][0]["source"]["review_ids"] = ["r1", "r2"]
+    result["evidence"][0]["source"]["review_quotes"] = [{"review_id": "r1", "quote": "The heater was broken"}]
+    assert find_result_problems(result) == []
+
+
 def test_every_placeholder_agent_follows_the_contract():
     state = new_state(listing_id=31630602)
     for agent in [market, pricing, reviews, investment]:
