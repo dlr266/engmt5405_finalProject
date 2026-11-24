@@ -54,7 +54,7 @@ Never commit `.env`. Git already ignores it.
 | `tests/`, `evals/` | each owner, Ziling Yan | One test file per module, evaluation results |
 | `data/sample/` | David Reeves | Small sample dataset for building and testing |
 
-Every agent file holds a placeholder today. Replace the body of `run(state)` in your own file.
+Every agent in this table is built and on `main`. Each agent is one function, `run(state)`, in its own file.
 
 ## Run the whole workflow
 
@@ -89,7 +89,7 @@ graph TD;
 - `state["listing"]` is the same dictionary that `get_listing()` returns. A missing value is NaN. Test it with `pd.isna(value)`.
 - If an agent crashes, the run continues. The error goes into `state["errors"]` and the checker reports the missing result.
 - If the checker says FAIL, the run stops before the strategy agent.
-- When your agent replaces its placeholder, the workflow picks it up. Nothing in `src/graph/` needs to change.
+- The workflow calls `run(state)` in each agent file. When you change your agent, nothing in `src/graph/` needs to change.
 
 ### How the combined plan is made
 
