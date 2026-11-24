@@ -16,3 +16,7 @@ See `docs/reviews_handoff.md` for commands, the shared sheet link, interpretatio
 ## Consensus evaluation update
 
 Run `uv run python -m evals.finalize_review_labels`, then `uv run python -m evals.score_reviews --labels data/labels/review_labels_consensus.csv`. Both original reviewer files and the six recorded joint decisions are retained separately. Finalization rejects missing or stale agreement, changed source text, missing reviewers and unsupported quotations. `human_evaluation/summary.md` explains the recalculated metrics; `inter_reviewer_agreement.json` retains agreement before discussion; `first_reviewer_evaluation/` preserves the earlier comparison. No report or slide changes are part of this update.
+
+## Bounded quote recovery (November 21)
+
+See `recovery_evaluation/README.md` for the measured #31 candidate change: 906/912 to 908/912 classified, with strict quote validation retained. The canonical 199-reference F1 is unchanged. `uv run python -m evals.review_recovery` reproduces the actual recorded correction responses without an API key; it writes separate outputs and does not overwrite the original evaluation.
