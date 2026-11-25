@@ -1,0 +1,128 @@
+{
+  "name": "Airbnb360 - Weekly approved host report (Person 5)",
+  "nodes": [
+    {
+      "id": "schedule",
+      "name": "Monday 8 AM Chicago",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ],
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * 1"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "getapproved",
+      "name": "Get human-approved reports",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        500,
+        300
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "={{ $env.AIRBNB360_REPORT_URL }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "={{ 'Bearer ' + $env.AIRBNB360_REPORT_TOKEN }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 15000
+        }
+      }
+    },
+    {
+      "id": "format",
+      "name": "Format approved email only",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        760,
+        300
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const payload = $input.first().json;\nconst reports = Array.isArray(payload.reports) ? payload.reports.filter(r => r.approval_status === 'human_approved' && r.advisory_only === true) : [];\nif (reports.length === 0) return [];\nconst esc = v => String(v ?? '').replace(/[&<>\\\"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','\\\"':'&quot;',\"'\":'&#39;'}[c] || c));\nlet html = '<h2>Airbnb360 weekly host report</h2><p><strong>Advisory only.</strong> Human-approved recommendations, not realized returns or legal determinations.</p>';\nfor (const r of reports) {\n  html += '<h3>' + esc(r.listing_name) + ' (' + esc(r.listing_id) + ')</h3>';\n  html += '<p>Checker: ' + esc(r.checker_status) + '</p><ol>';\n  for (const recommendation of (r.approved_recommendations || [])) html += '<li>' + esc(recommendation) + '</li>';\n  html += '</ol>';\n  const flags = Object.entries(r.warnings || {}).flatMap(([agent, values]) => (values || []).map(v => agent + ': ' + v));\n  if (flags.length) html += '<p>Flags requiring review:</p><ul>' + flags.map(v => '<li>' + esc(v) + '</li>').join('') + '</ul>';\n}\nhtml += '<p>No Airbnb listing is changed or property purchased by this workflow.</p>';\nreturn [{json: {subject: 'Airbnb360 weekly approved recommendations', html}}];"
+      }
+    },
+    {
+      "id": "mail",
+      "name": "Send weekly email via SMTP",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        1030,
+        300
+      ],
+      "parameters": {
+        "fromEmail": "={{ $env.AIRBNB360_REPORT_FROM }}",
+        "toEmail": "={{ $env.AIRBNB360_REPORT_TO }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "html",
+        "html": "={{ $json.html }}",
+        "options": {
+          "appendAttribution": false
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Monday 8 AM Chicago": {
+      "main": [
+        [
+          {
+            "node": "Get human-approved reports",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get human-approved reports": {
+      "main": [
+        [
+          {
+            "node": "Format approved email only",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Format approved email only": {
+      "main": [
+        [
+          {
+            "node": "Send weekly email via SMTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Chicago"
+  },
+  "versionId": "person5-template-v1",
+  "tags": []
+}
