@@ -58,6 +58,7 @@ More detail:
 - The model prompts: [`docs/prompts.md`](docs/prompts.md)
 - Every table and column, with data quality notes: [`docs/data_quality_report.md`](docs/data_quality_report.md)
 - Each change made after testing, with the number before and after: [`docs/eval_changelog.md`](docs/eval_changelog.md)
+- The log of a clean clone that followed this file step by step: [`docs/clean_install_check.md`](docs/clean_install_check.md)
 
 ## Set up (about five minutes)
 
