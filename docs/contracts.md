@@ -131,6 +131,13 @@ Prices from different definitions are never compared or mixed.
 - In the 2026 snapshots, the price is a quote for one sampled stay, divided by nights.
 - Each listing row carries `price_definition`, `quote_checkin`, `quote_checkout`, `quote_nights`, and `stay_type`.
 - `stay_type` is `"short"` (7 nights or fewer), `"medium"`, `"long"` (28 nights or more), or `"none"` (no price).
+- The 2025 snapshots are separate tables: `listings_2025-03-11`, `listings_2025-06-17`, `listings_2025-09-22`.
+  Their `price_definition` is `"base_nightly_price_2025"`: the host's base nightly price, with no sampled stay.
+  The three `quote_` columns are empty, and `stay_type` comes from `minimum_nights` with the same limits.
+- No agent reads a 2025 table during a run. They exist for the 2025 backtests and the month factor (`models/`).
+- Before comparing or pooling prices from two listings tables, call
+  `require_same_price_definition(table_a, table_b)` from `src/common/data.py`. It raises an error when they differ.
+  An evidence item built from a 2025 table must name that snapshot in its source.
 
 ## 8. How to check your module
 

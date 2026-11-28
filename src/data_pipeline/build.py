@@ -18,12 +18,17 @@ Tables written to data/curated/:
     calendar.csv                 one row per listing per date: is the night open for booking?
     neighbourhoods.csv           the official neighbourhood names
     demo_listings.csv            the 20 demo listings (copied from data/sample/)
-    listings_<snapshot_id>.csv   one file for each earlier snapshot, used for backtests
+    listings_<snapshot_id>.csv   one file for each other snapshot, used for backtests
+
+The 2025 snapshots hold a different kind of price from the 2026 ones (see clean.py). Each gets its own
+listings_<snapshot_id>.csv, and every row says which kind of price it holds in the price_definition column.
+Prices of different kinds are never put in one table and never compared.
 """
 import pandas as pd
 
 from src.common.config import REPO_ROOT, load_settings
-from src.data_pipeline.clean import clean_calendar, clean_listings, clean_neighbourhoods, clean_reviews
+from src.data_pipeline.clean import (KNOWN_PRICE_DEFINITIONS, clean_calendar, clean_listings,
+                                     clean_neighbourhoods, clean_reviews)
 from src.data_pipeline.download import RAW_FOLDER, download_all
 from src.data_pipeline.quality_report import write_report
 
@@ -41,23 +46,34 @@ def find_file(snapshot, name):
 
 
 def check_price_definition(snapshot, settings):
-    """Stop if a snapshot uses a different kind of price from the one this project is built for.
+    """Stop if a snapshot's kind of price cannot be built safely.
 
     The 2025 files hold a base nightly price. The 2026 files hold a quote for one sampled stay.
-    The two must never be mixed, so a snapshot with another definition is refused here.
+    The two must never be mixed. So:
+    - a kind of price this project does not know how to read is refused;
+    - the main snapshot, the one every agent reads, must use the project's own kind of price.
+    Any other snapshot is built into its own table, and each row is labeled with its kind of price.
     """
-    if snapshot["price_definition"] != settings["data"]["price_definition"]:
+    definition = snapshot["price_definition"]
+    if definition not in KNOWN_PRICE_DEFINITIONS:
         raise ValueError(
-            "Snapshot %s has price definition '%s', but the project uses '%s'. "
-            "Prices with different definitions are never mixed, so this snapshot is not built."
-            % (snapshot["snapshot_id"], snapshot["price_definition"], settings["data"]["price_definition"])
+            "Snapshot %s has the unknown price definition '%s'. Known ones: %s. "
+            "Add a cleaning rule for it in src/data_pipeline/clean.py before building it."
+            % (snapshot["snapshot_id"], definition, KNOWN_PRICE_DEFINITIONS)
+        )
+    is_main = snapshot["snapshot_id"] == settings["data"]["snapshot_id"]
+    if is_main and definition != settings["data"]["price_definition"]:
+        raise ValueError(
+            "The main snapshot %s has price definition '%s', but the project uses '%s'. "
+            "Prices with different definitions are never mixed, so this snapshot cannot be the main one."
+            % (snapshot["snapshot_id"], definition, settings["data"]["price_definition"])
         )
 
 
 def build_snapshot_listings(snapshot):
-    """Read and clean the listings file of one snapshot."""
+    """Read and clean the listings file of one snapshot, with the cleaning rule for its kind of price."""
     raw = pd.read_csv(find_file(snapshot, "listings.csv.gz"), low_memory=False)
-    return clean_listings(raw, snapshot["snapshot_id"])
+    return clean_listings(raw, snapshot["snapshot_id"], snapshot["price_definition"])
 
 
 def main():
@@ -74,7 +90,7 @@ def main():
         listings = build_snapshot_listings(snapshot)
 
         if snapshot["snapshot_id"] != main_id:
-            # An earlier snapshot: only its listings are needed, for backtests.
+            # Another snapshot: only its listings are needed, for backtests. It gets its own table.
             tables["listings_" + snapshot["snapshot_id"]] = listings
             continue
 

@@ -17,6 +17,10 @@ The pipeline also writes larger extra tables. Load one of those by name when you
 
     calendar = load_table("calendar")              # one row per listing per date
     june = load_table("listings_2026-06-24")       # an earlier snapshot, for backtests
+    march_2025 = load_table("listings_2025-03-11") # a 2025 snapshot. Another kind of price: see the warning below
+
+The 2025 tables hold a different kind of price from the 2026 tables. Before comparing two listings tables,
+call require_same_price_definition(table_a, table_b). It stops with an error when the kinds differ.
 """
 import os
 

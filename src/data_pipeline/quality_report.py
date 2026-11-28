@@ -10,9 +10,9 @@ import pandas as pd
 COLUMN_NOTES = {
     "neighbourhood": "Official neighbourhood (renamed from neighbourhood_cleansed)",
     "price_per_night": "Quote for one sampled stay, divided by its nights. Not a price for every night.",
-    "quote_checkin": "First date of the sampled stay",
-    "quote_checkout": "Last date of the sampled stay",
-    "quote_nights": "Nights in the sampled stay",
+    "quote_checkin": "First date of the sampled stay. Empty in a 2025 table.",
+    "quote_checkout": "Last date of the sampled stay. Empty in a 2025 table.",
+    "quote_nights": "Nights in the sampled stay. Empty in a 2025 table.",
     "stay_type": "short, medium, long, or none (no price). Limits are in config/decisions.toml.",
     "price_definition": "Which kind of price this is. Never compare rows with different values.",
     "snapshot_id": "The data snapshot the row came from",
@@ -92,7 +92,7 @@ def schema_section(tables):
     """Section 3: every column of every table, its type, and how much of it is missing."""
     lines = ["## 3. Schema", "",
              "Columns without a note keep their Inside Airbnb name and meaning. "
-             "Earlier snapshots (`listings_<snapshot_id>`) have the same columns as `listings`, except `is_demo`."]
+             "Other snapshots (`listings_<snapshot_id>`) have the same columns as `listings`, except `is_demo`."]
     for name, table in tables.items():
         if name.startswith("listings_"):
             continue  # same columns as the main listings table
@@ -225,6 +225,23 @@ def coverage_section(tables):
     return lines
 
 
+def other_snapshots(tables, same_price_as_main):
+    """Return the other snapshots' listings tables, oldest first.
+
+    same_price_as_main=True gives the ones whose prices may be compared with the main snapshot.
+    same_price_as_main=False gives the ones with another kind of price (the 2025 snapshots).
+    """
+    main_definition = tables["listings"]["price_definition"].iloc[0]
+    found = []
+    for name in sorted(tables):                     # names sort by date: listings_2025-03-11, listings_2025-06-17, ...
+        if not name.startswith("listings_"):
+            continue
+        same = tables[name]["price_definition"].iloc[0] == main_definition
+        if same == same_price_as_main:
+            found.append(tables[name])
+    return found
+
+
 def earlier_snapshots_section(tables):
     """Section 6: how each earlier snapshot overlaps with the main one. This sizes the backtest."""
     main = tables["listings"]
@@ -233,9 +250,8 @@ def earlier_snapshots_section(tables):
              "Both snapshots use the same price definition, so their prices may be compared. "
              "A fair comparison uses only listings with a short-stay quote in both snapshots."]
 
-    for name, earlier in tables.items():
-        if not name.startswith("listings_"):
-            continue
+    # Only snapshots with the main snapshot's kind of price. A 2025 table is never set against the main one.
+    for earlier in other_snapshots(tables, same_price_as_main=True):
         earlier_id = earlier["snapshot_id"].iloc[0]
         priced = earlier[earlier["stay_type"] != "none"]
 
@@ -256,6 +272,55 @@ def earlier_snapshots_section(tables):
     return lines
 
 
+def other_price_section(tables):
+    """Section 7: the snapshots with another kind of price (the 2025 ones). Compared only with each other."""
+    lines = ["## 7. Snapshots with another kind of price (2025)", ""]
+    others = other_snapshots(tables, same_price_as_main=False)
+    if not others:
+        return lines + ["None in this build."]
+
+    main_definition = tables["listings"]["price_definition"].iloc[0]
+    lines += ["These tables do not hold the main snapshot's kind of price (`%s`). "
+              "No number in this section is set against a number from sections 4 to 6, and no code may do so: "
+              "`require_same_price_definition()` in `src/common/data.py` stops with an error when two tables "
+              "with different `price_definition` values are passed to it." % main_definition, "",
+              "A 2025 file holds the host's base nightly price and no sampled stay. So the three quote columns "
+              "are empty, and `stay_type` comes from `minimum_nights` (the shortest stay the host accepts), "
+              "with the same limits as for a quoted stay (`short_stay_max_nights` and `long_stay_min_nights` "
+              "in `config/decisions.toml`).", ""]
+
+    rows = []
+    for table in others:
+        short = short_stays(table)
+        prices = short["price_per_night"]
+        rows.append([table["snapshot_id"].iloc[0], "`%s`" % table["price_definition"].iloc[0], number(len(table)),
+                     number(table["price_per_night"].notna().sum()), number(len(short)),
+                     money(prices.median()), money(prices.quantile(0.99)), money(prices.max())])
+    lines += markdown_table(["Snapshot", "Price definition", "Listings", "With a price", "Short stay with a price",
+                             "Median short-stay price", "99th percentile", "Highest price"], rows)
+    lines += ["", "Read the 99th percentile and the highest price before taking a mean. A host can enter a very high "
+              "placeholder price. The pipeline keeps such rows and does not change them."]
+
+    # Compare each of these snapshots with the next one, when both hold the same kind of price.
+    pair_rows = []
+    for earlier, later in zip(others, others[1:]):
+        if earlier["price_definition"].iloc[0] != later["price_definition"].iloc[0]:
+            continue  # two different kinds of price: never compared
+        both = earlier.merge(later, on="id", suffixes=("_earlier", "_later"))  # the same listing in both
+        both_short = both[(both["stay_type_earlier"] == "short") & (both["stay_type_later"] == "short")]
+        change = both_short["price_per_night_later"] / both_short["price_per_night_earlier"] - 1  # 0.05 means +5%
+        pair_rows.append([earlier["snapshot_id"].iloc[0], later["snapshot_id"].iloc[0], number(len(both)),
+                          number(len(both_short)), "%+.1f%%" % (100 * change.median()),
+                          percent((change == 0).sum(), len(both_short))])
+    if pair_rows:
+        lines += ["", "### Change from one of these snapshots to the next", "",
+                  "Same listing in both snapshots, short stay with a price in both. "
+                  "Each row is the largest possible backtest set for that pair.", ""]
+        lines += markdown_table(["From", "To", "Listings in both", "Short-stay price in both",
+                                 "Median price change", "Listings with no price change"], pair_rows)
+    return lines
+
+
 def build_report(tables, manifest, raw_counts):
     """Return the whole report as one text."""
     lines = ["# Data report: schema, quality, and coverage", "",
@@ -265,7 +330,8 @@ def build_report(tables, manifest, raw_counts):
              "(`%s`). They are never compared with 2025 prices." % (
                  tables["listings"]["snapshot_id"].iloc[0], tables["listings"]["price_definition"].iloc[0]), ""]
     for section in [sources_section(manifest), tables_section(tables), schema_section(tables),
-                    quality_section(tables, raw_counts), coverage_section(tables), earlier_snapshots_section(tables)]:
+                    quality_section(tables, raw_counts), coverage_section(tables), earlier_snapshots_section(tables),
+                    other_price_section(tables)]:
         lines += section + [""]
     return "\n".join(lines)
 
