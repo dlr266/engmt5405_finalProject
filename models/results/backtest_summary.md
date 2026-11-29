@@ -2,10 +2,12 @@
 
 Written by `uv run python -m models.backtest`. Do not edit by hand.
 
-- Held out: test listings were split into 5 folds. Each fold was predicted by models and medians trained on the other June listings only, so no listing is in its own training data.
-- Training listings per fold (June short stays, extreme prices trimmed): 4267 to 4272
-- June price cut-offs (1st and 99th percentile): $50.00 and $1726.64
-- Test listings (September short stays that also had a June short-stay price): 4724
+Price definition: `quote_per_night_2026`. Never compared with another kind of price.
+
+- Held out: test listings were split into 5 folds. Each fold was predicted by models and medians trained on the other listings only, so no listing is in its own training data.
+- Training listings per fold (short stays, extreme prices trimmed): 4267 to 4272
+- Training price cut-offs (1st and 99th percentile): $50.00 and $1726.64
+- Test listings (short stays in September 19, 2026 that also had a short-stay price in June 24, 2026): 4724
 - Comparable median fell back to the neighbourhood median for 636 listings (too few comparables)
 - Price range: 10% to 90% quantile of out-of-fold errors
 - `last_price` is a reference only. A new listing has no earlier price.
