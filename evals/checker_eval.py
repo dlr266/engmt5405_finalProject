@@ -9,6 +9,11 @@ and records two rates:
 The clean results are the real pricing agent's output for the 20 demo listings.
 Each planted case takes one of those results and breaks exactly one thing.
 
+Limit: the checker was fixed while looking at these 40 cases (see docs/eval_changelog.md), so their rates
+are not a fresh test. A third set is: the real market, investment and reviews results for the same
+20 demo listings (60 clean results; reviews from Xinrui's saved live run). The checker was never tuned on them. Their false flag rate is reported
+separately as the held-out false flag rate.
+
 What counts:
 - A planted error is caught when the checker says FAIL, or writes its own FLAG line that names the broken claim
   or agent. A FLAG that only repeats the agent's own flags or high uncertainty does not count as a catch.
@@ -20,11 +25,12 @@ Run it (no API key needed, uses the sample data):
 It prints the two rates and writes evals/results/checker_eval_cases.csv and evals/results/checker_eval_summary.md.
 """
 import copy
+import json
 from pathlib import Path
 
 import pandas as pd
 
-from src.agents import checker, pricing
+from src.agents import checker, investment, market, pricing, reviews
 from src.common.contracts import ADVISOR_AGENTS, make_result
 from src.common.data import get_listing, load_tables
 from src.common.state import new_state
@@ -172,14 +178,119 @@ def build_cases():
     return cases
 
 
+HELD_OUT_AGENTS = {"market": market, "investment": investment, "reviews": reviews}
+# Xinrui's saved live run of the review agent. Offline, the review agent has no model labels, so its results
+# cite no complaints or quotes. The live run has both, which is what the checker needs to be tested on.
+SAVED_REVIEW_RUNS = ROOT / "evals" / "reviews" / "live_run" / "demo_runs.json"
+
+
+def agent_result(name, listing_id):
+    if name == "reviews" and SAVED_REVIEW_RUNS.exists():
+        runs = {int(run["listing_id"]): run["result"] for run in json.loads(SAVED_REVIEW_RUNS.read_text())}
+        if listing_id in runs:
+            return runs[listing_id]
+    state = new_state(listing_id)
+    state["listing"] = get_listing(load_tables(), listing_id)
+    return HELD_OUT_AGENTS[name].run(state)
+
+
+def held_out_cases():
+    """Real market, investment and reviews results for the demo listings. Never used to tune the checker."""
+    cases = []
+    for name in HELD_OUT_AGENTS:
+        for listing_id in demo_listing_ids():
+            cases.append({"case": "heldout_%s_%d" % (name, listing_id), "kind": "heldout_clean", "agent": name,
+                          "listing_id": listing_id, "planted": "", "target": "", "result": agent_result(name, listing_id)})
+    return cases
+
+
+# Planted errors in market and reviews results. Written after the checker fixes, and the checker was not changed
+# to catch them, so they give the catch rate a fresh test.
+
+def first_with(result, test):
+    return next((item for item in result["evidence"] if test(item)), None)
+
+
+def market_median_raised(result, listing_id):
+    item = first_with(result, lambda e: e["kind"] == "observed" and e["source"]["calculation"] == "median")
+    if item is None:
+        return None
+    item["value"] = round(item["value"] * 1.15, 2)
+    return result, item["claim_id"], "market median raised by 15%"
+
+
+def market_fake_comparable(result, listing_id):
+    item = first_with(result, lambda e: e["kind"] == "observed" and e["source"]["calculation"] == "median")
+    if item is None:
+        return None
+    item["source"]["listing_ids"] = item["source"]["listing_ids"] + [FAKE_LISTING_ID]
+    return result, item["claim_id"], "market median cites a listing that does not exist"
+
+
+def market_wrong_count(result, listing_id):
+    item = first_with(result, lambda e: e["kind"] == "observed" and e["source"]["calculation"] == "count")
+    if item is None:
+        return None
+    item["value"] = item["value"] + 3
+    return result, item["claim_id"], "market count raised by 3"
+
+
+def review_fake_id(result, listing_id):
+    item = first_with(result, lambda e: e["source"].get("review_ids"))
+    if item is None:
+        return None
+    item["source"]["review_ids"] = item["source"]["review_ids"] + ["1"]
+    if "count" in item["source"]["calculation"].lower():
+        item["value"] = len(set(item["source"]["review_ids"]))
+    return result, item["claim_id"], "review count cites a review ID that does not exist"
+
+
+def review_invented_quote(result, listing_id):
+    item = first_with(result, lambda e: e["source"].get("review_quotes"))
+    if item is None:
+        return None
+    item["source"]["review_quotes"][0]["quote"] = "The heating was broken the whole stay"
+    return result, item["claim_id"], "review quote that is not in the review"
+
+
+def review_count_off(result, listing_id):
+    item = first_with(result, lambda e: e["source"].get("review_ids")
+                      and "count of distinct" in e["source"]["calculation"].lower())
+    if item is None:
+        return None
+    item["value"] = item["value"] + 1
+    return result, item["claim_id"], "review count one higher than the reviews it cites"
+
+
+HELD_OUT_ERRORS = {"market": [market_median_raised, market_fake_comparable, market_wrong_count],
+                   "reviews": [review_fake_id, review_invented_quote, review_count_off]}
+
+
+def held_out_planted_cases(clean_cases):
+    """Each held-out error type planted once, in the first listing whose result has something of that kind."""
+    cases = []
+    for agent, plants in HELD_OUT_ERRORS.items():
+        results = [case for case in clean_cases if case["agent"] == agent]
+        for plant in plants:
+            for case in results:
+                planted = plant(copy.deepcopy(case["result"]), case["listing_id"])
+                if planted is not None:
+                    result, target, description = planted
+                    cases.append({"case": "heldout_planted_%s" % plant.__name__, "kind": "heldout_planted",
+                                  "agent": agent, "listing_id": case["listing_id"], "planted": description,
+                                  "target": target, "result": result})
+                    break
+    return cases
+
+
 # ----- running the checker -------------------------------------------------------------
 
-def run_checker(listing_id, pricing_result, checker_module=checker):
-    """Run the checker on a state where pricing holds the result and the other agents return clean, empty results."""
+def run_checker(listing_id, agent_result, checker_module=checker, agent="pricing"):
+    """Run the checker on a state where one agent holds the result and the others return clean, empty results."""
     state = new_state(listing_id)
     for name in ADVISOR_AGENTS:
         state[name] = make_result(name, "No advice in this test.", [], [], "low", [])
-    state["pricing"] = pricing_result
+    state[agent] = agent_result
     return checker_module.run(state)
 
 
@@ -191,18 +302,22 @@ def checker_lines(check):
 
 def judge(case, check):
     own = checker_lines(check)
-    if case["kind"] == "clean":
+    if case["kind"] in ("clean", "heldout_clean"):
         return check["status"] == "FAIL" or bool(own)
     # Lines look like "FLAG pricing: ..." or "FAIL pricing.current_price: ...", so match the name followed by ":".
     target = case["target"] + ":"
     return check["status"] == "FAIL" or any(target in line for line in own)
 
 
-def evaluate(checker_module=checker):
+def evaluate(checker_module=checker, include_held_out=True):
     """Run every case and return (table of cases, summary numbers)."""
     rows = []
-    for case in build_cases():
-        check = run_checker(case["listing_id"], case["result"], checker_module)
+    cases = build_cases()
+    if include_held_out:
+        held_out = held_out_cases()
+        cases += held_out + held_out_planted_cases(held_out)
+    for case in cases:
+        check = run_checker(case["listing_id"], case["result"], checker_module, case.get("agent", "pricing"))
         own = checker_lines(check)
         rows.append({"case": case["case"], "kind": case["kind"], "listing_id": case["listing_id"],
                      "planted_error": case["planted"], "checker_status": check["status"],
@@ -216,13 +331,23 @@ def evaluate(checker_module=checker):
     }
     summary["catch_rate"] = summary["caught"] / summary["planted"]
     summary["false_flag_rate"] = summary["flagged_by_mistake"] / summary["clean"]
+    held_out = table[table["kind"] == "heldout_clean"]
+    if len(held_out):
+        summary["heldout_clean"] = len(held_out)
+        summary["heldout_flagged_by_mistake"] = int(held_out["flagged"].sum())
+        summary["heldout_false_flag_rate"] = summary["heldout_flagged_by_mistake"] / summary["heldout_clean"]
+    held_out_planted = table[table["kind"] == "heldout_planted"]
+    if len(held_out_planted):
+        summary["heldout_planted"] = len(held_out_planted)
+        summary["heldout_caught"] = int(held_out_planted["flagged"].sum())
+        summary["heldout_catch_rate"] = summary["heldout_caught"] / summary["heldout_planted"]
     return table, summary
 
 
 def write_results(table, summary):
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     table.to_csv(RESULTS_DIR / "checker_eval_cases.csv", index=False)
-    planted = table[table["kind"] == "planted"]
+    planted = table[table["kind"].isin(["planted", "heldout_planted"])]
     missed = planted[~planted["flagged"]]
     lines = [
         "# Checker test set results (issue #19)",
@@ -235,10 +360,25 @@ def write_results(table, summary):
                                                                     summary["catch_rate"] * 100),
         "| False flag rate | %d of %d clean results flagged by mistake (%.0f%%) |" % (
             summary["flagged_by_mistake"], summary["clean"], summary["false_flag_rate"] * 100),
+        "| Held-out false flag rate | %s |" % (
+            "%d of %d clean results flagged by mistake (%.0f%%)" % (summary["heldout_flagged_by_mistake"],
+                                                                    summary["heldout_clean"],
+                                                                    summary["heldout_false_flag_rate"] * 100)
+            if "heldout_clean" in summary else "not measured"),
+        "| Held-out catch rate | %s |" % (
+            "%d of %d planted errors caught (%.0f%%)" % (summary["heldout_caught"], summary["heldout_planted"],
+                                                         summary["heldout_catch_rate"] * 100)
+            if "heldout_planted" in summary else "not measured"),
         "",
         "Clean results are the real pricing agent's output for the 20 demo listings. Each planted case breaks one thing",
         "in one of those results. A FLAG that only passes on the agent's own flags or high uncertainty is not counted",
         "as a catch or as a mistake.",
+        "",
+        "**Limit.** The checker was fixed while looking at the first 40 cases (see `docs/eval_changelog.md`), so the",
+        "catch rate and false flag rate are not a fresh test, and their clean cases are pricing results only. The",
+        "held-out row is the fresh test: the real market, investment and reviews results for the same 20 demo listings,",
+        "which the checker was never tuned on, plus 6 errors planted in them after the fixes, with no checker change.",
+        "Six held-out errors is a small sample, so read that rate as a check, not a precise number.",
         "",
         "## Planted errors",
         "",
@@ -259,6 +399,13 @@ def main():
     print("Catch rate: %d of %d (%.0f%%)" % (summary["caught"], summary["planted"], summary["catch_rate"] * 100))
     print("False flag rate: %d of %d (%.0f%%)" % (summary["flagged_by_mistake"], summary["clean"],
                                                   summary["false_flag_rate"] * 100))
+    if "heldout_planted" in summary:
+        print("Held-out catch rate: %d of %d (%.0f%%)" % (summary["heldout_caught"], summary["heldout_planted"],
+                                                      summary["heldout_catch_rate"] * 100))
+    if "heldout_clean" in summary:
+        print("Held-out false flag rate: %d of %d (%.0f%%)" % (summary["heldout_flagged_by_mistake"],
+                                                           summary["heldout_clean"],
+                                                           summary["heldout_false_flag_rate"] * 100))
     print("Written to evals/results/")
 
 

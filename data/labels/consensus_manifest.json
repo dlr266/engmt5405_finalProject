@@ -1,0 +1,71 @@
+{
+  "method": "AI-assisted, human-reviewed with recorded joint decisions",
+  "n_total": 200,
+  "n_included": 199,
+  "n_excluded": 1,
+  "n_double_reviewed": 50,
+  "n_single_reviewed": 150,
+  "changed_judgments": [
+    {
+      "slot": "17",
+      "review_id": "1682800796517284785",
+      "field": "sentiment",
+      "before": "negative",
+      "final": "neutral"
+    },
+    {
+      "slot": "17",
+      "review_id": "1682800796517284785",
+      "field": "cleanliness",
+      "before": "0",
+      "final": "1"
+    },
+    {
+      "slot": "18",
+      "review_id": "1600950719481538026",
+      "field": "location and safety",
+      "before": "1",
+      "final": "0"
+    },
+    {
+      "slot": "30",
+      "review_id": "1258816943056841528",
+      "field": "amenities and maintenance",
+      "before": "1",
+      "final": "0"
+    },
+    {
+      "slot": "31",
+      "review_id": "1388559950980757397",
+      "field": "sentiment",
+      "before": "neutral",
+      "final": "positive"
+    },
+    {
+      "slot": "42",
+      "review_id": "1758725035882935746",
+      "field": "sentiment",
+      "before": "neutral",
+      "final": "positive"
+    }
+  ],
+  "n_changed_reviews": 5,
+  "pre_discussion_agreement": {
+    "n": 50,
+    "matches_by_field": {
+      "sentiment": 47,
+      "cleanliness": 49,
+      "noise": 50,
+      "check-in": 50,
+      "accuracy": 50,
+      "amenities and maintenance": 49,
+      "host communication": 50,
+      "location and safety": 49,
+      "value": 50
+    },
+    "sentiment": 0.94,
+    "complaint_labels": 0.9925,
+    "all_labels": 0.9
+  },
+  "interpretation": "Agreement between AI-assisted human-reviewed references. Neither inter-reviewer agreement nor model comparison establishes independent accuracy."
+}

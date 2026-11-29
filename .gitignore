@@ -13,3 +13,9 @@ __pycache__/
 .pytest_cache/
 .DS_Store
 .ipynb_checkpoints/
+
+# Backtest predictions hold real prices for every test listing. Rebuild with: uv run python -m models.backtest
+models/results/backtest_predictions.csv
+
+# Made by the README example:  uv run python -m src.graph.run 31630602 --json > result.json
+result.json

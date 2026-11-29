@@ -33,7 +33,7 @@ def get_mode():
     return "live" if os.environ.get("ANTHROPIC_API_KEY") else "fake"
 
 
-def ask_llm(prompt, system="", fake_reply="(offline placeholder reply)"):
+def ask_llm(prompt, system="", fake_reply="(offline placeholder reply)", disable_thinking=False):
     """Send one prompt to Claude and return the reply as text.
 
     prompt:     the question or task.
@@ -47,7 +47,10 @@ def ask_llm(prompt, system="", fake_reply="(offline placeholder reply)"):
     model = settings["model"]
 
     # Look for a saved answer to this exact question first.
-    key = hashlib.sha256(json.dumps([model, system, prompt]).encode("utf-8")).hexdigest()
+    cache_parts = [model, system, prompt]
+    if disable_thinking:
+        cache_parts.append({"thinking": "disabled"})
+    key = hashlib.sha256(json.dumps(cache_parts).encode("utf-8")).hexdigest()
     cache_file = CACHE_FOLDER / (key + ".json")
     if cache_file.exists():
         return json.loads(cache_file.read_text(encoding="utf-8"))["reply"]
@@ -63,15 +66,19 @@ def ask_llm(prompt, system="", fake_reply="(offline placeholder reply)"):
     }
     if system:
         request["system"] = system
+    if disable_thinking:
+        # Structured classification needs text within the team's small output budget.
+        request["thinking"] = {"type": "disabled"}
     response = client.messages.create(**request)
-    reply = response.content[0].text
-
-    # Save the answer and record the token use, so we can report cost per run.
     CACHE_FOLDER.mkdir(parents=True, exist_ok=True)
-    cache_file.write_text(json.dumps({"prompt": prompt, "reply": reply}), encoding="utf-8")
+    # Meter received responses before parsing, including failures with no text block.
     with open(USAGE_FILE, "a", newline="", encoding="utf-8") as file:
         csv.writer(file).writerow([datetime.now().isoformat(timespec="seconds"), model,
                                    response.usage.input_tokens, response.usage.output_tokens])
+    reply = "".join(block.text for block in response.content if getattr(block, "type", None) == "text")
+    if not reply:
+        raise ValueError("The model returned no text answer; token usage was recorded")
+    cache_file.write_text(json.dumps({"prompt": prompt, "reply": reply}), encoding="utf-8")
     return reply
 
 

@@ -1,0 +1,169 @@
+{
+  "listings": 20,
+  "checked_complaint_quotes": 331,
+  "evidence_failures": [],
+  "new_metered_calls_during_graph_replay": 0,
+  "graph_results": [
+    {
+      "listing_id": 31630602,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 1073362730570677543,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 626192524373148468,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 1468486073816918019,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 38924654,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 929716689223008024,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 14556304,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 1089294912502449129,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 893347817779329722,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 1579749924131737561,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 940563795661048271,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 1086376413099496945,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 1404451433779541458,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 33636138,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 1111594719067783542,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 1653649886808318571,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 1252943953599434616,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 1579424703435711851,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 40674594,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    },
+    {
+      "listing_id": 719144162937963429,
+      "errors": [],
+      "review_contract_errors": [],
+      "checker_status": "FLAG",
+      "strategy_returned": true,
+      "held_review_claims": []
+    }
+  ],
+  "note": "Other unfinished agents still produce placeholder flags; this does not establish final team integration success."
+}

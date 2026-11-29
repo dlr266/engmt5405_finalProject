@@ -26,6 +26,11 @@ from src.common.config import REPO_ROOT
 
 TABLE_NAMES = ["listings", "reviews", "demo_listings"]
 
+# Tables already read from disk in this Python session: file path -> {"stamp": ..., "table": ...}.
+# See read_table_file() below. Only load_tables() uses it. load_table() still reads the file every time,
+# because its tables (for example the calendar) are too large to keep a second copy of.
+_saved_tables = {}
+
 
 def default_source():
     """Return "sample" unless the environment variable AIRBNB360_DATA says "curated".
@@ -48,8 +53,28 @@ def load_tables(source=None):
     for name in TABLE_NAMES:
         file = folder / (name + ".csv")
         if file.exists():
-            tables[name] = pd.read_csv(file)
+            tables[name] = read_table_file(file)
     return tables
+
+
+def read_table_file(file):
+    """Read one CSV file into a table. A file that was read before, and has not changed since, is not read again.
+
+    One run of the workflow asks for the same tables more than a hundred times (the checker asks once for
+    every evidence item). Reading the full review file from disk each time made a run take about 20 seconds.
+    """
+    info = file.stat()                                # facts about the file on disk, without opening it
+    stamp = (info.st_mtime_ns, info.st_size)          # last-changed time and size: both change when the file is rebuilt
+    saved = _saved_tables.get(str(file))              # None the first time this file is asked for
+    if saved is None or saved["stamp"] != stamp:      # never read, or the file changed since we read it
+        saved = {"stamp": stamp, "table": pd.read_csv(file)}
+        _saved_tables[str(file)] = saved
+    return saved["table"].copy()                      # hand out a copy, so no caller can change another caller's table
+
+
+def clear_saved_tables():
+    """Forget every table kept in memory. The next load reads the files from disk again."""
+    _saved_tables.clear()
 
 
 def get_listing(tables, listing_id):

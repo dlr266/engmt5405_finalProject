@@ -1,0 +1,17 @@
+{
+  "n": 50,
+  "matches_by_field": {
+    "sentiment": 47,
+    "cleanliness": 49,
+    "noise": 50,
+    "check-in": 50,
+    "accuracy": 50,
+    "amenities and maintenance": 49,
+    "host communication": 50,
+    "location and safety": 49,
+    "value": 50
+  },
+  "sentiment": 0.94,
+  "complaint_labels": 0.9925,
+  "all_labels": 0.9
+}
