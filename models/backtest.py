@@ -36,27 +36,43 @@ def markdown_table(table):
     return "\n".join(lines)
 
 
-def main():
+def run_backtest(train_name, test_name, train_label, test_label, prefix, price_cap=None,
+                 cutoff_label="within_train_cutoffs", write_predictions=True,
+                 command="models.backtest"):
+    """Train on one snapshot, predict the next snapshot's short-stay prices of the same listings.
+
+    train_name, test_name: table names for load_table(), for example "listings_2026-06-24".
+    train_label, test_label: words for the summary, for example "June 24, 2026".
+    prefix: start of the result file names in models/results/.
+    price_cap: drop prices above this in both snapshots (2025 files hold placeholder prices such as $40,000).
+    Returns the summary text.
+    """
     settings = load_settings()
     pricing, market = settings["pricing"], settings["market"]
 
-    june = load_table(TRAIN_SNAPSHOT)
-    september = load_table(TEST_SNAPSHOT)
-    require_same_price_definition(june, september)   # stops if a 2025 price slipped in
+    train_table = load_table(train_name)
+    test_table = load_table(test_name)
+    require_same_price_definition(train_table, test_table)   # stops if two kinds of price would be compared
 
-    # All June short-stay prices, and the cut-offs used to mark extreme prices.
-    train_all = short_stay_rows(june)
+    # All training short-stay prices, and the cut-offs used to mark extreme prices.
+    train_all = short_stay_rows(train_table)
+    test = short_stay_rows(test_table)
+    capped = {"train": 0, "test": 0}
+    if price_cap is not None:                                # placeholder prices: drop them before anything else
+        capped = {"train": int((train_all["price_per_night"] > price_cap).sum()),
+                  "test": int((test["price_per_night"] > price_cap).sum())}
+        train_all = train_all[train_all["price_per_night"] <= price_cap]
+        test = test[test["price_per_night"] <= price_cap]
     _, (cut_low, cut_high) = trim_outliers(train_all, pricing["outlier_low_percentile"],
                                            pricing["outlier_high_percentile"])
-    # Test set: September short-stay prices of listings that also had a June short-stay price.
-    test = short_stay_rows(september)
+    # Test set: short-stay prices of listings that also had a short-stay price in the training snapshot.
     test = test[test["id"].isin(train_all["id"])].reset_index(drop=True)
-    june_price = train_all.set_index("id")["price_per_night"]
+    train_price = train_all.set_index("id")["price_per_night"]
     actual = test["price_per_night"].to_numpy()
-    in_cutoffs = (actual >= cut_low) & (actual <= cut_high)   # test prices inside the June 1st-99th percentile range
+    in_cutoffs = (actual >= cut_low) & (actual <= cut_high)   # test prices inside the training 1st-99th percentile range
 
-    # Hold out each test listing's own June row: split the test listings into folds, and for each fold
-    # train on every other June listing. No method ever sees the listing it is predicting.
+    # Hold out each test listing's own training row: split the test listings into folds, and for each fold
+    # train on every other listing. No method ever sees the listing it is predicting.
     folds = pricing["backtest_folds"]
     rng = np.random.default_rng(pricing["random_seed"])
     test_fold = rng.permutation(len(test)) % folds          # fold number for each test listing
@@ -87,12 +103,12 @@ def main():
                 median, used_fallback = fallback, used_fallback + 1
             predictions["comparable_median"][position] = median
 
-    predictions["last_price"] = test["id"].map(june_price).to_numpy()   # reference only: the listing's own June price
+    predictions["last_price"] = test["id"].map(train_price).to_numpy()   # reference only: the listing's own earlier price
 
-    # Error table: every method on all test listings, and on test prices inside the June cut-offs.
+    # Error table: every method on all test listings, and on test prices inside the training cut-offs.
     rows = []
     for method, predicted in predictions.items():
-        for subset, mask in [("all", np.ones(len(test), bool)), ("within_june_cutoffs", in_cutoffs)]:
+        for subset, mask in [("all", np.ones(len(test), bool)), (cutoff_label, in_cutoffs)]:
             measures = error_measures(actual[mask], predicted[mask])
             if method in ranges:
                 low, high = ranges[method]
@@ -111,22 +127,30 @@ def main():
     by_room = pd.DataFrame(by_room)
 
     RESULTS.mkdir(exist_ok=True)
-    results.to_csv(RESULTS / "backtest_results.csv", index=False)
-    by_room.to_csv(RESULTS / "backtest_by_room_type.csv", index=False)
-    pd.DataFrame({"id": test["id"], "room_type": test["room_type"], "actual": actual,
-                  **{m: np.round(p, 2) for m, p in predictions.items()}}).to_csv(
-        RESULTS / "backtest_predictions.csv", index=False)
+    results.to_csv(RESULTS / (prefix + "_results.csv"), index=False)
+    by_room.to_csv(RESULTS / (prefix + "_by_room_type.csv"), index=False)
+    if write_predictions:   # real prices for every test listing: ignored by git, rebuilt by this script
+        pd.DataFrame({"id": test["id"], "room_type": test["room_type"], "actual": actual,
+                      **{m: np.round(p, 2) for m, p in predictions.items()}}).to_csv(
+            RESULTS / (prefix + "_predictions.csv"), index=False)
 
+    cap_line = []
+    if price_cap is not None:
+        cap_line = ["- Prices above $%s were dropped as placeholders: %d training and %d test short-stay rows"
+                    % (format(price_cap, ","), capped["train"], capped["test"])]
     summary = [
-        "# Pricing backtest: train June 24, 2026 -> test September 19, 2026",
+        "# Pricing backtest: train %s -> test %s" % (train_label, test_label),
         "",
-        "Written by `uv run python -m models.backtest`. Do not edit by hand.",
+        "Written by `uv run python -m %s`. Do not edit by hand." % command,
+        "",
+        "Price definition: `%s`. Never compared with another kind of price." % train_table["price_definition"].iloc[0],
         "",
         "- Held out: test listings were split into %d folds. Each fold was predicted by models and medians trained on"
-        " the other June listings only, so no listing is in its own training data." % folds,
-        "- Training listings per fold (June short stays, extreme prices trimmed): %d to %d" % (min(train_sizes), max(train_sizes)),
-        "- June price cut-offs (1st and 99th percentile): $%.2f and $%.2f" % (cut_low, cut_high),
-        "- Test listings (September short stays that also had a June short-stay price): %d" % len(test),
+        " the other listings only, so no listing is in its own training data." % folds,
+        *cap_line,
+        "- Training listings per fold (short stays, extreme prices trimmed): %d to %d" % (min(train_sizes), max(train_sizes)),
+        "- Training price cut-offs (1st and 99th percentile): $%.2f and $%.2f" % (cut_low, cut_high),
+        "- Test listings (short stays in %s that also had a short-stay price in %s): %d" % (test_label, train_label, len(test)),
         "- Comparable median fell back to the neighbourhood median for %d listings (too few comparables)" % used_fallback,
         "- Price range: %d%% to %d%% quantile of out-of-fold errors" % (pricing["range_low_quantile"] * 100,
                                                                         pricing["range_high_quantile"] * 100),
@@ -141,8 +165,14 @@ def main():
         markdown_table(by_room.round(2)),
         "",
     ]
-    (RESULTS / "backtest_summary.md").write_text("\n".join(summary))
-    print("\n".join(summary))
+    (RESULTS / (prefix + "_summary.md")).write_text("\n".join(summary))
+    return "\n".join(summary)
+
+
+def main():
+    """The 2026 backtest: June 24 -> September 19, 2026."""
+    print(run_backtest(TRAIN_SNAPSHOT, TEST_SNAPSHOT, "June 24, 2026", "September 19, 2026", "backtest",
+                       cutoff_label="within_june_cutoffs"))
 
 
 if __name__ == "__main__":

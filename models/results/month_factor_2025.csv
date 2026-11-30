@@ -1,0 +1,4 @@
+snapshot,listings,month_factor,interval_low,interval_high,slower_month
+"March 11, 2025",3453,0.9348,0.9289,0.9411,True
+"June 17, 2025",3453,1.0839,1.0779,1.0904,False
+"September 22, 2025",3453,0.9829,0.977,0.9876,False
