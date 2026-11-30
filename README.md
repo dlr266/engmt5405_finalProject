@@ -2,8 +2,8 @@
 
 <h1>
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
-<img src="docs/logo.svg" width="440" alt="Airbnb360">
+<source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
+<img src="docs/logo.png" width="440" alt="Airbnb360">
 </picture>
 </h1>
 
