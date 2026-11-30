@@ -35,8 +35,6 @@ https://github.com/user-attachments/assets/1523c23e-6be8-4136-9b9d-f38e3500d0b0
 
 <p><b>The 3-minute demo.</b> If the player does not show, open <a href="docs/demo.mp4">the clip in this repository</a>.</p>
 
-<p>Final project for Cornell ENMGT 5405, Applied Artificial Intelligence for Technical Teams</p>
-
 </div>
 
 ## Quick start
@@ -412,6 +410,8 @@ Note: the system gives advice only. It does not change any listing or make any p
 Each agent is one function, `run(state)`, in its own file.
 
 ## Team
+
+Airbnb360 is the final project of a team of six for Cornell ENMGT 5405, Applied Artificial Intelligence for Technical Teams.
 
 | Member | Built |
 |---|---|
