@@ -6,8 +6,6 @@
 how they compare with nearby listings, what to fix based on guest reviews,<br>
 and whether a property is worth investing in.</b></p>
 
-<p>Advice only. It does not change any listing or make any purchase.</p>
-
 <p>
 <a href="https://github.com/dlr266/engmt5405_finalProject/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/dlr266/engmt5405_finalProject/actions/workflows/tests.yml/badge.svg"></a>
 <img alt="Python 3.11 or newer" src="https://img.shields.io/badge/Python-3.11%2B-334155?logo=python&logoColor=white">
@@ -372,6 +370,8 @@ After a host approves a plan in the dashboard, the weekly report can send it by 
 - **The weekly report has not been shown end to end.** A full scheduled run that sends the email is not verified yet
   (`workflows/WEEKLY_REPORT_SETUP.md`).
 - **One city, one snapshot.** Chicago, September 19, 2026.
+
+Note: the system gives advice only. It does not change any listing or make any purchase.
 
 ## Where things are
 
