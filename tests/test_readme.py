@@ -52,10 +52,11 @@ def test_the_architecture_picture_and_its_drawing_are_both_committed():
 
 def test_every_local_picture_in_an_html_tag_exists():
     # The top of the README uses HTML tags: <img src="docs/dashboard.png">. Web addresses are skipped.
-    # The demo clip is shown the same way: <video src="docs/demo.mp4" poster="docs/dashboard.png">.
-    sources = re.findall(r'<(?:img|video)[^>]*\s(?:src|poster)="([^"]+)"', README)
-    sources += re.findall(r'<video[^>]*\sposter="([^"]+)"', README)
-    local = [source for source in sources if not source.startswith("http")]
+    # The screenshot links to the demo clip: <a href="docs/demo.mp4">. Links inside the page (#...) are skipped.
+    # GitHub removes a <video> tag and everything inside it, so the README must not use one.
+    assert "<video" not in README
+    sources = re.findall(r'<img[^>]*\ssrc="([^"]+)"', README) + re.findall(r'<a[^>]*\shref="([^"]+)"', README)
+    local = [source for source in sources if not source.startswith(("http", "#"))]
     assert "docs/dashboard.png" in local and "docs/demo.mp4" in local
     missing = [source for source in local if not (REPO_ROOT / source).exists()]
     assert missing == [], "README.md shows pictures that are not in the repository: %s" % missing

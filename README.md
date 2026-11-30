@@ -28,9 +28,7 @@ and whether a property is worth investing in.</b></p>
 <a href="#team">Team</a>
 </p>
 
-<video src="docs/demo.mp4" poster="docs/dashboard.png" controls muted width="860">
 <a href="docs/demo.mp4"><img src="docs/dashboard.png" width="860" alt="The Airbnb360 dashboard after one analysis: the market and pricing advice for a demo listing"></a>
-</video>
 
 <p><a href="docs/demo.mp4"><b>▶ Watch the 3-minute demo</b></a> · Cornell ENMGT 5405 Applied AI, final project</p>
 
