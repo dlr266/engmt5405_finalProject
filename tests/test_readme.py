@@ -43,11 +43,15 @@ def test_every_command_in_the_readme_names_a_real_module():
 
 
 def test_the_architecture_picture_and_its_drawing_are_both_committed():
-    pictures = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", README)  # Markdown pictures look like ![words](path)
-    assert "docs/architecture.png" in pictures
-    for path in pictures:
+    # The picture has two files: one for GitHub's light theme and one for its dark theme.
+    shown = re.findall(r'<img[^>]*\ssrc="([^"]+)"', README) + re.findall(r'<source[^>]*\ssrcset="([^"]+)"', README)
+    for path in ("docs/architecture.png", "docs/architecture-dark.png"):
+        assert path in shown
+        assert (REPO_ROOT / path).exists(), "README.md shows a picture that is missing: %s" % path
+    for path in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", README):  # Markdown pictures look like ![words](path)
         assert (REPO_ROOT / path).exists(), "README.md shows a picture that is missing: %s" % path
     assert (REPO_ROOT / "docs" / "architecture.drawio").exists()  # the file to edit when the picture changes
+    assert (REPO_ROOT / "docs" / "make_architecture_images.py").exists()  # makes both files from one export
 
 
 def test_every_local_picture_in_an_html_tag_exists():

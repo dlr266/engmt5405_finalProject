@@ -92,7 +92,12 @@ Every change made after testing is logged with its number before and after in [`
 
 One listing goes through a fixed chain of steps. Each step adds its result to one shared record, called the state.
 
-![Airbnb360 architecture: data, LangGraph workflow, host](docs/architecture.png)
+<p align="center">
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
+<img src="docs/architecture.png" width="830" alt="Airbnb360 architecture: data, LangGraph workflow, host">
+</picture>
+</p>
 
 The diagram shows the weekly report as planned. Its workflow is now in `workflows/`
 (see [Weekly report](#weekly-report-optional)), but a full scheduled run of it has not been shown yet.

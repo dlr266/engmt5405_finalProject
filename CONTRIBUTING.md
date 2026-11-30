@@ -46,5 +46,8 @@ Keep your clone outside iCloud, OneDrive, or Dropbox folders. Synced folders can
 
 ## How to change the architecture drawing
 
-The editable drawing is `docs/architecture.drawio`. Open it at [app.diagrams.net](https://app.diagrams.net),
-change it, and export a new PNG over `docs/architecture.png` (File, Export as, PNG).
+1. The editable drawing is `docs/architecture.drawio`. Open it at [app.diagrams.net](https://app.diagrams.net)
+   and change it.
+2. Export a new PNG over `docs/architecture.png` (File, Export as, PNG).
+3. Run `uv run python docs/make_architecture_images.py`. It makes the background of `docs/architecture.png`
+   see-through and writes `docs/architecture-dark.png`, the version GitHub shows in its dark theme.
