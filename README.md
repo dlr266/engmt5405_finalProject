@@ -36,7 +36,7 @@ https://github.com/user-attachments/assets/1523c23e-6be8-4136-9b9d-f38e3500d0b0
 ## Quick start
 
 You need [git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/).
-No API key and no download are needed for these four commands.
+These four commands need no API key and no data download. Tested on macOS and Linux.
 
 ```
 git clone https://github.com/dlr266/engmt5405_finalProject.git
@@ -58,7 +58,7 @@ Each step answers one question a host would ask.
 - **What should I fix?** The review agent sorts guest complaints into eight categories, each with exact quotes.
 - **Is this property worth investing in?** The investment agent computes monthly cash flow for three occupancy
   scenarios, from numbers the host types in. It also shows a registration flag with links to the official Chicago pages.
-- **Can I trust these numbers?** The checker computes every number read from the data a second time.
+- **Can I trust these numbers?** The checker computes each number from the data a second time and compares the two.
   Its result is PASS, FLAG (a person should look), or FAIL (the run stops).
 - **So what do I do?** The strategy agent combines the advice into one plan, in priority order, for the host to approve.
 
@@ -73,15 +73,16 @@ Three rules hold everywhere:
 These are the headline numbers. The full table is [`evals/results/evaluation_summary.md`](evals/results/evaluation_summary.md).
 
 - **Pricing: the model misses by $103.69 per night on average.** This is on 4,724 listings it had not seen.
-  The neighbourhood median misses by $141.90. The error is still large. The listing's own earlier price misses by
-  $89.13, but a new listing has none.
+  The median miss is 24.3% of the listing's price, so the error is still large. The simplest guess, the
+  neighbourhood median, misses by $141.90. One guess beats the model: the listing's own price three months
+  earlier misses by $89.13. A new listing has no earlier price.
 - **Price range: 78.0% of real prices fall inside the suggested range.** The aim is 80%.
 - **Reviews: an average F1 score of 0.965** over eight complaint categories, on 199 reviews. The lowest category
   scores 0.909. An F1 score runs from 0 to 1. It is high only when the agent misses few complaints and reports few
   that are not there. The reference labels are AI drafts that a person reviewed, not independent ground truth.
 - **Checker: 20 of 20 errors planted on purpose were caught, and 0 of 20 clean results were flagged by mistake.**
-  The checker was adjusted while looking at these 40 cases. On a second set it was never adjusted on, it caught
-  6 of 6 and flagged 0 of 60. That second set is small.
+  The checker was adjusted while looking at these 40 cases. On a second set, which it was never adjusted on,
+  it caught 6 of 6 planted errors and flagged 0 of 60 clean results. Six errors is a small sample.
 - **Whole workflow: 20 of 20 demo listings run without an error.** All 20 end with checker status FLAG, none with PASS.
 
 Every change made after testing is logged with its number before and after in [`docs/eval_changelog.md`](docs/eval_changelog.md).
@@ -132,7 +133,6 @@ graph TD;
 ```
 
 - Each step reads the shared state and fills in its own key (see `docs/contracts.md`).
-- `state["listing"]` is the same dictionary that `get_listing()` returns. A missing value is NaN. Test it with `pd.isna(value)`.
 - If an agent crashes, the run continues. The error goes into `state["errors"]` and the checker reports the missing result.
 - If the checker says FAIL, the run stops before the strategy agent.
 - The workflow calls `run(state)` in each agent file. When an agent changes, nothing in `src/graph/` needs to change.
@@ -140,7 +140,7 @@ graph TD;
 </details>
 
 **How the combined plan is made.** The strategy agent makes no model call and computes no new number. It applies three written rules:
-a result the checker held is not used, a price conflict between the market and pricing agents is settled in favour of the
+a result the checker held back is not used, a price conflict between the market and pricing agents is settled in favour of the
 one with the lower uncertainty, and the advice that is left is listed in a set order. The full rules are in
 [`docs/strategy_rules.md`](docs/strategy_rules.md).
 
@@ -225,7 +225,7 @@ The market agent has no command here. Its comparable sets were reviewed by hand 
 ### Optional steps
 
 <details>
-<summary><b>The API key (optional)</b></summary>
+<summary><b>The API key</b></summary>
 
 Only the review agent calls a language model. Without a key everything still runs, and the tests never need one.
 To see real review findings:
@@ -244,7 +244,7 @@ Never commit `.env`. Git already ignores it.
 </details>
 
 <details>
-<summary><b>Get the full data (optional)</b></summary>
+<summary><b>Get the full data</b></summary>
 
 The sample in `data/sample/` holds the 20 demo listings, their neighbours, and their reviews. It is enough to run
 and test everything. To get every Chicago listing, run one command:
@@ -289,7 +289,7 @@ The checksum of each new file is recorded on its first download.
 </details>
 
 <details>
-<summary><b>Docker (optional)</b></summary>
+<summary><b>Docker</b></summary>
 
 The image holds the code, the locked packages, and the sample data. It needs [Docker](https://docs.docker.com/get-docker/).
 
@@ -338,17 +338,17 @@ After a host approves a plan in the dashboard, the weekly report can send it by 
 
 ## Known limits
 
-A snapshot is one dated download of the Inside Airbnb data.
-
 **The data**
+
+A snapshot is one dated download of the Inside Airbnb data.
 
 - **No real nightly prices.** The public data has no price for each night. A 2026 price is a quote for one sampled
   stay, divided by its nights. The system predicts advertised prices. It does not predict bookings or income.
-- **Never compare 2025 and 2026 prices.** The price field changed meaning between the years. The data pipeline
+- **2025 and 2026 prices cannot be compared.** The price field changed meaning between the years. The data pipeline
   builds each 2025 snapshot into its own table and labels every row with its kind of price (`price_definition`).
   `require_same_price_definition()` stops code that tries to compare the two.
 - **A closed night is not a booking.** The calendar cannot tell a booked night from a night the host blocked.
-- **One city, one snapshot.** Chicago, September 19, 2026.
+- **One city, one snapshot.** The advice is for Chicago and rests on the data of September 19, 2026.
 
 **The models and their evaluation**
 
@@ -359,8 +359,8 @@ A snapshot is one dated download of the Inside Airbnb data.
 - **No holiday or seasonal adjustment.** The pricing agent says so in its assumptions. A month factor from the
   three 2025 snapshots is reported in `models/results/month_factor_2025.md`. The pricing agent does not use it,
   because a 2025 price is another kind of price.
-- **Review scores are not independent accuracy.** The 200 reference labels are AI drafts that a person reviewed
-  (`evals/reviews/human_evaluation/summary.md`).
+- **The review scores are not an independent accuracy measure.** The 200 reference labels are AI drafts that a
+  person reviewed. 199 were scored and 1 was left out (`evals/reviews/human_evaluation/summary.md`).
 - **The market and investment agents have no measured evaluation** (`evals/results/evaluation_summary.md`).
   The market agent's comparable sets were reviewed by hand for the 20 demo listings on the sample data:
   13 reasonable with limitations, 5 with insufficient evidence, 2 unsuitable for a direct price comparison
@@ -420,5 +420,5 @@ Notes on the sample are in `data/sample/README.md`.
 
 - **AI in the product.** The review agent sends guest comments to Claude Haiku 5.5 (`claude-haiku-5-5`) through the Claude API.
   The pricing agent uses a gradient boosting model trained on the listings data. No other step uses a model.
-- **AI used to build the project.** Every member used AI coding tools. Each member's tools, models, and what they
+- **AI used to build the project.** Every member used AI tools. Each member's tools, models, and what they
   were used for are listed in [`AI_USE.md`](AI_USE.md).

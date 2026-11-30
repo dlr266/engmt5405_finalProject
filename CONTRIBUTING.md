@@ -29,6 +29,8 @@ Rules for all code:
 5. Edit only your own files. To change a shared file, ask David.
 6. Never compare 2025 prices with 2026 prices. The price field changed meaning.
 
+`state["listing"]` is the same dictionary that `get_listing()` returns. A missing value is NaN. Test it with `pd.isna(value)`.
+
 ## How to hand in work
 
 1. Find your task in [Issues](https://github.com/dlr266/engmt5405_finalProject/issues) or on the
