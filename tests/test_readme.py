@@ -43,8 +43,36 @@ def test_every_command_in_the_readme_names_a_real_module():
 
 
 def test_the_architecture_picture_and_its_drawing_are_both_committed():
-    pictures = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", README)  # Markdown pictures look like ![words](path)
-    assert "docs/architecture.png" in pictures
-    for path in pictures:
+    # The picture has two files: one for GitHub's light theme and one for its dark theme.
+    shown = re.findall(r'<img[^>]*\ssrc="([^"]+)"', README) + re.findall(r'<source[^>]*\ssrcset="([^"]+)"', README)
+    for path in ("docs/architecture.png", "docs/architecture-dark.png"):
+        assert path in shown
+        assert (REPO_ROOT / path).exists(), "README.md shows a picture that is missing: %s" % path
+    for path in re.findall(r"!\[[^\]]*\]\(([^)]+)\)", README):  # Markdown pictures look like ![words](path)
         assert (REPO_ROOT / path).exists(), "README.md shows a picture that is missing: %s" % path
     assert (REPO_ROOT / "docs" / "architecture.drawio").exists()  # the file to edit when the picture changes
+    assert (REPO_ROOT / "docs" / "make_architecture_images.py").exists()  # makes both files from one export
+
+
+def test_every_local_picture_in_an_html_tag_exists():
+    # The top of the README uses HTML tags: <img src="docs/dashboard.png">. Web addresses are skipped.
+    # The screenshot links to the demo clip: <a href="docs/demo.mp4">. Links inside the page (#...) are skipped.
+    # GitHub removes a <video> tag and everything inside it, so the README must not use one.
+    assert "<video" not in README
+    # The logo has a second file for dark mode: <source srcset="docs/logo-dark.svg">.
+    sources = re.findall(r'<img[^>]*\ssrc="([^"]+)"', README) + re.findall(r'<a[^>]*\shref="([^"]+)"', README)
+    sources += re.findall(r'<source[^>]*\ssrcset="([^"]+)"', README)
+    local = [source for source in sources if not source.startswith(("http", "#"))]
+    assert "docs/dashboard.png" in local and "docs/demo.mp4" in local
+    assert "docs/logo.svg" in local and "docs/logo-dark.svg" in local
+    missing = [source for source in local if not (REPO_ROOT / source).exists()]
+    assert missing == [], "README.md shows pictures that are not in the repository: %s" % missing
+
+
+def test_the_readme_links_to_files_that_exist():
+    # Markdown links to files in this repository look like [words](docs/contracts.md).
+    targets = re.findall(r"(?<!!)\[[^\]]*\]\(([^)#][^)]*)\)", README)
+    local = [target for target in targets if not target.startswith(("http", "mailto:"))]
+    assert "CONTRIBUTING.md" in local and "docs/strategy_rules.md" in local
+    missing = [target for target in local if not (REPO_ROOT / target).exists()]
+    assert missing == [], "README.md links to files that are not in the repository: %s" % missing
