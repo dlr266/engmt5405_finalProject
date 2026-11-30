@@ -64,7 +64,7 @@ Each step answers one question a host would ask.
 | What should I charge? | Pricing | A nightly price range, with a weekday and a weekend estimate |
 | What should I fix? | Reviews | Guest complaints sorted into eight categories, each with exact quotes |
 | Is this property worth investing in? | Investment | Monthly cash flow for three occupancy scenarios, and a registration flag |
-| Can I trust these numbers? | Checker | PASS, FLAG, or FAIL after every observed number is recomputed from the data |
+| Can I trust these numbers? | Checker | Every number read from the data is computed again. The result is PASS, FLAG (a person should look), or FAIL (the run stops) |
 | So what do I do? | Strategy | One combined plan, in priority order, for the host to approve |
 
 Three rules hold everywhere:
@@ -105,7 +105,7 @@ The diagram shows the weekly report as planned. Its workflow is now in `workflow
 | Pricing agent | Suggests a nightly price range, with a weekday and a weekend estimate. | AI: a gradient boosting model (scikit-learn) trained on the listings data |
 | Review agent | Sorts guest comments into eight complaint categories and a sentiment. Python checks every quote against the review text and does all the counting. | AI: Claude Haiku 5.5 |
 | Investment agent | Computes monthly cash flow for three occupancy scenarios from numbers the host types in. Shows a registration flag with links to the official Chicago pages. | Python |
-| Checker | Recomputes every observed number from the data and returns PASS, FLAG, or FAIL. | Python |
+| Checker | Computes every number read from the data a second time and returns PASS, FLAG, or FAIL. | Python |
 | Strategy agent | Combines the advice into one plan with three written rules. It makes no model call and computes no new number. | Python |
 | Dashboard | Shows each agent's advice, its evidence, the checker status, and the plan. | Python (Streamlit) |
 | Host approval | The host ticks a box and presses a button. Only then is the plan saved as approved. | Human |
