@@ -148,6 +148,7 @@ More detail:
 - Every table and column, with data quality notes: [`docs/data_quality_report.md`](docs/data_quality_report.md)
 - Each change made after testing, with the number before and after: [`docs/eval_changelog.md`](docs/eval_changelog.md)
 - A hand review of the comparable listings chosen for each of the 20 demo listings: [`docs/market_validation.md`](docs/market_validation.md)
+- The Chicago registration rules with their official sources, and how the cash flows change with each input: [`docs/investment_compliance_sensitivity.md`](docs/investment_compliance_sensitivity.md)
 - The log of a clean clone that followed this file step by step: [`docs/clean_install_check.md`](docs/clean_install_check.md)
 
 ## Run it
@@ -368,8 +369,10 @@ A snapshot is one dated download of the Inside Airbnb data.
 **The product**
 
 - **Investment assumptions are placeholders.** The occupancy and expense values in `config/decisions.toml` have
-  no source yet. The cash flows are scenarios, not forecasts.
-- **Registration flags are information, not legal advice.**
+  no source yet. The cash flows are scenarios, not forecasts. `docs/investment_compliance_sensitivity.md` shows
+  how they move when one input changes.
+- **Registration flags are information, not legal advice.** The rules behind them, with their official sources,
+  are in the same file.
 - **The weekly report has not been shown end to end.** A full scheduled run that sends the email is not verified yet
   (`workflows/WEEKLY_REPORT_SETUP.md`).
 
