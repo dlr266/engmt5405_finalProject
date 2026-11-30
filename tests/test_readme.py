@@ -55,9 +55,12 @@ def test_every_local_picture_in_an_html_tag_exists():
     # The screenshot links to the demo clip: <a href="docs/demo.mp4">. Links inside the page (#...) are skipped.
     # GitHub removes a <video> tag and everything inside it, so the README must not use one.
     assert "<video" not in README
+    # The logo has a second file for dark mode: <source srcset="docs/logo-dark.svg">.
     sources = re.findall(r'<img[^>]*\ssrc="([^"]+)"', README) + re.findall(r'<a[^>]*\shref="([^"]+)"', README)
+    sources += re.findall(r'<source[^>]*\ssrcset="([^"]+)"', README)
     local = [source for source in sources if not source.startswith(("http", "#"))]
     assert "docs/dashboard.png" in local and "docs/demo.mp4" in local
+    assert "docs/logo.svg" in local and "docs/logo-dark.svg" in local
     missing = [source for source in local if not (REPO_ROOT / source).exists()]
     assert missing == [], "README.md shows pictures that are not in the repository: %s" % missing
 

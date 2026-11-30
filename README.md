@@ -1,6 +1,11 @@
 <div align="center">
 
-<h1>Airbnb360</h1>
+<h1>
+<picture>
+<source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+<img src="docs/logo.svg" width="440" alt="Airbnb360">
+</picture>
+</h1>
 
 <p><b>A team of AI agents that helps short-term rental hosts in Chicago decide what to charge,<br>
 how they compare with nearby listings, what to fix based on guest reviews,<br>
