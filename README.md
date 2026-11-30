@@ -58,6 +58,7 @@ More detail:
 - The model prompts: [`docs/prompts.md`](docs/prompts.md)
 - Every table and column, with data quality notes: [`docs/data_quality_report.md`](docs/data_quality_report.md)
 - Each change made after testing, with the number before and after: [`docs/eval_changelog.md`](docs/eval_changelog.md)
+- A hand review of the comparable listings chosen for each of the 20 demo listings: [`docs/market_validation.md`](docs/market_validation.md)
 - The log of a clean clone that followed this file step by step: [`docs/clean_install_check.md`](docs/clean_install_check.md)
 
 ## Set up (about five minutes)
@@ -233,9 +234,11 @@ Each evaluation is one command. The results are committed, so you can read them 
 | One table for the whole project | `uv run python -m evals.summary_table` | nothing | `evals/results/evaluation_summary.md` |
 | Pricing backtest: June 2026 prices predict September 2026 prices | `uv run python -m models.backtest` | full data | `models/results/backtest_summary.md` |
 | Weekend adjustment and nightly rate table | `uv run python -m models.weekend` | full data | `models/results/weekend_adjustment.md` |
+| Month factor from the 2025 snapshots, and two 2025 backtests (March to June, June to September) | `uv run python -m models.backtest_2025` | full data | `models/results/month_factor_2025.md` |
 | Review agent against the labeled reviews | `uv run python -m evals.score_reviews --labels data/labels/review_labels_consensus.csv` | nothing | `evals/reviews/human_evaluation/summary.md` |
 
 More on the review evaluation is in `evals/reviews/README.md`. More on the checker test set is in `evals/README.md`.
+The market agent has no command here. Its comparable sets were reviewed by hand in `docs/market_validation.md`.
 
 ## Docker (optional)
 
@@ -290,7 +293,9 @@ Environment variables (all optional):
   against $141.90 for the neighbourhood median (`models/results/backtest_summary.md`).
 - **The weekend estimate may be too high.** The model prices a full weekend stay 48.7% above a full weekday stay.
   Hand-collected December prices for 11 demo listings show about 10% (`models/results/weekend_adjustment.md`).
-- **No holiday or seasonal adjustment.** The pricing agent says so in its assumptions.
+- **No holiday or seasonal adjustment.** The pricing agent says so in its assumptions. A month factor from the
+  three 2025 snapshots is reported in `models/results/month_factor_2025.md`. The pricing agent does not use it,
+  because a 2025 price is another kind of price.
 - **Review scores are not independent accuracy.** The 200 reference labels are AI drafts that a person reviewed
   (`evals/reviews/human_evaluation/summary.md`).
 - **Every demo listing ends with checker status FLAG, none with PASS.** A FLAG means the numbers check out but a
@@ -299,7 +304,10 @@ Environment variables (all optional):
   no source yet. The cash flows are scenarios, not forecasts.
 - **Registration flags are information, not legal advice.**
 - **A closed night is not a booking.** The calendar cannot tell a booked night from a night the host blocked.
-- **The market and investment agents have no recorded evaluation yet** (`evals/results/evaluation_summary.md`).
+- **The market and investment agents have no measured evaluation** (`evals/results/evaluation_summary.md`).
+  The market agent's comparable sets were reviewed by hand for the 20 demo listings on the sample data:
+  13 reasonable with limitations, 5 with insufficient evidence, 2 unsuitable for a direct price comparison
+  (`docs/market_validation.md`). That review is a judgment, not an accuracy score.
 - **The weekly report has not been shown end to end.** A full scheduled run that sends the email is not verified yet
   (`workflows/WEEKLY_REPORT_SETUP.md`).
 - **One city, one snapshot.** Chicago, September 19, 2026.
@@ -309,7 +317,7 @@ Environment variables (all optional):
 | Path | Owner | What it holds |
 |---|---|---|
 | `docs/contracts.md` | David Reeves | **Read this first.** What every agent takes in and returns. |
-| `docs/` | David Reeves | Architecture drawing, prompts, data report, evaluation changelog, clean-install check |
+| `docs/` | David Reeves | Architecture drawing, prompts, data report, evaluation changelog, comparable-set review, clean-install check |
 | `config/decisions.toml` | one section per owner | Tunable settings. Do not hard-code these values. |
 | `src/common/` | David Reeves | Shared helpers: contract, state, settings, data loader, Claude API helper |
 | `src/data_pipeline/` | David Reeves | Download and cleaning scripts |
@@ -362,13 +370,16 @@ Rules for all code:
    [task board](https://github.com/users/dlr266/projects/1).
 2. Make your own branch, named after your task: `git checkout -b market-agent`
 3. Push your branch and open a pull request. Write `Closes #` and the issue number in the description.
-4. Tests must pass. One teammate approves. The issue closes when the pull request merges.
+   For a shared issue with tick boxes, write `Refs #` instead, so the merge does not close it for everyone.
+4. Ask David for a review: pick `dlr266` under "Reviewers" on the right side of the pull request.
+   Tests must pass. An issue named with `Closes #` closes when the pull request merges.
 5. Add the AI tools you used to `AI_USE.md`.
 
 ## Data credit
 
 Inside Airbnb, Chicago, snapshots of September 19, 2026 and June 24, 2026 ([insideairbnb.com](https://insideairbnb.com/get-the-data/)),
-licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Sources and checksums are in `data/manifest.json`.
+licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three 2025 snapshots (March 11, June 17, and September 22, 2025)
+are used only for the 2025 backtests and the month factor. Sources and checksums are in `data/manifest.json`.
 Notes on the sample are in `data/sample/README.md`.
 
 - Reviewer names and reviewer IDs are removed when the data is cleaned. Host names are not kept.
