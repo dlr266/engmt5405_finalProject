@@ -28,9 +28,9 @@ and whether a property is worth investing in.</b></p>
 <a href="#team">Team</a>
 </p>
 
-<a href="docs/demo.mp4"><img src="docs/dashboard.png" width="860" alt="The Airbnb360 dashboard after one analysis: the market and pricing advice for a demo listing"></a>
+https://github.com/user-attachments/assets/1523c23e-6be8-4136-9b9d-f38e3500d0b0
 
-<p><a href="docs/demo.mp4"><b>▶ Watch the 3-minute demo</b></a></p>
+<p><b>The 3-minute demo.</b> If the player does not show, open <a href="docs/demo.mp4">the clip in this repository</a>.</p>
 
 <p>Final project for Cornell ENMGT 5405, Applied Artificial Intelligence for Technical Teams</p>
 
@@ -181,6 +181,8 @@ uv run streamlit run app/dashboard.py
 ```
 
 Your browser opens `http://localhost:8501`. Stop the dashboard with Ctrl+C in the terminal.
+
+<p align="center"><img src="docs/dashboard.png" width="760" alt="The Airbnb360 dashboard after one analysis: the market and pricing advice for a demo listing"></p>
 
 1. Pick one of the 20 demo listings.
 2. Optional: type a purchase price and loan terms in the left bar to get the three cash flow scenarios.
