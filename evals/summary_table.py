@@ -11,10 +11,14 @@ It writes evals/results/evaluation_summary.md and evals/results/evaluation_summa
 Sources it reads:
 - pricing: models/results/backtest_results.csv (Narain's backtest)
 - reviews: evals/reviews/human_evaluation/summary.json and per_category.csv (Xinrui's scoring)
+- pricing, 2025 periods: models/results/backtest_2025_mar_jun_results.csv and backtest_2025_jun_sep_results.csv
 - checker: evals.checker_eval (the checker test set, issue #19)
+- market: docs/market_validation.md (Jiwon's review of the 20 demo comparable sets)
+- investment: docs/investment_compliance_sensitivity.md (Kezia's sensitivity table and rule review, F3)
 - whole workflow: runs every demo listing through the graph on the sample data
 """
 import json
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -64,6 +68,34 @@ def pricing_rows():
     return rows
 
 
+PRICING_2025 = [("mar_jun", "March 2025 prices predict June 2025 prices"),
+                ("jun_sep", "June 2025 prices predict September 2025 prices")]
+
+
+def pricing_2025_rows():
+    """The same held-out backtest on two 2025 periods, so the 2026 result is not the only one."""
+    rows = []
+    for period, text in PRICING_2025:
+        source = "models/results/backtest_2025_%s_results.csv" % period
+        path = ROOT / source
+        if not path.exists():
+            continue
+        table = pd.read_csv(path)
+        table = table[table["test_set"] == "all"].set_index("method")
+        if "gradient_boosting" not in table.index:
+            continue
+        best = table.loc["gradient_boosting"]
+        baseline = table.loc["neighbourhood_median"] if "neighbourhood_median" in table.index else None
+        rows.append(row("Pricing", "Mean absolute error, 2025 %s, USD per night" % period.replace("_", " to ")
+                        .replace("mar", "March").replace("jun", "June").replace("sep", "September"),
+                        "$%.2f" % best["mae"],
+                        "$%.2f for the neighbourhood median" % baseline["mae"] if baseline is not None else "",
+                        source, "%s, %d listings. Range coverage %.1f%%.%s" % (
+                            text, int(best["n"]), best["range_coverage_pct"], last_price_note(table).replace(
+                                "June price", "earlier price"))))
+    return rows
+
+
 def review_rows():
     folder = ROOT / "evals" / "reviews" / "human_evaluation"
     source = "evals/reviews/human_evaluation/"
@@ -108,9 +140,63 @@ def checker_rows():
 
 
 def placeholder_rows(name, agent):
-    """Market and investment have no evaluation file yet. Say so instead of leaving them out."""
+    """A module with no evaluation file says so instead of being left out."""
     return [row(name, "Evaluation", NOT_YET, "", "src/agents/%s.py" % agent,
                 "Add its result here when the owner records one")]
+
+
+def market_rows():
+    """Jiwon's review sorts each demo listing's comparable set into one of three judgments."""
+    source = "docs/market_validation.md"
+    path = ROOT / source
+    if not path.exists():
+        return placeholder_rows("Market", "market")
+    text = path.read_text()
+    counts = {}
+    for key, pattern in [("reasonable", r"(\d+) sets are reasonable"), ("insufficient", r"(\d+) sets have insufficient"),
+                         ("unsuitable", r"(\d+) sets are unsuitable")]:
+        found = re.search(pattern, text)
+        if found:
+            counts[key] = int(found.group(1))
+    if len(counts) < 3:
+        return placeholder_rows("Market", "market")
+    total = sum(counts.values())
+    return [row("Market", "Comparable sets judged usable for market context",
+                "%d of %d" % (counts["reasonable"], total),
+                "%d insufficient, %d unsuitable for direct comparison" % (counts["insufficient"], counts["unsuitable"]),
+                source, "A judgment assisted by ChatGPT on the demo listings, not an accuracy score")]
+
+
+def money(text):
+    return float(text.replace("$", "").replace(",", "").replace("+", "").strip())
+
+
+def investment_rows():
+    """Kezia's one-at-a-time sensitivity table and her review of the registration rules."""
+    source = "docs/investment_compliance_sensitivity.md"
+    path = ROOT / source
+    if not path.exists():
+        return placeholder_rows("Investment", "investment")
+    lines = path.read_text().splitlines()
+    cases = {}
+    for line in lines:
+        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
+        if len(cells) == 4 and re.fullmatch(r"[-+]?\$[\d,.]+", cells[2].replace("**", "")):
+            cases[cells[0].replace("**", "")] = [money(cell.replace("**", "")) for cell in cells[1:]]
+    if "Baseline" not in cases:
+        return placeholder_rows("Investment", "investment")
+    base = cases["Baseline"][1]
+    others = [values[1] for name, values in cases.items() if name != "Baseline"]
+    rules = sum(1 for line in lines if line.startswith("| **") and "informational" in line)
+    rows = [row("Investment", "Modeled monthly cash flow, base case", "%s$%.2f" % ("-" if base < 0 else "+", abs(base)),
+                "%s to %s when one input changes" % tuple(("-" if v < 0 else "+") + "$%.2f" % abs(v)
+                                                          for v in (min(others), max(others))),
+                source, "Example listing, assumed 58%% occupancy, %d one-at-a-time input changes. A scenario, not booking income"
+                % len(others))]
+    if rules:
+        rows.append(row("Investment", "Chicago rules shown with an official link", "%d of %d marked informational" % (
+            rules, rules), "", source, "Does not check the City registry or the exact address"))
+    return rows
 
 
 def workflow_rows():
@@ -142,8 +228,8 @@ def workflow_rows():
 # ----- the table -----------------------------------------------------------------------
 
 def build():
-    rows = (pricing_rows() + review_rows() + checker_rows() + placeholder_rows("Market", "market")
-            + placeholder_rows("Investment", "investment") + workflow_rows())
+    rows = (pricing_rows() + pricing_2025_rows() + review_rows() + checker_rows() + market_rows()
+            + investment_rows() + workflow_rows())
     return pd.DataFrame(rows)
 
 
