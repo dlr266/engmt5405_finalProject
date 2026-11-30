@@ -29,6 +29,8 @@ Rules for all code:
 5. Edit only your own files. To change a shared file, ask David.
 6. Never compare 2025 prices with 2026 prices. The price field changed meaning.
 
+`state["listing"]` is the same dictionary that `get_listing()` returns. A missing value is NaN. Test it with `pd.isna(value)`.
+
 ## How to hand in work
 
 1. Find your task in [Issues](https://github.com/dlr266/engmt5405_finalProject/issues) or on the
@@ -50,4 +52,8 @@ Keep your clone outside iCloud, OneDrive, or Dropbox folders. Synced folders can
    and change it.
 2. Export a new PNG over `docs/architecture.png` (File, Export as, PNG).
 3. Run `uv run python docs/make_architecture_images.py`. It makes the background of `docs/architecture.png`
-   see-through and writes `docs/architecture-dark.png`, the version GitHub shows in its dark theme.
+   see-through (for the report and slides) and writes `docs/architecture-dark.png`, the dark card the README shows.
+
+The README shows one picture for both GitHub themes. Do not use a `<picture>` tag: the GitHub phone app shows a
+broken picture for it. The logo files are `docs/banner.png` (the README header), `docs/logo.png`,
+`docs/logo-dark.png`, and the SVG sources `docs/logo.svg` and `docs/logo-dark.svg`.
