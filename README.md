@@ -1,18 +1,12 @@
 <div align="center">
 
-<h1>
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.png">
-<img src="docs/logo.png" width="440" alt="Airbnb360">
-</picture>
-</h1>
+<img src="docs/banner.png" width="830" alt="Airbnb360">
 
-<p><b>A team of AI agents that helps short-term rental hosts in Chicago decide what to charge,<br>
-how they compare with nearby listings, what to fix based on guest reviews,<br>
+<p><b>A team of AI agents that helps short-term rental hosts in Chicago decide what to charge,
+how they compare with nearby listings, what to fix based on guest reviews,
 and whether a property is worth investing in.</b></p>
 
 <p>
-<a href="https://github.com/dlr266/engmt5405_finalProject/actions/workflows/tests.yml"><img alt="tests" src="https://github.com/dlr266/engmt5405_finalProject/actions/workflows/tests.yml/badge.svg"></a>
 <img alt="Python 3.11 or newer" src="https://img.shields.io/badge/Python-3.11%2B-334155?logo=python&logoColor=white">
 <img alt="LangGraph" src="https://img.shields.io/badge/workflow-LangGraph-334155">
 <img alt="scikit-learn" src="https://img.shields.io/badge/pricing-scikit--learn-334155?logo=scikitlearn&logoColor=white">
@@ -31,9 +25,11 @@ and whether a property is worth investing in.</b></p>
 <a href="#team">Team</a>
 </p>
 
+<p><b>Watch the 3-minute demo</b></p>
+
 https://github.com/user-attachments/assets/1523c23e-6be8-4136-9b9d-f38e3500d0b0
 
-<p><b>The 3-minute demo.</b> If the player does not show, open <a href="docs/demo.mp4">the clip in this repository</a>.</p>
+<p>If no player shows above, open <a href="docs/demo.mp4">the clip in this repository</a>.</p>
 
 </div>
 
@@ -94,12 +90,7 @@ Every change made after testing is logged with its number before and after in [`
 
 One listing goes through a fixed chain of steps. Each step adds its result to one shared record, called the state.
 
-<p align="center">
-<picture>
-<source media="(prefers-color-scheme: dark)" srcset="docs/architecture-dark.png">
-<img src="docs/architecture.png" width="830" alt="Airbnb360 architecture: data, LangGraph workflow, host">
-</picture>
-</p>
+<p align="center"><img src="docs/architecture-dark.png" width="830" alt="Airbnb360 architecture: data, LangGraph workflow, host"></p>
 
 The diagram shows the weekly report as planned. Its workflow is now in `workflows/`
 (see [Weekly report](#weekly-report-optional)), but a full scheduled run of it has not been shown yet.
