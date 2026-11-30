@@ -48,3 +48,21 @@ def test_the_architecture_picture_and_its_drawing_are_both_committed():
     for path in pictures:
         assert (REPO_ROOT / path).exists(), "README.md shows a picture that is missing: %s" % path
     assert (REPO_ROOT / "docs" / "architecture.drawio").exists()  # the file to edit when the picture changes
+
+
+def test_every_local_picture_in_an_html_tag_exists():
+    # The top of the README uses HTML tags: <img src="docs/dashboard.png">. Web addresses are skipped.
+    sources = re.findall(r'<img[^>]*\ssrc="([^"]+)"', README)
+    local = [source for source in sources if not source.startswith("http")]
+    assert "docs/dashboard.png" in local
+    missing = [source for source in local if not (REPO_ROOT / source).exists()]
+    assert missing == [], "README.md shows pictures that are not in the repository: %s" % missing
+
+
+def test_the_readme_links_to_files_that_exist():
+    # Markdown links to files in this repository look like [words](docs/contracts.md).
+    targets = re.findall(r"(?<!!)\[[^\]]*\]\(([^)#][^)]*)\)", README)
+    local = [target for target in targets if not target.startswith(("http", "mailto:"))]
+    assert "CONTRIBUTING.md" in local and "docs/strategy_rules.md" in local
+    missing = [target for target in local if not (REPO_ROOT / target).exists()]
+    assert missing == [], "README.md links to files that are not in the repository: %s" % missing
