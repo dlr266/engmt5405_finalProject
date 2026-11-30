@@ -4,6 +4,71 @@ The test for task F9 (issue #49): "A clean clone installs and runs by following 
 
 This file is that log. Each check is one section. Add a new section for each new check, newest first.
 
+## Check 2. Linux, no API key. November 30, 2026
+
+This check repeats Check 1 after the README was rewritten (pull requests #92, #93 and #94) and after the 2025 data was added (#85, #87).
+
+- **Who ran it:** Claude (Claude Fable 5.2), in David Reeves's daily check. No person watched it.
+- **Machine:** a cloud computer with Ubuntu 24.04 (x86_64), uv 0.11.32, Python 3.13.18.
+- **Code:** a fresh `git clone`, then the branch `readme-course-line` (pull request #94), commit `54e1e08`. That is `main` at `7ca4833` plus the newest README.
+  Every command in that README is also in the README on `main`, word for word.
+- **Clean state:** an empty home folder, so nothing was left over from earlier runs. No `.env` file and no API key.
+- **Not clean:** uv already had the packages in its download cache, so `uv sync` took 2 seconds. A first install takes longer.
+
+Every command below is copied from `README.md`. Nothing else was needed to make it run.
+
+| # | README section | Command | Result | Seconds |
+|---|---|---|---|---|
+| 1 | Quick start | `git clone ...` | Cloned. | under 1 |
+| 2 | Quick start | `uv sync` | Installed every package from `uv.lock`. | 2 |
+| 3 | Run the tests and the evaluations | `uv run pytest` | `234 passed` (`main` without #94 gives `233 passed`) | 28 |
+| 4 | Run one listing | `uv run python -m src.graph.run 31630602` | Printed four agent results, the checker status FLAG, a plan with 4 items, and `errors: none`. | 2 |
+| 5 | Run one listing | `uv run python -m src.graph.run 31630602 --json > result.json` | The file is valid JSON. Checker FLAG, a plan with 4 items. | 3 |
+| 6 | Optional steps | `uv run python -m src.common.llm` | `mode: fake`, as expected with no key. | 1 |
+| 7 | Weekly report | `uv run python -m workflows.weekly_report_preview` | "no human-approved recommendations to send", as expected before any approval. | under 1 |
+| 8 | Run the tests and the evaluations | `uv run python -m evals.checker_eval` | 20 of 20 planted errors caught. 0 of 20 clean results flagged. Held out: 6 of 6 and 0 of 60. | 5 |
+| 9 | Run the tests and the evaluations | `uv run python -m evals.summary_table` | Wrote the same table that is committed. | 9 |
+| 10 | Run the tests and the evaluations | `uv run python -m evals.score_reviews --labels data/labels/review_labels_consensus.csv` | Wrote the same files that are committed. | under 1 |
+| 11 | Quick start, Run the dashboard | `uv run streamlit run app/dashboard.py` | See "The dashboard" below. | 10 |
+| 12 | Weekly report | `uv run python -m workflows.weekly_report_preview` | After the approval in step 11, the preview shows that listing with its four plan lines and six flags. | under 1 |
+| 13 | Optional steps | `uv run python -m src.data_pipeline.build` | Downloaded 92 MB (9 files from 5 snapshots). Every checksum matched. Wrote 284 MB to `data/curated/`: 8,695 listings, 566,654 reviews, 3,173,676 calendar rows, and the three 2025 tables (8,748, 8,604 and 8,660 listings). `docs/data_quality_report.md` came out the same as the committed file. | 12 |
+| 14 | Optional steps | `uv run python -m src.graph.run 31630602 --data curated` | Checker FLAG, a plan with 4 items, `errors: none`. | 11 |
+| 15 | Run the tests and the evaluations | `uv run python -m models.backtest` | Same summary as committed. See note 2. | 35 |
+| 16 | Run the tests and the evaluations | `uv run python -m models.weekend` | Wrote the same files that are committed. | 20 |
+| 17 | Run the tests and the evaluations | `uv run python -m models.backtest_2025` | Same summaries and the same month factor file as committed. See note 2. | 60 |
+
+### The dashboard
+
+The dashboard was started with the README command and used through a browser with no screen (Playwright, Chromium).
+
+- The health address `/_stcore/health` answered `ok`.
+- The page title was "Airbnb360 | Chicago host advisor" and the "Advisory only" notice was shown.
+- Listing 31630602 was run on the sample data with a purchase price of 300000, 20% down, 6% interest, 30 years, and 150 fixed monthly costs.
+- The page showed "Checker: FLAG", the plan with 4 items, and the table of three occupancy scenarios
+  (cash flow per month: -436.78, -103.93 and 203.3).
+- The approve button was off until the box was ticked. After the tick and the click, the page said
+  "Approved report saved locally", and one file was in `~/.airbnb360/approved`.
+
+### Notes
+
+1. After step 8, `evals/results/checker_eval_cases.csv` still differs from the committed file in one row (`planted_01`),
+   as in Check 1. The four rates are the same. The file needs one rerun and commit by its owner.
+2. After steps 15 and 17, four result files differ from the committed ones in a few rows, from the 12th digit on:
+   `models/results/backtest_results.csv`, `backtest_2025_mar_jun_results.csv`, `backtest_2025_mar_jun_by_room_type.csv`
+   and `backtest_2025_jun_sep_results.csv`. This is rounding noise between computers.
+   Every summary file (`.md`) in `models/results/` came out the same as the committed one.
+
+### Not checked in this run
+
+- **Real model answers.** There was no API key, so the review agent gave its offline answer. The README's live check
+  (`mode: live`) was not run.
+- **Docker.** This machine has no Docker service. GitHub builds the image and runs the tests, one listing, and the
+  dashboard inside it on every pull request (`.github/workflows/tests.yml`).
+- **macOS and Windows.** Only Linux was used.
+- **The n8n workflow.** n8n was not installed. Only the text preview was run.
+- **A first download of the packages.** They came from uv's cache.
+- **The pictures and the video in the README.** They are checked on GitHub, not by this run.
+
 ## Check 1. Linux, no API key. November 25, 2026
 
 - **Who ran it:** Claude (Claude Fable 5.2), in David Reeves's daily check. No person watched it.
