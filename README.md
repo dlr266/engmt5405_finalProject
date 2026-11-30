@@ -56,7 +56,7 @@ The full steps are under [Run it](#run-it).
 
 ## What it does
 
-A host asks four questions. One agent answers each. A checker recomputes the numbers, and the host approves the plan by hand.
+Each step answers one question a host would ask.
 
 | The host asks | Agent | What comes back |
 |---|---|---|
@@ -79,42 +79,43 @@ These are the headline numbers. The full table is [`evals/results/evaluation_sum
 
 | Part | Result | Compared with | Read it with this in mind |
 |---|---|---|---|
-| Pricing | Misses by **$103.69** per night on average, on 4,724 held-out listings | $141.90 for the neighbourhood median | The error is still large. The listing's own earlier price misses by $89.13, but a new listing has none. |
+| Pricing | Misses by **$103.69** per night on average, on 4,724 listings the model had not seen | $141.90 for the neighbourhood median | The error is still large. The listing's own earlier price misses by $89.13, but a new listing has none. |
 | Pricing range | **78.0%** of real prices fall inside the suggested range | The aim is 80% | |
-| Reviews | **0.965** average F1 over eight complaint categories, on 199 reviews | Lowest category 0.909 | The reference labels are AI drafts that a person reviewed. They are not independent ground truth. |
-| Checker | **20 of 20** planted errors caught, **0 of 20** clean results flagged by mistake | Held out: 6 of 6 caught, 0 of 60 flagged | The checker was fixed while looking at the first 40 cases. The held-out set is small. |
+| Reviews | **0.965** average F1 score over eight complaint categories, on 199 reviews | Lowest category 0.909 | The reference labels are AI drafts that a person reviewed. They are not independent ground truth. |
+| Checker | **20 of 20** errors planted on purpose were caught, and **0 of 20** clean results were flagged by mistake | On a second set it was never adjusted on: 6 of 6 caught, 0 of 60 flagged | The checker was adjusted while looking at the first 40 cases. The second set is small. |
 | Whole workflow | **20 of 20** demo listings run without an error | | All 20 end with checker status FLAG, none with PASS. |
 
+An F1 score runs from 0 to 1. It is high only when the agent misses few complaints and reports few that are not there.
 Every change made after testing is logged with its number before and after in [`docs/eval_changelog.md`](docs/eval_changelog.md).
 
 ## How it works
 
-One listing goes through a fixed chain of steps. Each step adds its result to one shared record (the "state").
-A checker recomputes the numbers before anything reaches the host. The host approves a plan by hand.
+One listing goes through a fixed chain of steps. Each step adds its result to one shared record, called the state.
 
 ![Airbnb360 architecture: data, LangGraph workflow, host](docs/architecture.png)
 
-The editable drawing is `docs/architecture.drawio`. Open it at [app.diagrams.net](https://app.diagrams.net),
-change it, and export a new PNG over `docs/architecture.png` (File, Export as, PNG).
-The diagram was drawn before the weekly report workflow was added. That workflow is now in `workflows/`
-(see [Weekly report](#weekly-report-optional)). A full scheduled run of it has not been shown yet.
+The diagram shows the weekly report as planned. Its workflow is now in `workflows/`
+(see [Weekly report](#weekly-report-optional)), but a full scheduled run of it has not been shown yet.
 
-| Step | Code | Owner | What it does | Python or AI |
-|---|---|---|---|---|
-| Data pipeline | `src/data_pipeline/` | David Reeves | Downloads the Inside Airbnb files, checks each checksum, removes reviewer names and IDs, and writes cleaned tables and a data report. | Python |
-| Load listing | `src/graph/build_graph.py` | David Reeves | Looks up one listing. A listing that is not in the data stops the run with a clear message. | Python |
-| Market agent | `src/agents/market.py` | Jiwon Park | Picks comparable listings (same room type, within 1 km, similar size) and reports their prices. | Python |
-| Pricing agent | `src/agents/pricing.py`, `models/` | Narain | Suggests a nightly price range, with a weekday and a weekend estimate. | AI: a gradient boosting model (scikit-learn) trained on the listings data |
-| Review agent | `src/agents/reviews.py` | Xinrui Xu | Sorts guest comments into eight complaint categories and a sentiment. Python checks every quote against the review text and does all the counting. | AI: Claude Haiku 5.5 (`claude-haiku-5-5`) |
-| Investment agent | `src/agents/investment.py` | Kezia Mally Puteri | Computes monthly cash flow for three occupancy scenarios from numbers the host types in. Shows a registration flag with links to the official Chicago pages. | Python |
-| Checker | `src/agents/checker.py` | Ziling Yan | Recomputes every observed number from the data and returns PASS, FLAG, or FAIL. | Python |
-| Strategy agent | `src/graph/strategy.py` | David Reeves | Combines the advice into one plan with three written rules. It makes no model call and computes no new number. | Python |
-| Dashboard | `app/dashboard.py` | Kezia Mally Puteri | Shows each agent's advice, its evidence, the checker status, and the plan. | Python (Streamlit) |
-| Host approval | `workflows/report_store.py` | Kezia Mally Puteri | The host ticks a box and presses a button. Only then is the plan saved as approved. | Human |
-| Weekly report | `workflows/` | Kezia Mally Puteri | An n8n workflow that emails the approved plans once a week. | n8n |
+| Step | What it does | Python or AI |
+|---|---|---|
+| Data pipeline | Downloads the Inside Airbnb files, checks each checksum, removes reviewer names and IDs, and writes cleaned tables and a data report. | Python |
+| Load listing | Looks up one listing. A listing that is not in the data stops the run with a clear message. | Python |
+| Market agent | Picks comparable listings (same room type, within 1 km, similar size) and reports their prices. | Python |
+| Pricing agent | Suggests a nightly price range, with a weekday and a weekend estimate. | AI: a gradient boosting model (scikit-learn) trained on the listings data |
+| Review agent | Sorts guest comments into eight complaint categories and a sentiment. Python checks every quote against the review text and does all the counting. | AI: Claude Haiku 5.5 |
+| Investment agent | Computes monthly cash flow for three occupancy scenarios from numbers the host types in. Shows a registration flag with links to the official Chicago pages. | Python |
+| Checker | Recomputes every observed number from the data and returns PASS, FLAG, or FAIL. | Python |
+| Strategy agent | Combines the advice into one plan with three written rules. It makes no model call and computes no new number. | Python |
+| Dashboard | Shows each agent's advice, its evidence, the checker status, and the plan. | Python (Streamlit) |
+| Host approval | The host ticks a box and presses a button. Only then is the plan saved as approved. | Human |
+| Weekly report | Emails the approved plans once a week. | n8n |
 
-Tools: Python 3.11 or newer, LangGraph for the workflow, pandas, scikit-learn,
-Streamlit, the Claude API, n8n, pytest, GitHub Actions, and Docker. The exact package versions are locked in `uv.lock`.
+The file for each step, and who built it, is under [Where things are](#where-things-are).
+
+Tools: Python 3.11 or newer, LangGraph (runs the steps in order), pandas, scikit-learn (the pricing model),
+Streamlit (the dashboard), the Claude API (reads the reviews), n8n (sends the weekly email), pytest, GitHub Actions,
+and Docker. The exact package versions are locked in `uv.lock`.
 
 <details>
 <summary><b>The exact graph, as built in <code>src/graph/build_graph.py</code></b></summary>
@@ -157,25 +158,8 @@ More detail:
 
 ## Run it
 
-### Set up (about five minutes)
-
-1. Install [git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/).
-   uv installs the right Python version and every package for you.
-2. Clone the repository and install everything:
-   ```
-   git clone https://github.com/dlr266/engmt5405_finalProject.git
-   cd engmt5405_finalProject
-   uv sync
-   ```
-3. Run the tests. They need no API key and cost nothing. The last line should say `passed`:
-   ```
-   uv run pytest
-   ```
-
-Keep your clone outside iCloud, OneDrive, or Dropbox folders. Synced folders can damage git files.
-
-Everything in this file works with no API key and with the small sample data that comes with the repository,
-unless a section says otherwise.
+Start with the [Quick start](#quick-start). Everything below works with no API key and with the small sample data
+that comes with the repository, unless a section says otherwise.
 
 ### Run the dashboard
 
@@ -195,7 +179,7 @@ Your browser opens `http://localhost:8501`. Stop the dashboard with Ctrl+C in th
    `~/.airbnb360/approved` on your computer. The button stays off when the checker says FAIL.
 
 The "Data source" box in the left bar switches between the sample and the full data ("curated").
-The full data must be built first (see below).
+The full data must be built first (see [Optional steps](#optional-steps)).
 
 ### Run one listing
 
@@ -219,19 +203,24 @@ uv run python -m src.graph.run 31630602
 uv run pytest
 ```
 
-The tests run offline, in fake model mode, on the sample data. GitHub runs the same tests on every pull request,
-and also builds the Docker image and runs them inside it (`.github/workflows/tests.yml`).
+The last line should say `passed`. The tests run offline on the sample data and never call a language model.
+GitHub runs the same tests on every pull request, and also builds the Docker image and runs them inside it
+(`.github/workflows/tests.yml`).
 
 Each evaluation is one command. The results are committed, so you can read them without running anything.
 
-| What it measures | Command | Needs | Result file |
-|---|---|---|---|
-| The checker: planted errors caught, clean results flagged by mistake | `uv run python -m evals.checker_eval` | nothing | `evals/results/checker_eval_summary.md` |
-| One table for the whole project | `uv run python -m evals.summary_table` | nothing | `evals/results/evaluation_summary.md` |
-| Pricing backtest: June 2026 prices predict September 2026 prices | `uv run python -m models.backtest` | full data | `models/results/backtest_summary.md` |
-| Weekend adjustment and nightly rate table | `uv run python -m models.weekend` | full data | `models/results/weekend_adjustment.md` |
-| Month factor from the 2025 snapshots, and two 2025 backtests (March to June, June to September) | `uv run python -m models.backtest_2025` | full data | `models/results/month_factor_2025.md` |
-| Review agent against the labeled reviews | `uv run python -m evals.score_reviews --labels data/labels/review_labels_consensus.csv` | nothing | `evals/reviews/human_evaluation/summary.md` |
+- **The checker.** How many errors planted on purpose it catches, and how many clean results it flags by mistake.<br>
+  Run `uv run python -m evals.checker_eval`. Result: `evals/results/checker_eval_summary.md`
+- **The whole project in one table.**<br>
+  Run `uv run python -m evals.summary_table`. Result: `evals/results/evaluation_summary.md`
+- **Pricing backtest.** The model learns from June 2026 prices and is tested on September 2026 prices. Needs the full data.<br>
+  Run `uv run python -m models.backtest`. Result: `models/results/backtest_summary.md`
+- **Weekend adjustment and nightly rate table.** Needs the full data.<br>
+  Run `uv run python -m models.weekend`. Result: `models/results/weekend_adjustment.md`
+- **Month factor and two more backtests, from the 2025 data** (March to June, June to September). Needs the full data.<br>
+  Run `uv run python -m models.backtest_2025`. Result: `models/results/month_factor_2025.md`
+- **Review agent against the labeled reviews.**<br>
+  Run `uv run python -m evals.score_reviews --labels data/labels/review_labels_consensus.csv`. Result: `evals/reviews/human_evaluation/summary.md`
 
 More on the review evaluation is in `evals/reviews/README.md`. More on the checker test set is in `evals/README.md`.
 The market agent has no command here. Its comparable sets were reviewed by hand in `docs/market_validation.md`.
@@ -279,10 +268,14 @@ In Python:
 ```python
 from src.common.data import load_table, load_tables
 
-tables = load_tables("curated")              # same three tables as the sample, with all 8,695 listings
-calendar = load_table("calendar")            # one row per listing per date: is the night open?
-june = load_table("listings_2026-06-24")     # the June 2026 snapshot, for the pricing backtest
-march_2025 = load_table("listings_2025-03-11")   # a 2025 snapshot: another kind of price (see below)
+# the same three tables as the sample, with all 8,695 listings
+tables = load_tables("curated")
+# one row per listing per date: is the night open?
+calendar = load_table("calendar")
+# the June 2026 snapshot, for the pricing backtest
+june = load_table("listings_2026-06-24")
+# a 2025 snapshot: another kind of price (see below)
+march_2025 = load_table("listings_2025-03-11")
 ```
 
 The three 2025 snapshots (`listings_2025-03-11`, `listings_2025-06-17`, `listings_2025-09-22`) hold the host's base
@@ -348,12 +341,21 @@ After a host approves a plan in the dashboard, the weekly report can send it by 
 
 ## Known limits
 
+A snapshot is one dated download of the Inside Airbnb data.
+
+**The data**
+
 - **No real nightly prices.** The public data has no price for each night. A 2026 price is a quote for one sampled
   stay, divided by its nights. The system predicts advertised prices. It does not predict bookings or income.
 - **Never compare 2025 and 2026 prices.** The price field changed meaning between the years. The data pipeline
   builds each 2025 snapshot into its own table and labels every row with its kind of price (`price_definition`).
   `require_same_price_definition()` stops code that tries to compare the two.
-- **Pricing error is large.** On held-out listings the model misses by $103.69 per night on average,
+- **A closed night is not a booking.** The calendar cannot tell a booked night from a night the host blocked.
+- **One city, one snapshot.** Chicago, September 19, 2026.
+
+**The models and their evaluation**
+
+- **Pricing error is large.** On listings the model had not seen, it misses by $103.69 per night on average,
   against $141.90 for the neighbourhood median (`models/results/backtest_summary.md`).
 - **The weekend estimate may be too high.** The model prices a full weekend stay 48.7% above a full weekday stay.
   Hand-collected December prices for 11 demo listings show about 10% (`models/results/weekend_adjustment.md`).
@@ -362,19 +364,20 @@ After a host approves a plan in the dashboard, the weekly report can send it by 
   because a 2025 price is another kind of price.
 - **Review scores are not independent accuracy.** The 200 reference labels are AI drafts that a person reviewed
   (`evals/reviews/human_evaluation/summary.md`).
-- **Every demo listing ends with checker status FLAG, none with PASS.** A FLAG means the numbers check out but a
-  person should look. For example, the investment agent always flags that the restricted zone is not verified.
-- **Investment assumptions are placeholders.** The occupancy and expense values in `config/decisions.toml` have
-  no source yet. The cash flows are scenarios, not forecasts.
-- **Registration flags are information, not legal advice.**
-- **A closed night is not a booking.** The calendar cannot tell a booked night from a night the host blocked.
 - **The market and investment agents have no measured evaluation** (`evals/results/evaluation_summary.md`).
   The market agent's comparable sets were reviewed by hand for the 20 demo listings on the sample data:
   13 reasonable with limitations, 5 with insufficient evidence, 2 unsuitable for a direct price comparison
   (`docs/market_validation.md`). That review is a judgment, not an accuracy score.
+- **Every demo listing ends with checker status FLAG, none with PASS.** A FLAG means the numbers check out but a
+  person should look. For example, the investment agent always flags that the restricted zone is not verified.
+
+**The product**
+
+- **Investment assumptions are placeholders.** The occupancy and expense values in `config/decisions.toml` have
+  no source yet. The cash flows are scenarios, not forecasts.
+- **Registration flags are information, not legal advice.**
 - **The weekly report has not been shown end to end.** A full scheduled run that sends the email is not verified yet
   (`workflows/WEEKLY_REPORT_SETUP.md`).
-- **One city, one snapshot.** Chicago, September 19, 2026.
 
 Note: the system gives advice only. It does not change any listing or make any purchase.
 
@@ -382,9 +385,9 @@ Note: the system gives advice only. It does not change any listing or make any p
 
 | Path | Owner | What it holds |
 |---|---|---|
-| `docs/contracts.md` | David Reeves | **Read this first.** What every agent takes in and returns. |
+| `docs/contracts.md` | David Reeves | The interface contract: what every agent takes in and returns |
 | `docs/` | David Reeves | Architecture drawing, prompts, data report, evaluation changelog, strategy rules, comparable-set review, clean-install check |
-| `config/decisions.toml` | one section per owner | Tunable settings. Do not hard-code these values. |
+| `config/decisions.toml` | one section per owner | Every tunable setting, with a comment on each line |
 | `src/common/` | David Reeves | Shared helpers: contract, state, settings, data loader, Claude API helper |
 | `src/data_pipeline/` | David Reeves | Download and cleaning scripts |
 | `src/graph/` | David Reeves | The LangGraph workflow and the strategy agent |
@@ -401,7 +404,7 @@ Note: the system gives advice only. It does not change any listing or make any p
 | `AI_USE.md` | everyone | The AI tools each member used |
 | `CONTRIBUTING.md` | David Reeves | How the team writes an agent and hands in work |
 
-Every agent in this table is built and on `main`. Each agent is one function, `run(state)`, in its own file.
+Each agent is one function, `run(state)`, in its own file.
 
 ## Team
 
@@ -429,7 +432,7 @@ Notes on the sample are in `data/sample/README.md`.
 
 ## AI disclosure
 
-- **AI in the product.** The review agent sends guest comments to Claude Haiku 5.5 through the Claude API.
+- **AI in the product.** The review agent sends guest comments to Claude Haiku 5.5 (`claude-haiku-5-5`) through the Claude API.
   The pricing agent uses a gradient boosting model trained on the listings data. No other step uses a model.
 - **AI used to build the project.** Every member used AI coding tools. Each member's tools, models, and what they
   were used for are listed in [`AI_USE.md`](AI_USE.md).

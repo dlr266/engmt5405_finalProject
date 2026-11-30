@@ -39,3 +39,12 @@ Rules for all code:
 4. Ask David for a review: pick `dlr266` under "Reviewers" on the right side of the pull request.
    Tests must pass. An issue named with `Closes #` closes when the pull request merges.
 5. Add the AI tools you used to `AI_USE.md`.
+
+## Where to keep your clone
+
+Keep your clone outside iCloud, OneDrive, or Dropbox folders. Synced folders can damage git files.
+
+## How to change the architecture drawing
+
+The editable drawing is `docs/architecture.drawio`. Open it at [app.diagrams.net](https://app.diagrams.net),
+change it, and export a new PNG over `docs/architecture.png` (File, Export as, PNG).
