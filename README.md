@@ -56,14 +56,15 @@ The full steps are under [Run it](#run-it).
 
 Each step answers one question a host would ask.
 
-| The host asks | Agent | What comes back |
-|---|---|---|
-| How do I compare with listings near me? | Market | Comparable listings (same room type, within 1 km, similar size) and their prices |
-| What should I charge? | Pricing | A nightly price range, with a weekday and a weekend estimate |
-| What should I fix? | Reviews | Guest complaints sorted into eight categories, each with exact quotes |
-| Is this property worth investing in? | Investment | Monthly cash flow for three occupancy scenarios, from numbers the host types in, and a registration flag with links to the official Chicago pages |
-| Can I trust these numbers? | Checker | Every number read from the data is computed again. The result is PASS, FLAG (a person should look), or FAIL (the run stops) |
-| So what do I do? | Strategy | One combined plan, in priority order, for the host to approve |
+- **How do I compare with listings near me?** The market agent picks comparable listings (same room type,
+  within 1 km, similar size) and reports their prices.
+- **What should I charge?** The pricing agent suggests a nightly price range, with a weekday and a weekend estimate.
+- **What should I fix?** The review agent sorts guest complaints into eight categories, each with exact quotes.
+- **Is this property worth investing in?** The investment agent computes monthly cash flow for three occupancy
+  scenarios, from numbers the host types in. It also shows a registration flag with links to the official Chicago pages.
+- **Can I trust these numbers?** The checker computes every number read from the data a second time.
+  Its result is PASS, FLAG (a person should look), or FAIL (the run stops).
+- **So what do I do?** The strategy agent combines the advice into one plan, in priority order, for the host to approve.
 
 Three rules hold everywhere:
 
@@ -390,14 +391,18 @@ Note: the system gives advice only. It does not change any listing or make any p
 
 Airbnb360 is the final project of a team of six for Cornell ENMGT 5405, Applied Artificial Intelligence for Technical Teams.
 
-| Member | Built | Files |
-|---|---|---|
-| David Reeves | Data pipeline, LangGraph workflow, strategy agent, interface contract | `src/data_pipeline/`, `src/graph/`, `src/common/`, `docs/`, `data/` |
-| Jiwon Park | Market Intelligence agent | `src/agents/market.py` |
-| Narain | Dynamic Pricing agent and pricing models | `src/agents/pricing.py`, `models/` |
-| Xinrui Xu | Guest Review Intelligence agent | `src/agents/reviews.py` |
-| Kezia Mally Puteri | Investment & Compliance agent, dashboard, weekly report | `src/agents/investment.py`, `app/`, `workflows/` |
-| Ziling Yan | Checker agent, evaluations, automatic tests, Docker | `src/agents/checker.py`, `evals/`, `.github/workflows/`, `Dockerfile` |
+- **David Reeves:** data pipeline, LangGraph workflow, strategy agent, interface contract<br>
+  `src/data_pipeline/`, `src/graph/`, `src/common/`, `docs/`, `data/`
+- **Jiwon Park:** Market Intelligence agent<br>
+  `src/agents/market.py`
+- **Narain:** Dynamic Pricing agent and pricing models<br>
+  `src/agents/pricing.py`, `models/`
+- **Xinrui Xu:** Guest Review Intelligence agent<br>
+  `src/agents/reviews.py`
+- **Kezia Mally Puteri:** Investment & Compliance agent, dashboard, weekly report<br>
+  `src/agents/investment.py`, `app/`, `workflows/`
+- **Ziling Yan:** Checker agent, evaluations, automatic tests, Docker<br>
+  `src/agents/checker.py`, `evals/`, `.github/workflows/`, `Dockerfile`
 
 Each agent is one function, `run(state)`, in its own file. Files the whole team shares:
 
