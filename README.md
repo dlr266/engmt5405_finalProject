@@ -2,16 +2,13 @@
 
 <img src="docs/banner.png" width="830" alt="Airbnb360">
 
-<p><b>A team of AI agents that helps short-term rental hosts in Chicago decide what to charge,
+<p><b>A multi-agent system that helps short-term rental hosts in Chicago decide what to charge,
 how they compare with nearby listings, what to fix based on guest reviews,
 and whether a property is worth investing in.</b></p>
 
 <p>
 <img alt="Python 3.11 or newer" src="https://img.shields.io/badge/Python-3.11%2B-334155?logo=python&logoColor=white">
 <img alt="LangGraph" src="https://img.shields.io/badge/workflow-LangGraph-334155">
-<img alt="scikit-learn" src="https://img.shields.io/badge/pricing-scikit--learn-334155?logo=scikitlearn&logoColor=white">
-<img alt="Claude Haiku 5.5" src="https://img.shields.io/badge/reviews-Claude%20Haiku%205.5-334155">
-<img alt="Streamlit" src="https://img.shields.io/badge/dashboard-Streamlit-334155?logo=streamlit&logoColor=white">
 <img alt="Docker" src="https://img.shields.io/badge/runs%20in-Docker-334155?logo=docker&logoColor=white">
 </p>
 
@@ -384,9 +381,9 @@ Airbnb360 is the final project of a team of six for Cornell ENMGT 5405, Applied 
 
 - **David Reeves:** data pipeline, LangGraph workflow, strategy agent, interface contract<br>
   `src/data_pipeline/`, `src/graph/`, `src/common/`, `docs/`, `data/`
-- **Jiwon Park:** Market Intelligence agent<br>
+- **Ji Won Park:** Market Intelligence agent<br>
   `src/agents/market.py`
-- **Narain:** Dynamic Pricing agent and pricing models<br>
+- **Narain Karthik Sathyaprakash:** Dynamic Pricing agent and pricing models<br>
   `src/agents/pricing.py`, `models/`
 - **Xinrui Xu:** Guest Review Intelligence agent<br>
   `src/agents/reviews.py`
