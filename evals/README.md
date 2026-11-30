@@ -25,7 +25,8 @@ Changes made because of this test set are in `docs/eval_changelog.md`.
 ## Project evaluation table
 
 `summary_table.py` collects every module's evaluation results into one table for the final report:
-the pricing backtest, the review scoring, the checker test set, and a run of every demo listing through the whole workflow.
+the pricing backtests for 2026 and the two 2025 periods, the review scoring, the checker test set, the market comparable-set review,
+the investment sensitivity table, and a run of every demo listing through the whole workflow.
 A module whose results are not on main yet shows "not available yet" instead of a number.
 
     uv run python -m evals.summary_table
