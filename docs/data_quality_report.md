@@ -20,6 +20,9 @@ Full addresses and full checksums are in `data/manifest.json`.
 | 2026-09-19 | main | neighbourhoods.csv | 1,042 | `f670d17812e414f5` | 2026-11-18 |
 | 2026-09-19 | main | neighbourhoods.geojson | 1,210,505 | `a115a860aa45a96e` | 2026-11-18 |
 | 2026-06-24 | backtest | listings.csv.gz | 5,059,667 | `8f0e61e8eef19a0a` | 2026-11-18 |
+| 2025-03-11 | backtest_2025 | listings.csv.gz | 5,337,548 | `0810492c9ece08d6` | 2026-11-28 |
+| 2025-06-17 | backtest_2025 | listings.csv.gz | 5,036,146 | `3f457c50c0208ea9` | 2026-11-28 |
+| 2025-09-22 | backtest_2025 | listings.csv.gz | 5,023,259 | `22a2718d68eba3d2` | 2026-11-28 |
 
 ## 2. Tables written
 
@@ -31,10 +34,13 @@ Full addresses and full checksums are in `data/manifest.json`.
 | `data/curated/calendar.csv` | 3,173,676 | 5 |
 | `data/curated/neighbourhoods.csv` | 77 | 1 |
 | `data/curated/listings_2026-06-24.csv` | 8,660 | 36 |
+| `data/curated/listings_2025-03-11.csv` | 8,748 | 36 |
+| `data/curated/listings_2025-06-17.csv` | 8,604 | 36 |
+| `data/curated/listings_2025-09-22.csv` | 8,660 | 36 |
 
 ## 3. Schema
 
-Columns without a note keep their Inside Airbnb name and meaning. Earlier snapshots (`listings_<snapshot_id>`) have the same columns as `listings`, except `is_demo`.
+Columns without a note keep their Inside Airbnb name and meaning. Other snapshots (`listings_<snapshot_id>`) have the same columns as `listings`, except `is_demo`.
 
 ### listings
 
@@ -70,9 +76,9 @@ Columns without a note keep their Inside Airbnb name and meaning. Earlier snapsh
 | `instant_bookable` | number | 100.0% |  |
 | `host_is_superhost` | text | 0.0% |  |
 | `price_per_night` | number | 14.3% | Quote for one sampled stay, divided by its nights. Not a price for every night. |
-| `quote_checkin` | text | 6.1% | First date of the sampled stay |
-| `quote_checkout` | text | 6.1% | Last date of the sampled stay |
-| `quote_nights` | number | 6.1% | Nights in the sampled stay |
+| `quote_checkin` | text | 6.1% | First date of the sampled stay. Empty in a 2025 table. |
+| `quote_checkout` | text | 6.1% | Last date of the sampled stay. Empty in a 2025 table. |
+| `quote_nights` | number | 6.1% | Nights in the sampled stay. Empty in a 2025 table. |
 | `stay_type` | text | 0.0% | short, medium, long, or none (no price). Limits are in config/decisions.toml. |
 | `price_definition` | text | 0.0% | Which kind of price this is. Never compare rows with different values. |
 | `snapshot_id` | text | 0.0% | The data snapshot the row came from |
@@ -283,3 +289,26 @@ Stay type of the price quote in 2026-06-24:
 | medium | 61 | 0.7% |
 | long | 2,240 | 25.9% |
 | none | 1,059 | 12.2% |
+
+## 7. Snapshots with another kind of price (2025)
+
+These tables do not hold the main snapshot's kind of price (`quote_per_night_2026`). No number in this section is set against a number from sections 4 to 6, and no code may do so: `require_same_price_definition()` in `src/common/data.py` stops with an error when two tables with different `price_definition` values are passed to it.
+
+A 2025 file holds the host's base nightly price and no sampled stay. So the three quote columns are empty, and `stay_type` comes from `minimum_nights` (the shortest stay the host accepts), with the same limits as for a quoted stay (`short_stay_max_nights` and `long_stay_min_nights` in `config/decisions.toml`).
+
+| Snapshot | Price definition | Listings | With a price | Short stay with a price | Median short-stay price | 99th percentile | Highest price |
+|---|---|---|---|---|---|---|---|
+| 2025-03-11 | `base_nightly_price_2025` | 8,748 | 7,718 | 5,089 | $139.00 | $1,300.40 | $15,000.00 |
+| 2025-06-17 | `base_nightly_price_2025` | 8,604 | 7,681 | 5,100 | $165.00 | $40,000.00 | $50,328.00 |
+| 2025-09-22 | `base_nightly_price_2025` | 8,660 | 7,825 | 5,085 | $152.00 | $40,000.00 | $50,032.00 |
+
+Read the 99th percentile and the highest price before taking a mean. A host can enter a very high placeholder price. The pipeline keeps such rows and does not change them.
+
+### Change from one of these snapshots to the next
+
+Same listing in both snapshots, short stay with a price in both. Each row is the largest possible backtest set for that pair.
+
+| From | To | Listings in both | Short-stay price in both | Median price change | Listings with no price change |
+|---|---|---|---|---|---|
+| 2025-03-11 | 2025-06-17 | 7,513 | 4,082 | +16.3% | 6.1% |
+| 2025-06-17 | 2025-09-22 | 7,764 | 4,267 | -7.5% | 8.8% |

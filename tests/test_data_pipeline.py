@@ -4,6 +4,7 @@ import json
 import pandas as pd
 import pytest
 
+from src.common.config import load_settings
 from src.common.data import load_tables, require_same_price_definition
 from src.data_pipeline import build, download
 from src.data_pipeline.clean import clean_calendar, clean_listings, clean_neighbourhoods, clean_reviews
@@ -71,6 +72,31 @@ def test_clean_listings_labels_the_stay_type_and_drops_host_names():
     assert set(table["price_definition"]) == {"quote_per_night_2026"}
 
 
+def raw_listings_2025():
+    """The same three listings as a 2025 file writes them: a price as text, and no sampled stay."""
+    table = raw_listings().drop(columns=["price_quote_price_per_night", "price_quote_checkin_date",
+                                         "price_quote_checkout_date"])
+    table["price"] = ["$1,250.00", "$60.00", None]   # text with a dollar sign and a thousands separator
+    table["minimum_nights"] = [2, 30, 2]             # the second listing only accepts long stays
+    return table
+
+
+def test_clean_listings_reads_a_2025_base_price_and_labels_it():
+    table = clean_listings(raw_listings_2025(), "2025-09-22", "base_nightly_price_2025")
+    assert list(table["price_per_night"].iloc[:2]) == [1250.0, 60.0]
+    assert pd.isna(table["price_per_night"].iloc[2])
+    assert list(table["stay_type"]) == ["short", "long", "none"]   # from minimum_nights, not from a quote
+    assert table["quote_nights"].isna().all()                      # a 2025 file has no sampled stay
+    assert set(table["price_definition"]) == {"base_nightly_price_2025"}
+    # Same columns as a 2026 table, so one piece of code can read both.
+    assert list(table.columns) == list(clean_listings(raw_listings(), "2026-09-19").columns)
+
+
+def test_clean_listings_refuses_an_unknown_price_definition():
+    with pytest.raises(ValueError, match="Unknown price definition"):
+        clean_listings(raw_listings(), "2024-01-01", "some_other_price")
+
+
 def test_clean_reviews_removes_reviewer_details_and_empty_text():
     raw = pd.DataFrame({"listing_id": [1, 1], "id": [10, 11], "date": ["2026-01-01", "2026-01-02"],
                         "reviewer_id": [7, 8], "reviewer_name": ["Ann", "Bo"], "comments": ["Great stay", None]})
@@ -90,11 +116,39 @@ def test_clean_neighbourhoods_keeps_only_the_names():
     assert list(clean_neighbourhoods(raw)["neighbourhood"]) == ["Loop", "Uptown"]
 
 
-def test_build_refuses_a_snapshot_with_another_price_definition():
-    settings = {"data": {"price_definition": "quote_per_night_2026"}}
-    old = {"snapshot_id": "2025-09-22", "price_definition": "base_nightly_price_2025", "files": []}
+SETTINGS = {"data": {"snapshot_id": "2026-09-19", "price_definition": "quote_per_night_2026"}}
+
+
+def test_build_refuses_a_main_snapshot_with_another_price_definition():
+    main_with_2025_price = {"snapshot_id": "2026-09-19", "price_definition": "base_nightly_price_2025", "files": []}
     with pytest.raises(ValueError, match="never mixed"):
-        build.check_price_definition(old, settings)
+        build.check_price_definition(main_with_2025_price, SETTINGS)
+
+
+def test_build_refuses_a_snapshot_with_an_unknown_price_definition():
+    unknown = {"snapshot_id": "2024-09-22", "price_definition": "some_other_price", "files": []}
+    with pytest.raises(ValueError, match="unknown price definition"):
+        build.check_price_definition(unknown, SETTINGS)
+
+
+def test_build_accepts_a_2025_snapshot_as_a_separate_table():
+    old = {"snapshot_id": "2025-09-22", "price_definition": "base_nightly_price_2025", "files": []}
+    build.check_price_definition(old, SETTINGS)  # no error: it is not the main snapshot and the definition is known
+
+
+def test_a_2025_table_cannot_be_compared_with_a_2026_table():
+    table_2026 = clean_listings(raw_listings(), "2026-09-19")
+    table_2025 = clean_listings(raw_listings_2025(), "2025-09-22", "base_nightly_price_2025")
+    require_same_price_definition(table_2025, table_2025)  # 2025 with 2025: no error
+    with pytest.raises(ValueError, match="different price definitions"):
+        require_same_price_definition(table_2026, table_2025)
+
+
+def test_every_snapshot_in_the_manifest_names_a_known_price_definition():
+    manifest = download.load_manifest()
+    settings = load_settings()
+    for snapshot in manifest["snapshots"]:
+        build.check_price_definition(snapshot, settings)  # the real manifest must pass the build's own check
 
 
 def test_mixing_price_definitions_is_blocked():
@@ -114,6 +168,9 @@ def test_report_builds_from_the_sample_tables():
                                        "minimum_nights": 1, "maximum_nights": 30})
     tables["neighbourhoods"] = pd.DataFrame({"neighbourhood": sorted(listings["neighbourhood"].unique())})
     tables["listings_2026-06-24"] = listings.drop(columns="is_demo").assign(snapshot_id="2026-06-24")
+    for old_id in ["2025-06-17", "2025-09-22"]:  # two made-up 2025 tables with the other kind of price
+        tables["listings_" + old_id] = listings.drop(columns="is_demo").assign(
+            snapshot_id=old_id, price_definition="base_nightly_price_2025")
     manifest = {"source": "test", "source_page": "test", "license": "test", "snapshots": [
         {"snapshot_id": "2026-09-19", "files": [{"name": "listings.csv.gz", "bytes": 1, "sha256": "a" * 64,
                                                  "downloaded_utc": "2026-11-18"}]}]}
@@ -121,8 +178,14 @@ def test_report_builds_from_the_sample_tables():
 
     report = build_report(tables, manifest, raw_counts)
     for heading in ["## 1. Sources", "## 2. Tables written", "## 3. Schema", "## 4. Data quality",
-                    "## 5. Coverage", "## 6. Earlier snapshots"]:
+                    "## 5. Coverage", "## 6. Earlier snapshots", "## 7. Snapshots with another kind of price"]:
         assert heading in report
+
+    section_6, section_7 = report.split("## 6. Earlier snapshots")[1].split("## 7. Snapshots with another kind of price")
+    assert "2026-06-24 compared with 2026-09-19" in section_6
+    assert "2025" not in section_6                           # a 2025 table is never set against the main snapshot
+    assert "| 2025-06-17 | 2025-09-22 |" in section_7        # 2025 is compared only with 2025
+    assert "2026-09-19" not in section_7 and "2026-06-24" not in section_7
     assert "`host_name` in the table: no" in report
     assert "median change in price per night from 2026-06-24 to 2026-09-19 is +0.0%" in report  # same prices twice
     assert build_report(tables, manifest, raw_counts) == report  # the same input always gives the same report

@@ -58,6 +58,51 @@
           "downloaded_utc": "2026-11-18"
         }
       ]
+    },
+    {
+      "snapshot_id": "2025-03-11",
+      "role": "backtest_2025",
+      "price_definition": "base_nightly_price_2025",
+      "note": "Not linked on the Inside Airbnb page any more (it lists about the last 12 months). Still served at the same address pattern on 2026-11-28.",
+      "files": [
+        {
+          "name": "listings.csv.gz",
+          "url": "https://data.insideairbnb.com/united-states/il/chicago/2025-03-11/data/listings.csv.gz",
+          "sha256": "0810492c9ece08d6c157a574b1820a82c5d8684db5292721cb97924630844b17",
+          "bytes": 5337548,
+          "downloaded_utc": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "snapshot_id": "2025-06-17",
+      "role": "backtest_2025",
+      "price_definition": "base_nightly_price_2025",
+      "note": "Not linked on the Inside Airbnb page any more (it lists about the last 12 months). Still served at the same address pattern on 2026-11-28.",
+      "files": [
+        {
+          "name": "listings.csv.gz",
+          "url": "https://data.insideairbnb.com/united-states/il/chicago/2025-06-17/data/listings.csv.gz",
+          "sha256": "3f457c50c0208ea93a76f998c8e442a4351282c2ec1116c871ba982309ada02a",
+          "bytes": 5036146,
+          "downloaded_utc": "2026-11-28"
+        }
+      ]
+    },
+    {
+      "snapshot_id": "2025-09-22",
+      "role": "backtest_2025",
+      "price_definition": "base_nightly_price_2025",
+      "note": "Not linked on the Inside Airbnb page any more (it lists about the last 12 months). Still served at the same address pattern on 2026-11-28.",
+      "files": [
+        {
+          "name": "listings.csv.gz",
+          "url": "https://data.insideairbnb.com/united-states/il/chicago/2025-09-22/data/listings.csv.gz",
+          "sha256": "22a2718d68eba3d2e6644fb4e8e09cb465454bb1cac81b4e9be6b40b90acc345",
+          "bytes": 5023259,
+          "downloaded_utc": "2026-11-28"
+        }
+      ]
     }
   ]
 }

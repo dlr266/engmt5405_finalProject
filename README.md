@@ -187,7 +187,7 @@ and test everything. To get every Chicago listing, run one command:
 uv run python -m src.data_pipeline.build
 ```
 
-It downloads about 80 MB from Inside Airbnb, checks each file against the checksum in `data/manifest.json`,
+It downloads about 95 MB from Inside Airbnb, checks each file against the checksum in `data/manifest.json`,
 and writes the cleaned tables to `data/curated/` (about 290 MB, never committed). Then use the full data:
 
 ```
@@ -202,7 +202,13 @@ from src.common.data import load_table, load_tables
 tables = load_tables("curated")              # same three tables as the sample, with all 8,695 listings
 calendar = load_table("calendar")            # one row per listing per date: is the night open?
 june = load_table("listings_2026-06-24")     # the June 2026 snapshot, for the pricing backtest
+march_2025 = load_table("listings_2025-03-11")   # a 2025 snapshot: another kind of price (see below)
 ```
+
+The three 2025 snapshots (`listings_2025-03-11`, `listings_2025-06-17`, `listings_2025-09-22`) hold the host's base
+nightly price, not a quote for a sampled stay. Use them only with each other, for the 2025 backtests and the month
+factor. Before any code compares two listings tables, call `require_same_price_definition(table_a, table_b)` from
+`src/common/data.py`. It stops with an error when the two hold different kinds of price.
 
 The same command rewrites `docs/data_quality_report.md`: the schema, data-quality, and coverage report.
 Read it before you trust a column. For example, `bathrooms` is empty in the source file.
@@ -278,7 +284,8 @@ Environment variables (all optional):
 - **No real nightly prices.** The public data has no price for each night. A 2026 price is a quote for one sampled
   stay, divided by its nights. The system predicts advertised prices. It does not predict bookings or income.
 - **Never compare 2025 and 2026 prices.** The price field changed meaning between the years. The data pipeline
-  refuses a snapshot with another price definition.
+  builds each 2025 snapshot into its own table and labels every row with its kind of price (`price_definition`).
+  `require_same_price_definition()` stops code that tries to compare the two.
 - **Pricing error is large.** On held-out listings the model misses by $103.69 per night on average,
   against $141.90 for the neighbourhood median (`models/results/backtest_summary.md`).
 - **The weekend estimate may be too high.** The model prices a full weekend stay 48.7% above a full weekday stay.
