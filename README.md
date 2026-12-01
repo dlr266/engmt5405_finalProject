@@ -55,7 +55,8 @@ Each step answers one question a host would ask.
 - **What should I fix?** The review agent sorts guest complaints into eight categories, each with exact quotes.
 - **Is this property worth investing in?** The investment agent computes monthly cash flow for three occupancy
   scenarios, from numbers the host types in. It also shows a registration flag with links to the official Chicago pages.
-- **Can I trust these numbers?** The checker computes each number from the data a second time and compares the two.
+- **Can I trust these numbers?** The checker computes each observed number from the data a second time and compares
+  the two. It does not compute modeled or assumed numbers again, such as a predicted price or a cash flow.
   Its result is PASS, FLAG (a person should look), or FAIL (the run stops).
 - **So what do I do?** The strategy agent combines the advice into one plan, in priority order, for the host to approve.
 
@@ -80,6 +81,10 @@ These are the headline numbers. The full table is [`evals/results/evaluation_sum
 - **Checker: 20 of 20 errors planted on purpose were caught, and 0 of 20 clean results were flagged by mistake.**
   The checker was adjusted while looking at these 40 cases. On a second set, which it was never adjusted on,
   it caught 6 of 6 planted errors and flagged 0 of 60 clean results. Six errors is a small sample.
+- **Market: 13 of 20 comparable sets were judged usable for market context.** 5 had too little evidence and 2 were
+  unsuitable for a direct price comparison. This is a judgment made with the help of ChatGPT, not an accuracy score.
+- **Investment: no accuracy score.** The cash flows are scenarios, not booking income. For the example listing the
+  base case is -$103.93 a month, and it moves between -$261.74 and +$75.93 when one input changes.
 - **Whole workflow: 20 of 20 demo listings run without an error.** All 20 end with checker status FLAG, none with PASS.
 
 Every change made after testing is logged with its number before and after in [`docs/eval_changelog.md`](docs/eval_changelog.md).
@@ -147,7 +152,7 @@ More detail:
 - The model prompts: [`docs/prompts.md`](docs/prompts.md)
 - Every table and column, with data quality notes: [`docs/data_quality_report.md`](docs/data_quality_report.md)
 - Each change made after testing, with the number before and after: [`docs/eval_changelog.md`](docs/eval_changelog.md)
-- A hand review of the comparable listings chosen for each of the 20 demo listings: [`docs/market_validation.md`](docs/market_validation.md)
+- A review, assisted by ChatGPT, of the comparable listings chosen for each of the 20 demo listings: [`docs/market_validation.md`](docs/market_validation.md)
 - The Chicago registration rules with their official sources, and how the cash flows change with each input: [`docs/investment_compliance_sensitivity.md`](docs/investment_compliance_sensitivity.md)
 - The log of a clean clone that followed this file step by step: [`docs/clean_install_check.md`](docs/clean_install_check.md)
 
@@ -218,7 +223,8 @@ Each evaluation is one command. The results are committed, so you can read them 
   Run `uv run python -m evals.score_reviews --labels data/labels/review_labels_consensus.csv`. Result: `evals/reviews/human_evaluation/summary.md`
 
 More on the review evaluation is in `evals/reviews/README.md`. More on the checker test set is in `evals/README.md`.
-The market agent has no command here. Its comparable sets were reviewed by hand in `docs/market_validation.md`.
+The market agent has no command here. Its comparable sets were reviewed with the help of ChatGPT in
+`docs/market_validation.md`.
 
 ### Optional steps
 
@@ -359,10 +365,13 @@ A snapshot is one dated download of the Inside Airbnb data.
   because a 2025 price is another kind of price.
 - **The review scores are not an independent accuracy measure.** The 200 reference labels are AI drafts that a
   person reviewed. 199 were scored and 1 was left out (`evals/reviews/human_evaluation/summary.md`).
-- **The market and investment agents have no measured evaluation** (`evals/results/evaluation_summary.md`).
-  The market agent's comparable sets were reviewed by hand for the 20 demo listings on the sample data:
-  13 reasonable with limitations, 5 with insufficient evidence, 2 unsuitable for a direct price comparison
-  (`docs/market_validation.md`). That review is a judgment, not an accuracy score.
+- **The market and investment agents have no accuracy score.** Their rows in
+  `evals/results/evaluation_summary.md` are a judgment and an example scenario.
+  The market agent's comparable sets were reviewed with the help of ChatGPT for the 20 demo listings on the
+  sample data: 13 reasonable with limitations, 5 with insufficient evidence, 2 unsuitable for a direct price
+  comparison (`docs/market_validation.md`). That review is a judgment, not an accuracy score.
+- **The checker does not compute modeled or assumed numbers again.** It computes observed numbers a second time.
+  It checks that a modeled price is a number. It does not check the investment agent's cash flows at all.
 - **Every demo listing ends with checker status FLAG, none with PASS.** A FLAG means the numbers check out but a
   person should look. For example, the investment agent always flags that the restricted zone is not verified.
 
