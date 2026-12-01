@@ -4,6 +4,35 @@ The test for task F9 (issue #49): "A clean clone installs and runs by following 
 
 This file is that log. Each check is one section. Add a new section for each new check, newest first.
 
+## Check 3. Linux, no API key. December 1, 2026
+
+This check covers the one command the README gained on December 1 (pull request #101), and the steps it needs.
+The other commands in the README have not changed since Check 2, so they were not run again.
+
+- **Who ran it:** Claude (Claude Fable 5.2), in David Reeves's daily check. No person watched it.
+- **Machine:** a cloud computer with Ubuntu 24.04 (x86_64), uv 0.11.32, Python 3.13.18.
+- **Code:** a fresh `git clone` of `main` at commit `dd5e07b`.
+- **Clean state:** an empty home folder. No `.env` file and no API key.
+- **Not clean:** uv already had the packages in its download cache, so `uv sync` took 1 second. A first install takes longer.
+
+Every command below is copied from `README.md`. Nothing else was needed to make it run.
+
+| # | README section | Command | Result | Seconds |
+|---|---|---|---|---|
+| 1 | Quick start | `git clone ...` | Cloned. | under 1 |
+| 2 | Quick start | `uv sync` | Installed every package from `uv.lock`. | 1 |
+| 3 | Run the tests and the evaluations | `uv run pytest` | `241 passed` | 32 |
+| 4 | Optional steps | `uv run python -m src.data_pipeline.build` | Downloaded 92 MB (9 files from 5 snapshots). Every checksum matched. Wrote 284 MB to `data/curated/`. The data report came out the same as the committed file. | 15 |
+| 5 | Run the tests and the evaluations | `uv run python -m src.graph.conflict_count --data curated` | 8,695 listings, 5,275 price checks, 10 conflicts (0.2%). Wrote the same file that is committed, `docs/strategy_conflict_count.md`. | 573 |
+
+After step 5, `git status` showed no changed file. So a second run of the count, on a fresh clone, gives the same result to the last character.
+
+### Not checked in this run
+
+- **Everything Check 2 lists as not checked** (real model answers, Docker, macOS and Windows, the n8n workflow, a first download of the packages, the pictures and the video).
+- **The other README commands.** See Check 2. They are unchanged.
+- **Another computer.** The count comes from a fitted pricing model. On another kind of machine, a listing whose price sits right at the edge of its range could change sides.
+
 ## Check 2. Linux, no API key. November 30, 2026
 
 This check repeats Check 1 after the README was rewritten (pull requests #92, #93 and #94) and after the 2025 data was added (#85, #87).
