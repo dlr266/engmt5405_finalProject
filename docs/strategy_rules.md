@@ -24,4 +24,11 @@ If an item is missing, or the listing has no short-stay price, nothing is set as
 `conflict_rule` says why, starting with `Not checked:`. The order, the claim IDs, the 5% band, and the
 tie winner are in the `[strategy]` section of `config/decisions.toml`.
 
+## How often the conflict rule fires
+
+It is rare. On the full data the price check can be made for 5,275 of the 8,695 listings, and 10 of them
+(0.2%) are a conflict. No demo listing has one. The counts and the ten listings are in
+[`strategy_conflict_count.md`](strategy_conflict_count.md). To make the file again, build the full data and run
+`uv run python -m src.graph.conflict_count --data curated`. It takes about 10 minutes.
+
 The shape of the strategy result is in [`contracts.md`](contracts.md), section 6.

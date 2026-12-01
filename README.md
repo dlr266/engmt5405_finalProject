@@ -221,6 +221,8 @@ Each evaluation is one command. The results are committed, so you can read them 
   Run `uv run python -m models.backtest_2025`. Result: `models/results/month_factor_2025.md`
 - **Review agent against the labeled reviews.**<br>
   Run `uv run python -m evals.score_reviews --labels data/labels/review_labels_consensus.csv`. Result: `evals/reviews/human_evaluation/summary.md`
+- **How often the price conflict rule fires.** Needs the full data and takes about 10 minutes.<br>
+  Run `uv run python -m src.graph.conflict_count --data curated`. Result: `docs/strategy_conflict_count.md`
 
 More on the review evaluation is in `evals/reviews/README.md`. More on the checker test set is in `evals/README.md`.
 The market agent has no command here. Its comparable sets were reviewed with the help of ChatGPT in
