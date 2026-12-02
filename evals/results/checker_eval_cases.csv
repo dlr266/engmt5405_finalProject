@@ -19,7 +19,7 @@ clean_17,clean,1252943953599434616,,FLAG,False,
 clean_18,clean,1579424703435711851,,PASS,False,
 clean_19,clean,40674594,,FLAG,False,
 clean_20,clean,719144162937963429,,FLAG,False,
-planted_01,planted,31630602,observed number raised by 10%,FAIL,True,"FAIL pricing.neighbourhood_median: reported 139, but median of price_per_night is 126.0 | FLAG pricing: numbers in the advice with no evidence item: $126"
+planted_01,planted,31630602,observed number raised by 10%,FAIL,True,"FAIL pricing.neighbourhood_median: reported 139, but median of price_per_night is 126.0"
 planted_02,planted,1073362730570677543,observed number multiplied by 10,FAIL,True,"FAIL pricing.neighbourhood_median: reported 2700, but median of price_per_night is 270.45500000000004 | FLAG pricing: numbers in the advice with no evidence item: $270"
 planted_03,planted,626192524373148468,listing ID that does not exist added to the source,FAIL,True,FAIL pricing.neighbourhood_median: listing IDs not in the data: [999999999]
 planted_04,planted,1468486073816918019,current price says it comes from a different listing,FAIL,True,"FAIL pricing.current_price: reported 258, but value of price_per_night is 293.0"

@@ -4,6 +4,43 @@ The test for task F9 (issue #49): "A clean clone installs and runs by following 
 
 This file is that log. Each check is one section. Add a new section for each new check, newest first.
 
+## Check 4. macOS with Docker, no API key. December 2, 2026
+
+This check covers what Checks 1 to 3 could not: a Mac, and the Docker commands in the README.
+
+- **Who ran it:** Ziling Yan, on her own laptop, following the README by hand.
+- **Machine:** a Mac with Apple silicon (arm64), macOS 26.6.2, uv 0.12.15, Docker 29.9.2 (Docker Desktop).
+- **Code:** a fresh `git clone` of `main` at commit `764c21b`, in a new empty folder.
+- **Clean state:** a new folder with nothing left over from earlier work. No `.env` file and no API key.
+- **Not clean:** uv already had the packages in its download cache from earlier work on this laptop.
+
+Every command below is copied from `README.md`. Nothing else was needed to make it run.
+
+| # | README section | Command | Result | Seconds |
+|---|---|---|---|---|
+| 1 | Quick start | `git clone ...` | Cloned. | not timed |
+| 2 | Quick start | `uv sync` | Installed every package from `uv.lock`. | not timed |
+| 3 | Run the tests and the evaluations | `uv run pytest` | `241 passed` | 13 |
+| 4 | Run one listing | `uv run python -m src.graph.run 31630602` | Ended with `errors: none` and "Advice only. Nothing is changed on any listing." | not timed |
+| 5 | Docker | `docker build -t airbnb360 .` | Built the image. | not timed |
+| 6 | Docker | `docker run --rm airbnb360` | `241 passed` inside the container | 14 |
+| 7 | Docker | `docker run --rm airbnb360 uv run python -m src.graph.run 31630602` | Printed the agent results and a plan. | not timed |
+| 8 | Docker | `docker run --rm -p 8501:8501 airbnb360 uv run streamlit run app/dashboard.py --server.address 0.0.0.0 --server.headless true` | See "The dashboard" below. | not timed |
+
+### The dashboard
+
+The dashboard was started inside Docker with the README command and opened at `localhost:8501` in Chrome on the Mac.
+
+- The page showed the title Airbnb360, the September 19, 2026 snapshot and the "Advisory only" notice.
+- Listing 31630602 was run on the sample data with "Run analysis". The market panel showed 11 priced comparables
+  with a median of $120.00, and the pricing panel showed a range of $81 to $218 with a model estimate of $128.
+
+### Not checked in this run
+
+- **Real model answers.** There was no API key.
+- **Windows, the n8n workflow and the optional full-data steps.** Only the README commands above were run.
+- **A first download of the packages.** They came from uv's cache.
+
 ## Check 3. Linux, no API key. December 1, 2026
 
 This check covers the one command the README gained on December 1 (pull request #101), and the steps it needs.
