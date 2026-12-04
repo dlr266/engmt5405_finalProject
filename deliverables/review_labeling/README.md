@@ -8,10 +8,12 @@ The current machine-readable references are [review_labels_consensus.csv](../../
 
 ## Shared Google spreadsheet
 
-- [Primary labeling tab](https://docs.google.com/spreadsheets/d/10FXpOrEIV_t2lzxGFoaUxH_RwMqgs7H-Z1SNGEiJKUo/edit#gid=2042678683)
-- [Labeling guide](https://docs.google.com/spreadsheets/d/10FXpOrEIV_t2lzxGFoaUxH_RwMqgs7H-Z1SNGEiJKUo/edit#gid=478132783)
-- [Kezia second review](https://docs.google.com/spreadsheets/d/10FXpOrEIV_t2lzxGFoaUxH_RwMqgs7H-Z1SNGEiJKUo/edit#gid=854732105)
-- [Recorded joint decisions](https://docs.google.com/spreadsheets/d/10FXpOrEIV_t2lzxGFoaUxH_RwMqgs7H-Z1SNGEiJKUo/edit#gid=987320614)
+The labeling sheet is a private Google Sheet in the team's Drive. It is not linked here. Its tabs:
+
+- Primary labeling tab
+- Labeling guide
+- Kezia second review
+- Recorded joint decisions
 
 ## Files and version boundaries
 

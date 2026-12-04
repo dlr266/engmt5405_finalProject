@@ -25,7 +25,7 @@
 
 ## 分歧处理页
 
-已新增 Review comparison：https://docs.google.com/spreadsheets/d/10FXpOrEIV_t2lzxGFoaUxH_RwMqgs7H-Z1SNGEiJKUo/edit#gid=987320614
+已新增 Review comparison（团队私有 Google 表格中的标签页，链接已移除）。
 E 列是 Codex 的建议，F 列为 Pending joint confirmation；J:L 留空，供两位复核者记录最终标签、确认人及实际日期。原始两份标签未覆盖，评分参考集未改写，未勾选或关闭 #41。
 
 ## 双方共识已确认

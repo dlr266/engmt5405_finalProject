@@ -31,7 +31,7 @@ Saved runs and predictions are under `evals/reviews/live_run/`. Score output is 
 
 ## Shared human labeling sheet
 
-https://docs.google.com/spreadsheets/d/10FXpOrEIV_t2lzxGFoaUxH_RwMqgs7H-Z1SNGEiJKUo/edit
+The sheet is a private Google Sheet in the team's Drive. It is not linked here.
 
 All five teammates have editor access. The guide defines an AI-assisted workflow with user-confirmed human review complete. Xinrui Xu reviewed all 200 rows: slots 1–100 on 2026-11-19 and slots 101–200 on 2026-11-20. 199 rows are included and slot 189 is excluded as no usable text. The original assignment and phase columns remain scheduling context, not attribution of label authorship. Source data, sampling and AI-labeling manifests are in `data/labels/`.
 
